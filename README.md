@@ -1,6 +1,6 @@
-# 화장품 산업 트래커
+# Beauty Samurai (뷰티사무라이)
 
-https://cbturbomax.github.io/K-Beauty-Tracker/
+https://cbturbomax.github.io/Beauty-Samurai/
 
 한국 화장품 HS3304 수출입, 지역 비중, 한국 상장법인 ODM 별도 손익, 글로벌 기업 컨콜의 한국 화장품 관련 언급과 원문 근거, 기존 Amazon Tracker를 제공한다.
 

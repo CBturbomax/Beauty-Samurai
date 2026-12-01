@@ -1,6 +1,6 @@
 # 화장품 트래커 자동 갱신 실행 지침
 
-대상: CBturbomax/K-Beauty-Tracker main, GitHub Pages /docs.
+대상: CBturbomax/Beauty-Samurai main, GitHub Pages /docs.
 이 작업은 알림이 아니라 실제 데이터 수정·빌드·배포 작업이다. 사용자가 반복 배포를 승인했다. 기존 UI/색상/기본 선택은 STYLE.md를 따른다. 매 실행 최신 main을 가져오고 다른 변경을 덮어쓰지 않는다. 연결된 InvestingWiki·GitHub·Gmail 도구를 사용한다. 임시 원문이나 인증정보를 저장소에 올리지 않는다.
 
 ## 1. 수출입
