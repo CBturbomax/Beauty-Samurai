@@ -1,0 +1,16 @@
+{
+  "checkedAt": "2026-12-01T01:50:00+00:00",
+  "baseCommit": "887f51cc8f5b29b032e4ca2cfad7a04ef7609a35",
+  "trigger": "manual request",
+  "datasets": {
+    "trade": {
+      "status": "partial",
+      "latest": "2026-11",
+      "message": "교보증권 권우정 공개 채널 12/1 게시 11월 전체월 잠정치 반영: 전국 수출 1,169.5M USD, 기초 627.9M, 색조 133.2M, 기타 408.4M(잔차), 중국·홍콩·미국·일본·폴란드·영국 수출·품목. 권역·지역 비중·나머지 국가·수입·HS 상세는 미확보로 null."
+    }
+  },
+  "notApplied": ["동남아 5국", "유럽 5국", "중동 5국", "영업일수 기준 일평균"],
+  "uiChanges": ["차트는 모든 계열이 비어 있는 최신 기간을 그리지 않음", "지역 비중은 모든 그룹이 확보된 월까지만 계산"],
+  "limitations": ["삼성증권 11월 데이터북 미확보", "관세청 원장 2026-10까지 적재", "ODM·컨콜은 이번 실행에서 확인하지 않음"],
+  "validation": {"data": "passed", "tradeSeriesRegression": "passed", "mentionCounterTests": "12 passed", "typecheckAndBuild": "passed"}
+}
