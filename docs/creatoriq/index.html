@@ -214,9 +214,9 @@ function rowOrder(G){
 /* line chart for current MET */
 function chart(svg,G,met,hov){
   svg.innerHTML='';
-  const box=svg.parentNode,W=Math.max(320,Math.round(box&&box.clientWidth||1200)),P=W<600,F=P?11:14,LB=P?11.5:15;
-  const N=G.N,H=P?280:380,m=P?{l:34,r:62,t:22,b:42}:{l:62,r:170,t:30,b:58},pw=W-m.l-m.r,ph=H-m.t-m.b,cw=pw/N,LV=N>30?(P?8.5:12.5):N>22?(P?10:14):LB,ONE=cw>=4.7*F,XK=ONE?1:Math.max(1,Math.ceil(2.4*F/cw));
-  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const box=svg.parentNode,W=Math.min(880,Math.max(320,Math.round(box&&box.clientWidth||1200))),P=W<600,F=P?11:14,LB=P?11.5:15;
+  const N=G.N,H=P?300:480,m=P?{l:34,r:62,t:22,b:42}:{l:50,r:140,t:30,b:58},pw=W-m.l-m.r,ph=H-m.t-m.b,cw=pw/N,LV=N>30?(P?8.5:12.5):N>22?(P?10:14):LB,ONE=cw>=4.7*F,XK=ONE?1:Math.max(1,Math.ceil(2.4*F/cw));
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.maxWidth=W+'px';
   const R=G.R,x=i=>m.l+pw*(i+.5)/N;
   const val=(a,i)=>a[i]?met.v(a[i]):null;
   let mx=0;for(const b in R)R[b].forEach((v,i)=>{const d=v?met.v(v):null;if(d!=null&&d>mx)mx=d});if(!mx)mx=1;
