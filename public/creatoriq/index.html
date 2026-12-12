@@ -12,7 +12,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{background:var(--bg);color:var(--t);font-family:'42dot Sans',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:16px;line-height:1.6;padding:36px 20px 60px}
-.wrap{max-width:1600px;margin:0 auto}
+.wrap{max-width:1060px;margin:0 auto}
 header{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;padding-bottom:18px;border-bottom:3px solid var(--y);margin-bottom:0}
 h1{font-size:44px;font-weight:800;line-height:1.15}
 .sub{color:var(--m);margin-top:4px}
@@ -66,7 +66,7 @@ section.sec{margin-bottom:44px;scroll-margin-top:230px}
 .scroll{overflow:hidden}
 table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:14px}
 th,td{border:1px solid var(--line);padding:4px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-thead th{background:var(--box);color:#fff;font-weight:700;font-size:11px;text-align:center;padding:3px 0;letter-spacing:-.5px;text-overflow:clip;white-space:normal;line-height:1.15;word-break:keep-all}
+thead th{background:var(--box);color:#fff;font-weight:700;font-size:10px;text-align:center;padding:3px 0;letter-spacing:-.7px;text-overflow:clip;white-space:normal;line-height:1.15;word-break:keep-all}
 thead th.last{color:#0f1419;background:var(--t);font-weight:800}
 thead th.yr,td.yr{border-left:2px solid #4a5866}
 .rk th:first-child,.rk td:first-child{width:34px}
@@ -182,7 +182,7 @@ const yrCls=(G,i)=>i>0&&G.M[i].endsWith('-01')?' yr':'';
 const ms=m=>`${m.slice(2,4)}.${m.slice(5)}`;
 function thead(G){return `<thead><tr><th></th>${G.M.map((m,i)=>`<th class="${(i===G.N-1?'last':'')+yrCls(G,i)}">${mh(m)}</th>`).join('')}</tr></thead>`}
 const tblW=()=>'';
-const DW=1100;function fitT(root){root.querySelectorAll('.scroll').forEach(s=>{const t=s.querySelector('table');if(!t)return;t.style.zoom='';t.style.width='';const w=s.clientWidth;if(w&&w<DW){t.style.width=DW+'px';t.style.zoom=w/DW}})}
+const DW=1000;function fitT(root){root.querySelectorAll('.scroll').forEach(s=>{const t=s.querySelector('table');if(!t)return;t.style.zoom='';t.style.width='';const w=s.clientWidth;if(w&&w<DW){t.style.width=DW+'px';t.style.zoom=w/DW}})}
 function scrollEnd(c){fitT(c);c.querySelectorAll('.scroll,.chartbox').forEach(s=>s.scrollLeft=s.scrollWidth)}
 
 /* 01 ranking grid */
