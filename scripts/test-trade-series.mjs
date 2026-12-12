@@ -12,38 +12,45 @@ const sept=months.indexOf('202609');assert.ok(sept>=0);const oct=months.indexOf(
 assert.equal(completeSum([1,null,2]),null);assert.equal(completeSum([1,0,2]),3);
 assert.equal(addSeries([[1],[null]])[0],null);assert.equal(rolling([1,null,3],3)[2],null);
 assert.equal(nationalSeries('exp')[sept],1213010);
-assert.equal(months[latestIndex(nationalSeries('imp'))],'202610');
+assert.equal(months[latestIndex(nationalSeries('imp'))],'202611');
 assert.equal(months[completeCountryQuarter('exp')-1],'202606');
 assert.equal(months[completeCountryQuarter('imp')-1],'202606');
 const regional=regionSeries('exp');
 for(const region of trade.meta.regions){assert.equal(regional[region][sept],trade.regional.exp[region][sept]);assert.ok(regional[region][sept]>0);}
-const monthly=toRows(regional,'월');assert.equal(monthly.at(-1).x,'26년 10월');
+
 assert.equal(nationalSeries('exp')[oct],1182000);
 assert.equal(trade.regional.exp['유럽'][oct],281000);assert.equal(trade.regional.exp['아시아'][oct],286000);
 assert.equal(trade.grouped.exp['기타'][oct],230000);assert.equal(trade.national.cat['기초'][oct],588000);
 assert.equal(nationalSeries('imp')[oct],100037.317);
 assert.equal(trade.national.hs['3304991000'][oct],587394);
-assert.equal(trade.meta.officialImportCheck.month,'202610');
+assert.equal(trade.meta.officialImportCheck.month,'202611');
 const quarterly=toRows(regional,'분기');assert.equal(quarterly.at(-1).x,'3Q26');
 for(const region of trade.meta.regions)assert.equal(quarterly.at(-1)[region],completeSum(regional[region].slice(sept-2,sept+1))/1000);
 const total=nationalSeries('exp');
 const growth=toRows({...regional,전체:total},'월','전체',true,trade.meta.regionalBasisStart);
 for(const name of ['북미','전체']){assert.equal(growth.find(r=>r.x==='24년 10월')[name],null);assert.equal(growth.find(r=>r.x==='25년 9월')[name],null);assert.notEqual(growth.find(r=>r.x==='25년 10월')[name],null);}
 const quarterGrowth=toRows({...regional,전체:total},'분기','전체',true,trade.meta.regionalBasisStart);assert.equal(quarterGrowth.find(r=>r.x==='3Q25').전체,null);assert.notEqual(quarterGrowth.find(r=>r.x==='4Q25').전체,null);
-assert.equal(toRows({수입:nationalSeries('imp')},'월').findLast(r=>r.수입!=null).x,'26년 10월');
+assert.equal(toRows({수입:nationalSeries('imp')},'월').findLast(r=>r.수입!=null).x,'26년 11월');
 for(const group of trade.meta.g2){const values=trade.grouped.exp[group];assert.equal(values.length,months.length);assert.ok(values[sept]>0);assert.notEqual(rolling(values,3)[sept],null);}
 assert.ok(Math.abs(completeSum(Object.values(trade.grouped.exp).map(a=>a[sept]))-total[sept])<=4000);
 assert.equal(addSeries(trade.countries.map(c=>c.exp))[sept],null);
-// November 2026: partial full-month release (national, categories, six countries); no regional, import or HS values.
-assert.equal(nationalSeries('exp')[nov],1169500);assert.equal(months[latestIndex(nationalSeries('exp'))],'202611');
-assert.equal(completeSum(Object.values(trade.national.cat).map(a=>a[nov])),1169500);assert.equal(trade.national.cat['기초'][nov],627900);assert.equal(trade.national.cat['색조'][nov],133200);
-for(const region of trade.meta.regions)assert.equal(regional[region][nov],null);
-for(const group of trade.meta.g2)assert.equal(trade.grouped.exp[group][nov],null);
-assert.equal(nationalSeries('imp')[nov],null);assert.equal(trade.national.hs['3304991000'][nov],null);
-assert.deepEqual(trade.countries.filter(c=>c.exp[nov]!=null).map(c=>c.code).sort(),['CN','GB','HK','JP','PL','US']);
-for(const c of trade.countries.filter(c=>c.exp[nov]!=null))assert.equal(completeSum(Object.values(c.cat).map(a=>a[nov])),c.exp[nov]);
-assert.equal(Math.round(growth.at(-1).전체),53);assert.equal(growth.at(-1).북미,null);
-console.log('Trade regressions passed: November partial release, October Samsung export/regions and official customs HS/import, September 3Q26 and source boundary.');
+// November 2026: customs HS3304 ledger (national, HS, categories, 172 countries, regions from country mapping).
+const N=trade.national.exp[nov];assert.equal(N,1169418.993);assert.equal(months[latestIndex(nationalSeries('exp'))],'202611');
+assert.equal(nationalSeries('imp')[nov],95306.281);assert.equal(trade.national.hs['3304991000'][nov],627822.257);
+assert.ok(Math.abs(completeSum(Object.values(trade.national.cat).map(a=>a[nov]))-N)<0.01);
+for(const group of [trade.regional.exp,trade.grouped.exp]){for(const v of Object.values(group))assert.ok(v[nov]>0);assert.ok(Math.abs(completeSum(Object.values(group).map(a=>a[nov]))-N)<0.01);}
+assert.equal(trade.countries.find(c=>c.code==='US').exp[nov],252519.492);assert.ok(trade.countries.every(c=>c.exp[nov]!=null&&c.imp[nov]!=null));
+for(const c of trade.countries)assert.ok(Math.abs(completeSum(Object.values(c.cat).map(a=>a[nov]))-c.exp[nov])<0.01,c.code);
+assert.equal(toRows(regional,'월').at(-1).x,'26년 11월');
+// Source switch at 2026-11: only same-ledger pairs (customs 2025-11 vs 2026-11); no customs-vs-Samsung YoY.
+const bases=exports.yoyBases;assert.equal(JSON.stringify(bases),'["202410","202611"]');
+const bridged=toRows({...regional,전체:total},'월','전체',true,bases,exports.legacyYoySeries('regional'));
+assert.equal(Math.round(bridged.at(-1).전체*10)/10,52.9);assert.equal(bridged.at(-1).북미,null);
+assert.notEqual(bridged.find(r=>r.x==='26년 10월').북미,null);
+const catBridged=toRows({...trade.national.cat,전체:total},'월','전체',true,bases,exports.legacyYoySeries('categories'));
+for(const k of ['기초','색조','기타'])assert.notEqual(catBridged.at(-1)[k],null);
+assert.equal(Math.round(catBridged.at(-1).기초*10)/10,Math.round((627822.257/390952.741-1)*1000)/10);
+console.log('Trade regressions passed: November customs ledger, October Samsung export/regions and official customs HS/import, September 3Q26 and source boundary.');
 // Archived pairs restore the gap without comparing revised and legacy amounts.
 const legacy=read('trade-yoy-legacy');
 for(const group of ['regional','categories']){

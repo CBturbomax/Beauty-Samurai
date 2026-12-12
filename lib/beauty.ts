@@ -1,4 +1,5 @@
 import legacyYoy from '@/data/trade-yoy-legacy.json';
+import customsYoy from '@/data/trade-yoy-customs.json';
 import tradeData from '@/data/trade.json';
 import financialData from '@/data/financials.json';
 import callData from '@/data/calls.json';
@@ -20,19 +21,21 @@ export function completeCountryQuarter(field:string,region='전체'){for(let end
 
 export function regionSeries(field='exp',mode='8권역'){const r:Record<string,Series>={};for(const name of regions){const fallback=addSeries(trade.countries.filter((c:any)=>c.region===name).map((c:any)=>c[field]));r[name]=months.map((_,i)=>trade.regional?.[field]?.[name]?.[i]??fallback[i]);}if(mode==='4권역'){r['기타 지역']=addSeries(regions.slice(4).map(n=>r[n]));for(const n of regions.slice(4))delete r[n];}return r;}
 export function rangeSlice<T>(a:T[],range:string,perYear:number){return range==='전체'?a:a.slice(-(range==='24개월'?2:Number(range[0]))*perYear);}
-export function legacyYoySeries(group:'regional'|'categories'):Record<string,Series>{return Object.fromEntries(Object.entries(legacyYoy[group]).map(([k,a])=>[k,months.map(m=>a[legacyYoy.months.indexOf(m)]??null)]));}
-export function toRows(series:Record<string,(number|null)[]>,period='월',range='전체',growth=false,basisStart?:string,comparisonArchive?:Record<string,Series>):Row[]{
+/* Source switches: 2024-10 legacy customs -> Samsung/TRASS, 2026-11 Samsung -> customs ledger. YoY across a switch uses only same-source pairs. */
+export const yoyBases:string[]=[trade.meta.regionalBasisStart,customsYoy.basisStart];
+export function legacyYoySeries(group:'regional'|'categories'):Record<string,Series>{const archives:any[]=[legacyYoy,customsYoy];const keys=Array.from(new Set(archives.flatMap(a=>Object.keys(a[group]??{}))));return Object.fromEntries(keys.map(k=>[k,months.map(m=>{for(const a of archives){const v=a[group]?.[k]?.[a.months.indexOf(m)];if(v!=null)return v;}return null;})]));}
+export function toRows(series:Record<string,(number|null)[]>,period='월',range='전체',growth=false,basisStart?:string|string[],comparisonArchive?:Record<string,Series>):Row[]{
  const keys=Object.keys(series);let rows:Row[];
  if(period==='분기'){
   const buckets:Record<string,number[]>={};months.forEach((m,i)=>{const key=`${Math.ceil(Number(m.slice(4))/3)}Q${m.slice(2,4)}`;(buckets[key]??=[]).push(i)});
   rows=Object.entries(buckets).filter(([,idx])=>idx.length===3).map(([x,idx])=>({x,...Object.fromEntries(keys.map(k=>[k,idx.some(i=>series[k][i]==null)?null:sum(idx.map(i=>series[k][i]))/1000]))}));
  }else rows=months.map((m,i)=>({x:monthLabel(m),...Object.fromEntries(keys.map(k=>[k,series[k][i]==null?null:series[k][i]!/1000]))}));
  const lag=period==='분기'?4:12;
- const basisLabel=basisStart?(period==='분기'?`${Math.ceil(Number(basisStart.slice(4))/3)}Q${basisStart.slice(2,4)}`:monthLabel(basisStart)):null;const basisIndex=basisLabel?rows.findIndex(r=>r.x===basisLabel):-1;
+ const basisIndexes=(basisStart==null?[]:Array.isArray(basisStart)?basisStart:[basisStart]).map(b=>rows.findIndex(r=>r.x===(period==='분기'?`${Math.ceil(Number(b.slice(4))/3)}Q${b.slice(2,4)}`:monthLabel(b)))).filter(i=>i>=0);
  if(growth){
   // Only bridge the source transition with a complete same-vintage comparison pair.
   const archived=comparisonArchive?new Map(toRows(comparisonArchive,period,'전체',true).map(r=>[r.x,r])):null;
-  rows=rows.map((r,i)=>({x:r.x,...Object.fromEntries(keys.map(k=>[k,i<lag?null:(basisIndex>=0&&i>=basisIndex&&i-lag<basisIndex)?(archived?.get(r.x)?.[k]??null):yoy(r[k],rows[i-lag][k])]))})).slice(lag);
+  rows=rows.map((r,i)=>({x:r.x,...Object.fromEntries(keys.map(k=>[k,i<lag?null:basisIndexes.some(b=>i>=b&&i-lag<b)?(archived?.get(r.x)?.[k]??null):yoy(r[k],rows[i-lag][k])]))})).slice(lag);
  }
  while(rows.length&&keys.every(k=>rows.at(-1)![k]==null))rows.pop();
  return rangeSlice(rows,range,lag);
