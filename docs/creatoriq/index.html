@@ -25,7 +25,7 @@ nav.cats{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line)}
 nav.cats a{color:var(--m);text-decoration:none;padding:9px 14px;font-weight:600;font-size:15px;border-right:1px solid var(--line);white-space:nowrap}
 nav.cats a:hover{color:var(--t);background:var(--box)}
 nav.cats a.on{color:#0f1419;background:var(--y);font-weight:800}
-nav.cats a .kd{display:inline-block;width:6px;height:6px;border-radius:50%;background:#ED7D31;margin-left:6px;vertical-align:middle}
+nav.cats a .kd{display:inline-block;width:6px;height:6px;border-radius:50%;background:#FF8C42;margin-left:6px;vertical-align:middle}
 nav.cats a.on .kd{background:#0f1419}
 nav.secs{display:flex;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line)}
 nav.hl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:7px 0}
@@ -125,8 +125,8 @@ const CATS=[['skincare','스킨케어'],['cosmetics','색조'],['beauty','뷰티
 const REGN={'u.s.':'미국','u.k.':'영국','france':'프랑스','europe':'유럽','worldwide':'글로벌'};
 const REGO=['u.s.','u.k.','france','europe','worldwide'];
 const KB={'MEDICUBE':'메디큐브','Laneige':'라네즈','Anua':'아누아','Beauty of Joseon':'조선미녀'};
-const K={'메디큐브':'#ED7D31','라네즈':'#7FA89A','아누아':'#5B9BD5','조선미녀':'#FFCB05'};
-const PAL=['#E6E6E6','#A9B4BF','#C9B27A','#B7A3C9','#C48E86','#8FB1CF','#A5AC74','#BFA0A0','#9DB59A','#B98F5E','#7E9FB8','#A89F91','#7FA89A','#FFCB05','#5B9BD5','#ED7D31'];
+const K={'메디큐브':'#FF8C42','라네즈':'#3FD9A0','아누아':'#4DA6FF','조선미녀':'#FFD34D'};
+const PAL=['#FF5C7A','#B98CFF','#5CE1E6','#FF9ECF','#A3E635','#4DA6FF','#FF8C42','#3FD9A0','#FFD34D','#F5F5F5','#E0B07A','#8FA8FF'];
 /* 강조 상태: 상위 N(0·5·10) · K뷰티 · 직접 고른 브랜드 · 끈 브랜드 */
 const HS={top:0,kb:false,picks:new Set(),off:new Set(),touched:false};const DEFP=['아누아','조선미녀','라네즈'];const COL={};
 /* 기간: 끝에서 몇 달 떨어졌는지(fromEnd)와 길이(len) — 카테고리를 바꿔도 유지 */
@@ -184,7 +184,7 @@ function renderRank(box,regs){
     const grid=Array.from({length:10},()=>Array(G.N).fill(''));
     for(const b in G.R)G.R[b].forEach((v,i)=>{if(v)grid[v[0]-1][i]=b});
     const rows=grid.map((row,ri)=>`<tr><th>${ri+1}위</th>${row.map((b,i)=>{
-      const c=G.HL[b],st=c?`style="background:${hexA(c,.16)};color:${c}"`:'';
+      const c=G.HL[b],st=c?`style="background:${hexA(c,.22)};color:${c}"`:'';
       return `<td class="${(c?'k':'')+yrCls(G,i)}" data-b="${esc(b)}" data-i="${i}" title="${esc(b)}" ${st}><div class="nm">${esc(b)}</div></td>`}).join('')}</tr>`).join('');
     body.innerHTML=`<div class="scroll"><table class="rk">${thead(G)}<tbody>${rows}</tbody></table></div>`;fitT(body)}));
   fitT(box);
@@ -254,8 +254,8 @@ function chart(svg,G,met,hov){
 function renderMetric(box,regs,met){
   box.innerHTML='';
   regs.forEach(F=>mkCard(box,'met-'+F.id,F,`<h3>${F.name} · ${met.l}<small>${met.u}${met.calc?' · 자체 계산치':''}</small></h3>`,(c,G,body)=>{
-    const rows=rowOrder(G).map(b=>{const col=G.HL[b],st=col?`style="background:${hexA(col,.1)}"`:'';
-      return `<tr class="${col?'k':''}" data-b="${esc(b)}"><th ${col?`style="background:${hexA(col,.16)};color:${col}"`:''} title="${esc(b)}">${esc(b)}</th>${G.R[b].map((v,i)=>`<td class="${(i===G.N-1?'last':'')+yrCls(G,i)}" ${st}>${v?mval(met,met.v(v)):''}</td>`).join('')}</tr>`}).join('');
+    const rows=rowOrder(G).map(b=>{const col=G.HL[b],st=col?`style="background:${hexA(col,.12)}"`:'';
+      return `<tr class="${col?'k':''}" data-b="${esc(b)}"><th ${col?`style="background:${hexA(col,.24)};color:${col}"`:''} title="${esc(b)}">${esc(b)}</th>${G.R[b].map((v,i)=>`<td class="${(i===G.N-1?'last':'')+yrCls(G,i)}" ${st}>${v?mval(met,met.v(v)):''}</td>`).join('')}</tr>`}).join('');
     body.innerHTML=`<div class="chartbox"><svg></svg></div><div class="scroll" style="margin-top:12px"><table class="mt">${thead(G)}<tbody>${rows}</tbody></table></div>`;
     const svg=body.querySelector('svg');chart(svg,G,met,null);fitT(body);
     body.querySelectorAll('tbody tr').forEach(tr=>{tr.addEventListener('mouseenter',()=>chart(svg,G,met,tr.dataset.b));tr.addEventListener('click',()=>toggleB(tr.dataset.b))});
