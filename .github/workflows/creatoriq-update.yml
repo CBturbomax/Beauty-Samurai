@@ -2,7 +2,8 @@ name: CreatorIQ leaderboard update
 
 on:
   schedule:
-    - cron: '0 0 * * 1,4'   # 월·목 09:00 KST
+    - cron: '0 0 1-20 * *'   # 매달 1~20일은 매일 09:00 KST (새 달 데이터가 보통 월초~중순에 나옴)
+    - cron: '0 0 * * 1,4'    # 그 밖엔 월·목 09:00 KST
   workflow_dispatch:
 
 permissions:
