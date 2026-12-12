@@ -156,8 +156,18 @@ def main():
     if len(bad) > max(5, 0.1 * len(rows)):
         raise SystemExit(f'수치가 맞지 않는 행이 너무 많음 ({len(bad)}/{len(rows)}) — 원본 형식이 바뀐 듯. 아무것도 안 씀')
 
-    # 3) 붙이기
-    new_months = sorted({r['m'] for r in rows})
+    # 3) 붙이기 — 한 달 치가 다 나온 달만(페이지 묶음의 80% 이상). 일부만 나왔으면 다음에 다시 본다
+    groups = [(c, t) for c, regs in RAW.items() for t in regs]
+    new_months = []
+    for m in sorted({r['m'] for r in rows}):
+        got = {(r['cat'], r['ct']) for r in rows if r['m'] == m}
+        if sum(g in got for g in groups) < 0.8 * len(groups):
+            print(f'{m}: 아직 일부만 나옴({len(got)}묶음) — 다음 실행 때 다시 봄')
+            break
+        new_months.append(m)
+    rows = [r for r in rows if r['m'] in new_months]
+    if not rows:
+        return 0
     added, unseen = 0, set()
     by = {}
     for r in rows:
