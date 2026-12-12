@@ -36,9 +36,8 @@ nav.hl button.on{background:var(--y);color:#0f1419;font-weight:800;border-color:
 nav.hl .sep{width:1px;align-self:stretch;background:var(--line);margin:0 6px}
 nav.hl button.chip{display:inline-flex;align-items:center;gap:6px;color:#fff;background:transparent}
 nav.hl button.chip i{width:12px;height:12px;display:inline-block}
-nav.rg{display:flex;align-items:center;gap:12px;padding:6px 16px 8px;border-top:1px solid var(--line)}
-nav.rg .ttl{font-weight:800;color:var(--y)}
-nav.rg b{font-weight:800;white-space:nowrap;font-size:15px}
+.rgc{display:flex;align-items:center;gap:12px;margin:0 0 10px}
+.rgc b{font-weight:800;white-space:nowrap;font-size:15px}
 .dual{position:relative;flex:1;max-width:560px;height:26px}
 .dual::before{content:"";position:absolute;left:0;right:0;top:11px;height:4px;background:var(--line)}
 .dual .fill{position:absolute;top:11px;height:4px;background:#5B9BD5}
@@ -94,7 +93,7 @@ svg{width:100%;height:auto;display:block;font-family:inherit}
 @media(max-width:600px){body{padding:14px 6px 40px;font-size:14px}h1{font-size:25px}.sub{font-size:12.5px}header{padding-bottom:10px}
  .navwrap{position:static;margin-bottom:18px}nav.cats a{padding:5px 8px;font-size:13px}nav.secs a,nav.secs .ttl{padding:5px 8px;font-size:12.5px}
  nav.hl{gap:4px;padding:5px 0}nav.hl .ttl{padding:0 6px 0 8px;font-size:13px}nav.hl button{padding:3px 7px;font-size:12px}nav.hl .sep{display:none}
- nav.rg{padding:5px 8px 7px;gap:8px}nav.rg .ttl{font-size:13px}nav.rg b{font-size:12.5px}
+ .rgc{gap:8px;margin:0 2px 6px}.rgc b{font-size:12.5px}
  .sh{margin-bottom:8px}.sh h2,.sh .no{font-size:21px}section.sec{margin-bottom:28px}
  .card{padding:8px 4px 6px;margin-bottom:10px}.card h3{font-size:16px;margin:0 2px 6px}.card h3 small{font-size:11.5px}
  .metsw{gap:4px;margin-bottom:10px}.metsw button{padding:4px 7px;font-size:12px}
@@ -113,7 +112,6 @@ svg{width:100%;height:auto;display:block;font-family:inherit}
     <nav class="cats" id="cats"></nav>
     <nav class="secs" id="secs"></nav>
     <nav class="hl" id="hlbar"></nav>
-    <nav class="rg"><span class="ttl">기간</span><div class="dual"><div class="fill" id="rgf"></div><input type="range" id="ra" min="0" step="1" aria-label="시작 달"><input type="range" id="rb" min="0" step="1" aria-label="끝 달"></div><b id="rgl"></b></nav>
   </div>
   <div id="main"></div>
   <div class="src">자료: CreatorIQ Top 10 Leaderboard · 리더보드는 순위와 EMV만 공개 — 노출·도달·참여·크리에이터 수·게시물 수·EMV 유지율은 페이지 내부 데이터에서 추출<br>
@@ -133,7 +131,7 @@ const PAL=['#FFCB05','#5B9BD5','#ED7D31','#7FA89A','#B7A3C9','#C9B27A','#8FB1CF'
 /* 강조 상태: 상위 N(0·5·10) · K뷰티 · 직접 고른 브랜드 · 끈 브랜드 */
 const HS={top:0,kb:false,picks:new Set(),off:new Set(),touched:false};const COL={};
 /* 기간: 끝에서 몇 달 떨어졌는지(fromEnd)와 길이(len) — 카테고리를 바꿔도 유지 */
-const RG={fromEnd:0,len:9999};let MONTHS=[];
+const CR={};let MONTHS=[];
 /* cell layout after region(): [rank, emv, imp, reach, eng, cre, pos, ret]
    stored scales: emv,imp = value×1e4 ($/회), reach = value×1e5, eng = value×1e4, cre,pos = 원수, ret = 유지율×100(%) */
 const METRICS=[
@@ -184,22 +182,19 @@ function scrollEnd(c){fitT(c);c.querySelectorAll('.scroll,.chartbox').forEach(s=
 /* 01 ranking grid */
 function renderRank(box,regs){
   box.innerHTML='';
-  regs.forEach(G=>{
+  regs.forEach(F=>mkCard(box,'rk-'+F.id,F,`<h3>${F.name}</h3>`,(c,G,body)=>{
     const grid=Array.from({length:10},()=>Array(G.N).fill(''));
     for(const b in G.R)G.R[b].forEach((v,i)=>{if(v)grid[v[0]-1][i]=b});
     const rows=grid.map((row,ri)=>`<tr><th>${ri+1}위</th>${row.map((b,i)=>{
       const c=G.HL[b],st=c?`style="background:${hexA(c,.16)};color:${c}"`:'';
-      return `<td class="${(c?'k':'')+yrCls(G,i)}" data-b="${esc(b)}" data-r="${G.id}" data-i="${i}" title="${esc(b)}" ${st}><div class="nm">${esc(b)}</div></td>`}).join('')}</tr>`).join('');
-    const c=document.createElement('div');c.className='card';c.id='rk-'+G.id;
-    c.innerHTML=`<h3>${G.name}<small>${mh(G.M[0])} ~ ${mh(G.M[G.N-1])} · ${G.N}개월</small></h3><div class="scroll"><table class="rk" style="${tblW(G,52,74)}">${thead(G)}<tbody>${rows}</tbody></table></div>`;
-    box.appendChild(c);
-  });
+      return `<td class="${(c?'k':'')+yrCls(G,i)}" data-b="${esc(b)}" data-i="${i}" title="${esc(b)}" ${st}><div class="nm">${esc(b)}</div></td>`}).join('')}</tr>`).join('');
+    body.innerHTML=`<div class="scroll"><table class="rk">${thead(G)}<tbody>${rows}</tbody></table></div>`;fitT(body)}));
   fitT(box);
   if(box._w)return;box._w=1;
   box.addEventListener('click',e=>{const td=e.target.closest('td');if(td&&td.dataset.b)toggleB(td.dataset.b)});
   box.addEventListener('mouseover',e=>{const td=e.target.closest('td');if(!td||!td.dataset.b)return;const b=td.dataset.b;
     box.querySelectorAll('td').forEach(x=>x.classList.toggle('hl',x.dataset.b===b));
-    const G=window._regs.find(g=>g.id===td.dataset.r),v=G.R[b][+td.dataset.i];
+    const G=td.closest('.card')._V,v=G.R[b][+td.dataset.i];
     tipShow(e,`<b>${esc(b)}</b> <span style="color:var(--m)">${G.name} ${mh(G.M[+td.dataset.i])}</span><br>${v[0]}위 · EMV $${comma(v[1]/100)}M${v[2]==null?'':` · 노출 ${comma(v[2]/100)}M`}${v[5]==null?'':` · 크리에이터 ${comma(v[5])}명`}`)});
   box.addEventListener('mousemove',e=>{if(tip.style.opacity==1)tipMove(e)});
   box.addEventListener('mouseleave',()=>{box.querySelectorAll('td.hl').forEach(x=>x.classList.remove('hl'));tipHide()});
@@ -258,18 +253,13 @@ function chart(svg,G,met,hov){
 /* metric block (chart + table) for current MET */
 function renderMetric(box,regs,met){
   box.innerHTML='';
-  regs.forEach(G=>{
-    const c=document.createElement('div');c.className='card';c.id='met-'+G.id;
+  regs.forEach(F=>mkCard(box,'met-'+F.id,F,`<h3>${F.name} · ${met.l}<small>${met.u}${met.calc?' · 자체 계산치':''}</small></h3>`,(c,G,body)=>{
     const rows=rowOrder(G).map(b=>{const col=G.HL[b],st=col?`style="background:${hexA(col,.1)}"`:'';
       return `<tr class="${col?'k':''}" data-b="${esc(b)}"><th ${col?`style="background:${hexA(col,.16)};color:${col}"`:''} title="${esc(b)}">${esc(b)}</th>${G.R[b].map((v,i)=>`<td class="${(i===G.N-1?'last':'')+yrCls(G,i)}" ${st}>${v?mval(met,met.v(v)):''}</td>`).join('')}</tr>`}).join('');
-    c.innerHTML=`<h3>${G.name} · ${met.l}<small>${met.u}${met.calc?' · 자체 계산치':''}</small></h3><div class="chartbox"><svg></svg></div>
-      <div class="scroll" style="margin-top:12px"><table class="mt" style="${tblW(G,170,58)}">${thead(G)}<tbody>${rows}</tbody></table></div>`;
-    box.appendChild(c);
-    const svg=c.querySelector('svg');chart(svg,G,met,null);
-    c.querySelectorAll('tbody tr').forEach(tr=>{tr.addEventListener('mouseenter',()=>chart(svg,G,met,tr.dataset.b));tr.addEventListener('click',()=>toggleB(tr.dataset.b))});
-    c.querySelector('tbody').addEventListener('mouseleave',()=>chart(svg,G,met,null));
-  });
-  scrollEnd(box);
+    body.innerHTML=`<div class="chartbox"><svg></svg></div><div class="scroll" style="margin-top:12px"><table class="mt">${thead(G)}<tbody>${rows}</tbody></table></div>`;
+    const svg=body.querySelector('svg');chart(svg,G,met,null);fitT(body);
+    body.querySelectorAll('tbody tr').forEach(tr=>{tr.addEventListener('mouseenter',()=>chart(svg,G,met,tr.dataset.b));tr.addEventListener('click',()=>toggleB(tr.dataset.b))});
+    body.querySelector('tbody').addEventListener('mouseleave',()=>chart(svg,G,met,null))}));
 }
 
 /* category nav */
@@ -294,17 +284,19 @@ function hlBar(act){
     (act.length?'<span class="sep"></span>'+act.map(b=>`<button class="chip" data-b="${esc(b)}"><i style="background:${COL[b]}"></i>${esc(b)}</button>`).join(''):'')}
 function keepScroll(f){const pos=[...document.querySelectorAll('#main .card')].map(c=>[c.id,[...c.querySelectorAll('.scroll,.chartbox')].map(x=>x.scrollLeft)]);
   f();pos.forEach(([id,a])=>{const c=document.getElementById(id);if(c)c.querySelectorAll('.scroll,.chartbox').forEach((x,i)=>{if(a[i]!=null)x.scrollLeft=a[i]})})}
-function view(G,a,b){const M=[],ix=[];G.M.forEach((m,i)=>{if(m>=a&&m<=b){M.push(m);ix.push(i)}});
-  const R={};for(const k in G.R){const v=ix.map(i=>G.R[k][i]);if(v.some(x=>x))R[k]=v}
-  return Object.assign({},G,{M,N:M.length,R,HL:{}})}
-function rgSet(){const n=MONTHS.length;RG.len=Math.max(1,Math.min(RG.len,n));RG.fromEnd=Math.max(0,Math.min(RG.fromEnd,n-RG.len));
-  const bi=n-1-RG.fromEnd,ai=bi-RG.len+1,ra=$('#ra'),rb=$('#rb');ra.max=rb.max=n-1;ra.value=ai;rb.value=bi;
-  $('#rgf').style.left=(n>1?ai/(n-1)*100:0)+'%';$('#rgf').style.width=(n>1?(bi-ai)/(n-1)*100:100)+'%';
-  $('#rgl').textContent=`${ms(MONTHS[ai])} ~ ${ms(MONTHS[bi])} · ${RG.len}개월`;
-  window._regs=window._full.map(G=>view(G,MONTHS[ai],MONTHS[bi])).filter(G=>G.N)}
-let rgT=0;function rgIn(e){let a=+$('#ra').value,b=+$('#rb').value;if(a>b){if(e.target.id==='ra')a=b;else b=a;$('#ra').value=a;$('#rb').value=b}
-  RG.len=b-a+1;RG.fromEnd=MONTHS.length-1-b;rgSet();cancelAnimationFrame(rgT);rgT=requestAnimationFrame(redraw)}
-$('#ra').addEventListener('input',rgIn);$('#rb').addEventListener('input',rgIn);
+function view(G,ai,bi){const M=G.M.slice(ai,bi+1),R={};for(const k in G.R){const v=G.R[k].slice(ai,bi+1);if(v.some(x=>x))R[k]=v}return Object.assign({},G,{M,N:M.length,R})}
+function rgHtml(k,G){const r=CR[k]||[0,G.N-1];return `<div class="rgc"><div class="dual"><div class="fill"></div><input type="range" class="ra" min="0" max="${G.N-1}" step="1" value="${r[0]}" aria-label="시작 달"><input type="range" class="rb" min="0" max="${G.N-1}" step="1" value="${r[1]}" aria-label="끝 달"></div><b></b></div>`}
+function rgLbl(card){const G=card._F,r=CR[card.dataset.k]||[0,G.N-1],n=G.N,f=card.querySelector('.rgc .fill');
+  f.style.left=(n>1?r[0]/(n-1)*100:0)+'%';f.style.width=(n>1?(r[1]-r[0])/(n-1)*100:100)+'%';
+  card.querySelector('.rgc b').textContent=`${ms(G.M[r[0]])} ~ ${ms(G.M[r[1]])} · ${r[1]-r[0]+1}개월`}
+function cardView(card){const G=card._F,r=CR[card.dataset.k]||[0,G.N-1];return view(G,r[0],r[1])}
+function mkCard(box,id,G,h3,fill){const c=document.createElement('div');c.className='card';c.id=id;c.dataset.k=id;c._F=G;
+  c.innerHTML=h3+rgHtml(id,G)+'<div class="body"></div>';box.appendChild(c);c._fill=()=>{c._V=cardView(c);fill(c,c._V,c.querySelector('.body'))};rgLbl(c);c._fill();return c}
+let rgT=0;
+document.addEventListener('input',e=>{const t=e.target;if(!t.matches||!t.matches('.rgc input'))return;
+  const card=t.closest('.card'),w=t.parentNode,ra=w.querySelector('.ra'),rb=w.querySelector('.rb');let a=+ra.value,b=+rb.value;
+  if(a>b){if(t===ra)a=b;else b=a;ra.value=a;rb.value=b}
+  CR[card.dataset.k]=[a,b];rgLbl(card);cancelAnimationFrame(rgT);rgT=requestAnimationFrame(()=>card._fill())});
 let rzW=innerWidth;addEventListener('resize',()=>{if(Math.abs(innerWidth-rzW)<40)return;rzW=innerWidth;cancelAnimationFrame(rgT);rgT=requestAnimationFrame(redraw)});
 function redraw(){const regs=window._regs,act=paint(regs);hlBar(act);
   keepScroll(()=>{renderRank($('#rank'),regs);renderMetric($('#met'),regs,MET)})}
@@ -325,7 +317,7 @@ function show(cat){
   const label=CATS.find(c=>c[0]===cat)[1];
   document.querySelectorAll('#cats a').forEach(a=>a.classList.toggle('on',a.dataset.c===cat));
   const full=REGO.filter(r=>RAW[cat][r]).map(r=>region(cat,r));window._full=full;
-  MONTHS=[...new Set(full.flatMap(G=>G.M))].sort();rgSet();const regs=window._regs;
+  MONTHS=[...new Set(full.flatMap(G=>G.M))].sort();for(const k in CR)delete CR[k];window._regs=full;const regs=full;
   HS.picks.clear();HS.off.clear();if(!HS.touched){HS.kb=hasK(cat);HS.top=HS.kb?0:5}
   const act=paint(regs);hlBar(act);
   const s0=MONTHS[0],s1=MONTHS[MONTHS.length-1];
