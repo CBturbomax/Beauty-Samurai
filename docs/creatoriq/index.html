@@ -125,8 +125,14 @@ const CATS=[['skincare','스킨케어'],['cosmetics','색조'],['beauty','뷰티
 const REGN={'u.s.':'미국','u.k.':'영국','france':'프랑스','europe':'유럽','worldwide':'글로벌'};
 const REGO=['u.s.','u.k.','france','europe','worldwide'];
 const KB={'MEDICUBE':'메디큐브','Laneige':'라네즈','Anua':'아누아','Beauty of Joseon':'조선미녀'};
-const K={};
-const PAL=['#4E79A7','#F28E2B','#E15759','#76B7B2','#59A14F','#EDC948','#B07AA1','#FF9DA7','#9C755F','#BAB0AC'];
+let K=null;
+function buildFix(){const W={},S=[];
+  for(const c in RAW)for(const rg in RAW[c]){const G=region(c,rg),set=G.topL.slice(0,5);DEFP.forEach(b=>{if(G.R[b]&&!set.includes(b))set.push(b)});S.push(set);
+    G.topL.slice(0,10).forEach((b,i)=>W[b]=(W[b]||0)+(10-i));set.forEach(b=>W[b]=(W[b]||0)+3)}
+  const F={},bs=[...new Set(S.flat())].sort((a,b)=>W[b]-W[a]);
+  bs.forEach(b=>{const used=new Set();S.forEach(set=>{if(set.includes(b))set.forEach(x=>F[x]&&used.add(F[x]))});const c=PAL.find(c=>!used.has(c));if(c)F[b]=c});
+  return F}
+const PAL=['#4E79A7','#F28E2B','#59A14F','#B07AA1','#EDC948','#76B7B2','#E15759','#FF9DA7','#9C755F','#BAB0AC'];
 /* 강조 상태: 상위 N(0·5·10) · K뷰티 · 직접 고른 브랜드 · 끈 브랜드 */
 const HS={top:0,kb:false,picks:new Set(),off:new Set(),touched:false};const DEFP=['아누아','조선미녀','라네즈'];const COL={};
 /* 기간: 끝에서 몇 달 떨어졌는지(fromEnd)와 길이(len) — 카테고리를 바꿔도 유지 */
@@ -164,7 +170,7 @@ function region(cat,rg){
   const names=o.b.map(n=>KB[n]||n),R={};names.forEach(n=>R[n]=Array(M.length).fill(null));
   o.m.forEach((row,i)=>{if(row)row.forEach((cell,r)=>{R[names[cell[0]]][i]=[r+1].concat(cell.slice(1))})});
   let li=M.length-1;while(li>0&&!o.m[li])li--;const topL=(o.m[li]||[]).map(cell=>names[cell[0]]);
-  const ks=Object.keys(K).filter(b=>R[b]);
+  const ks=Object.values(KB).filter(b=>R[b]);
   return {id:rg,name:REGN[rg],M,N:M.length,R,HL:{},topL,ks};
 }
 const tip=$('#tip');
@@ -275,6 +281,7 @@ function paint(regs){
   for(const b in COL)if(!act.includes(b))delete COL[b];
   const L=regs.map(hlList);
   L.forEach(l=>{const seen=new Set();l.forEach(b=>{if(COL[b]&&seen.has(COL[b]))delete COL[b];if(COL[b])seen.add(COL[b])})});
+  if(!K)K=buildFix();
   act.forEach((b,j)=>{if(COL[b])return;const used=new Set();L.forEach(l=>{if(l.includes(b))l.forEach(x=>COL[x]&&used.add(COL[x]))});
     COL[b]=(K[b]&&!used.has(K[b]))?K[b]:(PAL.find(c=>!used.has(c))||PAL[j%PAL.length])});
   regs.forEach((G,i)=>{G.HL={};L[i].forEach(b=>G.HL[b]=COL[b])});
