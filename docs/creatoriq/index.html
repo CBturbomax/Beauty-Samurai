@@ -127,9 +127,9 @@ const REGN={'u.s.':'미국','u.k.':'영국','france':'프랑스','europe':'유�
 const REGO=['u.s.','u.k.','france','europe','worldwide'];
 const KB={'MEDICUBE':'메디큐브','Laneige':'라네즈','Anua':'아누아','Beauty of Joseon':'조선미녀'};
 const K={'메디큐브':'#ED7D31','라네즈':'#7FA89A','아누아':'#5B9BD5','조선미녀':'#FFCB05'};
-const PAL=['#FFCB05','#5B9BD5','#ED7D31','#7FA89A','#B7A3C9','#C9B27A','#8FB1CF','#C48E86','#A5AC74','#D9D9D9','#8C9BAB','#B98F5E','#7E9FB8','#BFA0A0','#9DB59A','#A89F91'];
+const PAL=['#E6E6E6','#A9B4BF','#C9B27A','#B7A3C9','#C48E86','#8FB1CF','#A5AC74','#BFA0A0','#9DB59A','#B98F5E','#7E9FB8','#A89F91','#7FA89A','#FFCB05','#5B9BD5','#ED7D31'];
 /* 강조 상태: 상위 N(0·5·10) · K뷰티 · 직접 고른 브랜드 · 끈 브랜드 */
-const HS={top:0,kb:false,picks:new Set(),off:new Set(),touched:false};const COL={};
+const HS={top:0,kb:false,picks:new Set(),off:new Set(),touched:false};const DEFP=['아누아','조선미녀','라네즈'];const COL={};
 /* 기간: 끝에서 몇 달 떨어졌는지(fromEnd)와 길이(len) — 카테고리를 바꿔도 유지 */
 const CR={};let MONTHS=[];
 /* cell layout after region(): [rank, emv, imp, reach, eng, cre, pos, ret]
@@ -174,7 +174,7 @@ function tipHide(){tip.style.opacity=0}
 const yrCls=(G,i)=>i>0&&G.M[i].endsWith('-01')?' yr':'';
 const ms=m=>`${m.slice(2,4)}.${m.slice(5)}`;
 function thead(G){const ys=[];G.M.forEach((m,i)=>{const y=m.slice(0,4);if(!ys.length||ys[ys.length-1].y!==y)ys.push({y,n:1,i});else ys[ys.length-1].n++});
-  return `<thead><tr class="yrow"><th rowspan="2"></th>${ys.map(o=>`<th colspan="${o.n}" class="${o.i>0?'yr':''}">${o.n>=3?o.y:"'"+o.y.slice(2)}</th>`).join('')}</tr><tr>${G.M.map((m,i)=>`<th class="${(i===G.N-1?'last':'')+yrCls(G,i)}">${+m.slice(5)}</th>`).join('')}</tr></thead>`}
+  return `<thead><tr class="yrow"><th rowspan="2"></th>${ys.map(o=>`<th colspan="${o.n}" class="${o.i>0?'yr':''}">${o.n>=2?o.y.slice(2)+'년':"'"+o.y.slice(2)}</th>`).join('')}</tr><tr>${G.M.map((m,i)=>`<th class="${(i===G.N-1?'last':'')+yrCls(G,i)}">${+m.slice(5)}${G.N<=30?'월':''}</th>`).join('')}</tr></thead>`}
 const tblW=()=>'';
 const DW=1100;function fitT(root){root.querySelectorAll('.scroll').forEach(s=>{const t=s.querySelector('table');if(!t)return;t.style.zoom='';t.style.width='';const w=s.clientWidth;if(w&&w<DW){t.style.width=DW+'px';t.style.zoom=w/DW}})}
 function scrollEnd(c){fitT(c);c.querySelectorAll('.scroll,.chartbox').forEach(s=>s.scrollLeft=s.scrollWidth)}
@@ -219,7 +219,7 @@ function chart(svg,G,met,hov){
     el('text',{x:m.l-(P?6:12),y:y(v)+5,'text-anchor':'end','font-size':F,fill:'rgba(255,255,255,.5)'},svg,s<1?v.toFixed(s<0.1?2:1):comma(v))}
   G.M.forEach((mm,i)=>{const mo=+mm.slice(5);
     if(!SKIP||i===N-1||mo%3===1)el('text',{x:x(i),y:H-m.b+(P?18:24),'text-anchor':'middle','font-size':F,fill:i===N-1?'#fff':'rgba(255,255,255,.5)','font-weight':i===N-1?800:400},svg,NUM?String(mo):mo+'월');
-    if(mo===1||i===0){el('text',{x:x(i)-(P?8:14),y:H-m.b+(P?36:48),'font-size':P?11:15,'font-weight':800,fill:'#fff'},svg,P?mm.slice(0,4)+'년':mm.slice(0,4));
+    if(mo===1||i===0){el('text',{x:x(i)-(P?8:14),y:H-m.b+(P?36:48),'font-size':P?11:15,'font-weight':800,fill:'#fff'},svg,mm.slice(2,4)+'년');
       if(i>0)el('line',{x1:x(i)-pw/N/2,x2:x(i)-pw/N/2,y1:m.t-8,y2:H-m.b+6,stroke:'#3a4754','stroke-dasharray':'2 4'},svg)}});
   const path=a=>{let d='',p=false;a.forEach((v,i)=>{const dv=v?met.v(v):null;if(dv==null){p=false;return}d+=(p?'L':'M')+x(i)+' '+y(dv);p=true});return d};
   const isH=b=>b in G.HL;
@@ -285,11 +285,12 @@ function hlBar(act){
 function keepScroll(f){const pos=[...document.querySelectorAll('#main .card')].map(c=>[c.id,[...c.querySelectorAll('.scroll,.chartbox')].map(x=>x.scrollLeft)]);
   f();pos.forEach(([id,a])=>{const c=document.getElementById(id);if(c)c.querySelectorAll('.scroll,.chartbox').forEach((x,i)=>{if(a[i]!=null)x.scrollLeft=a[i]})})}
 function view(G,ai,bi){const M=G.M.slice(ai,bi+1),R={};for(const k in G.R){const v=G.R[k].slice(ai,bi+1);if(v.some(x=>x))R[k]=v}return Object.assign({},G,{M,N:M.length,R})}
-function rgHtml(k,G){const r=CR[k]||[0,G.N-1];return `<div class="rgc"><div class="dual"><div class="fill"></div><input type="range" class="ra" min="0" max="${G.N-1}" step="1" value="${r[0]}" aria-label="시작 달"><input type="range" class="rb" min="0" max="${G.N-1}" step="1" value="${r[1]}" aria-label="끝 달"></div><b></b></div>`}
-function rgLbl(card){const G=card._F,r=CR[card.dataset.k]||[0,G.N-1],n=G.N,f=card.querySelector('.rgc .fill');
+function defR(G){let a=G.M.findIndex(m=>m>='2025-01');if(a<0)a=0;return[a,G.N-1]}
+function rgHtml(k,G){const r=CR[k]||defR(G);return `<div class="rgc"><div class="dual"><div class="fill"></div><input type="range" class="ra" min="0" max="${G.N-1}" step="1" value="${r[0]}" aria-label="시작 달"><input type="range" class="rb" min="0" max="${G.N-1}" step="1" value="${r[1]}" aria-label="끝 달"></div><b></b></div>`}
+function rgLbl(card){const G=card._F,r=CR[card.dataset.k]||defR(G),n=G.N,f=card.querySelector('.rgc .fill');
   f.style.left=(n>1?r[0]/(n-1)*100:0)+'%';f.style.width=(n>1?(r[1]-r[0])/(n-1)*100:100)+'%';
-  card.querySelector('.rgc b').textContent=`${ms(G.M[r[0]])} ~ ${ms(G.M[r[1]])} · ${r[1]-r[0]+1}개월`}
-function cardView(card){const G=card._F,r=CR[card.dataset.k]||[0,G.N-1];return view(G,r[0],r[1])}
+  card.querySelector('.rgc b').textContent=`${mh(G.M[r[0]])} ~ ${mh(G.M[r[1]])} · ${r[1]-r[0]+1}개월`}
+function cardView(card){const G=card._F,r=CR[card.dataset.k]||defR(G);return view(G,r[0],r[1])}
 function mkCard(box,id,G,h3,fill){const c=document.createElement('div');c.className='card';c.id=id;c.dataset.k=id;c._F=G;
   c.innerHTML=h3+rgHtml(id,G)+'<div class="body"></div>';box.appendChild(c);c._fill=()=>{c._V=cardView(c);fill(c,c._V,c.querySelector('.body'))};rgLbl(c);c._fill();return c}
 let rgT=0;
@@ -318,7 +319,7 @@ function show(cat){
   document.querySelectorAll('#cats a').forEach(a=>a.classList.toggle('on',a.dataset.c===cat));
   const full=REGO.filter(r=>RAW[cat][r]).map(r=>region(cat,r));window._full=full;
   MONTHS=[...new Set(full.flatMap(G=>G.M))].sort();for(const k in CR)delete CR[k];window._regs=full;const regs=full;
-  HS.picks.clear();HS.off.clear();if(!HS.touched){HS.kb=hasK(cat);HS.top=HS.kb?0:5}
+  HS.picks.clear();HS.off.clear();if(!HS.touched){HS.kb=false;HS.top=5;DEFP.forEach(b=>HS.picks.add(b))}
   const act=paint(regs);hlBar(act);
   const s0=MONTHS[0],s1=MONTHS[MONTHS.length-1];
   $('#title').textContent=`CreatorIQ ${label} TOP10`;
