@@ -25,7 +25,7 @@ nav.cats{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line)}
 nav.cats a{color:var(--m);text-decoration:none;padding:9px 14px;font-weight:600;font-size:15px;border-right:1px solid var(--line);white-space:nowrap}
 nav.cats a:hover{color:var(--t);background:var(--box)}
 nav.cats a.on{color:#0f1419;background:var(--y);font-weight:800}
-nav.cats a .kd{display:inline-block;width:6px;height:6px;border-radius:50%;background:#C0504D;margin-left:6px;vertical-align:middle}
+nav.cats a .kd{display:inline-block;width:6px;height:6px;border-radius:50%;background:#F28E2B;margin-left:6px;vertical-align:middle}
 nav.cats a.on .kd{background:#0f1419}
 nav.secs{display:flex;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line)}
 nav.hl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:7px 0}
@@ -125,8 +125,8 @@ const CATS=[['skincare','스킨케어'],['cosmetics','색조'],['beauty','뷰티
 const REGN={'u.s.':'미국','u.k.':'영국','france':'프랑스','europe':'유럽','worldwide':'글로벌'};
 const REGO=['u.s.','u.k.','france','europe','worldwide'];
 const KB={'MEDICUBE':'메디큐브','Laneige':'라네즈','Anua':'아누아','Beauty of Joseon':'조선미녀'};
-const K={'메디큐브':'#C0504D','라네즈':'#70AD47','아누아':'#5B9BD5','조선미녀':'#FFC000'};
-const PAL=['#4472C4','#A5A5A5','#8064A2','#ED7D31','#4BACC6','#9E480E','#997300','#5B9BD5','#70AD47','#FFC000','#C0504D'];
+const K={};
+const PAL=['#4E79A7','#F28E2B','#E15759','#76B7B2','#59A14F','#EDC948','#B07AA1','#FF9DA7','#9C755F','#BAB0AC'];
 /* 강조 상태: 상위 N(0·5·10) · K뷰티 · 직접 고른 브랜드 · 끈 브랜드 */
 const HS={top:0,kb:false,picks:new Set(),off:new Set(),touched:false};const DEFP=['아누아','조선미녀','라네즈'];const COL={};
 /* 기간: 끝에서 몇 달 떨어졌는지(fromEnd)와 길이(len) — 카테고리를 바꿔도 유지 */
