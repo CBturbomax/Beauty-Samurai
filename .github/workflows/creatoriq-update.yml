@@ -1,0 +1,39 @@
+name: CreatorIQ leaderboard update
+
+on:
+  schedule:
+    - cron: '0 0 * * 1,4'   # 월·목 09:00 KST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: tracker-build-main
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Fetch CreatorIQ and append new months
+        run: python3 scripts/update_creatoriq.py
+      - name: Commit and rebuild site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -n "$(git status --porcelain -- public/creatoriq)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add public/creatoriq
+            git commit -m "CreatorIQ 리더보드 새 달 반영"
+            git push
+            gh workflow run build-tracker.yml --ref main
+          else
+            echo "새 달 없음"
+          fi
