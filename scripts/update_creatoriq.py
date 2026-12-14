@@ -21,8 +21,19 @@ def fetch(url):
     req = urllib.request.Request(url, headers={
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36',
         'Accept': 'text/html,application/xhtml+xml', 'Accept-Language': 'en-US,en;q=0.9'})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return r.read().decode('utf-8', 'replace')
+    # 원본 사이트가 가끔 한 번씩 403을 돌려줌(12-14 실패) → 잠깐 쉬었다 몇 번 더 시도
+    import time, urllib.error
+    waits = [30, 90, 180]
+    for i in range(len(waits) + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return r.read().decode('utf-8', 'replace')
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError) as e:
+            code = getattr(e, 'code', None)
+            if i == len(waits) or (code is not None and code not in (403, 408, 429) and code < 500):
+                raise
+            print(f'받기 실패({code or e}) — {waits[i]}초 뒤 다시 ({i + 1}/{len(waits)})')
+            time.sleep(waits[i])
 
 
 def extract(html):
