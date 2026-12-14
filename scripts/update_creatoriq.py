@@ -4,7 +4,7 @@
 표준 라이브러리만 쓴다. 이미 있는 달은 건드리지 않고, 페이지보다 뒤의 달만 붙인다.
 값이 이상하면(필드 검증 실패가 많으면) 아무것도 쓰지 않고 실패로 끝낸다.
 """
-import argparse, datetime, json, re, sys, urllib.request
+import argparse, datetime, json, re, sys, time, urllib.error, urllib.request
 from pathlib import Path
 
 URL = 'https://www.creatoriq.com/top-10-leaderboard'
@@ -22,7 +22,6 @@ def fetch(url):
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36',
         'Accept': 'text/html,application/xhtml+xml', 'Accept-Language': 'en-US,en;q=0.9'})
     # 원본 사이트가 가끔 한 번씩 403을 돌려줌(12-14 실패) → 잠깐 쉬었다 몇 번 더 시도
-    import time, urllib.error
     waits = [30, 90, 180]
     for i in range(len(waits) + 1):
         try:
