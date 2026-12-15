@@ -1,4 +1,4 @@
-import {useEffect,useMemo,useRef,useState} from 'react';
+import {createContext,useCallback,useContext,useEffect,useId,useMemo,useRef,useState,ReactNode,Dispatch,SetStateAction} from 'react';
 import {number,Row} from '@/lib/beauty';
 
 /* Earning-Samurai segment-chart style SVG: lines (or bars), a number in the line's colour on every point that has room,
@@ -10,25 +10,36 @@ export const palette=['#FFCB05','#5B9BD5','#ED7D31','#62B786','#B995D2','#4DC4B9
 const named:Record<string,string>={'중화권':'#FFCB05','아시아':'#ED7D31','북미':'#5B9BD5','유럽':'#62B786','기타 지역':'#8996A5','코스맥스':'#FFCB05','한국콜마':'#5B9BD5','한국콜마(이노엔 제외)':'#5B9BD5','코스메카코리아':'#ED7D31','3사 합산':'#FFFFFF','전체':'#FFFFFF','기초':'#FFCB05','색조':'#5B9BD5','기타':'#ED7D31','미국':'#5B9BD5','일본':'#B995D2','동남아시아':'#ED7D31','중화권외':'#5B9BD5','생산능력':'#5B9BD5','생산실적':'#ED7D31','가동률':'#FFCB05','영국':'#5B9BD5','러시아':'#ED7D31','네덜란드':'#FFCB05','폴란드':'#62B786','프랑스':'#B995D2','독일':'#4DC4B9','튀르키예':'#D3AC55','에스토니아':'#E78A87'};
 export const color=(k:string,i:number)=>named[k]||(k.startsWith('기타 ')?'#8996A5':palette[i%palette.length]);
 
-const W=880,H=420,L=62,R=14,EX=112,T=26,B=44;
-const PW=W-L-R,PH=H-T-B,BASE=H-B,VW=W+EX;
+const W=880,L=62,R=14,EX=112,T=26,PH=350;
+const PW=W-L-R,VW=W+EX;
 const FS=14,AX=15;
 const textW=(s:string,px:number)=>Array.from(s).reduce((w,c)=>w+(/[가-힣]/.test(c)?px:/[0-9]/.test(c)?px*.6:c===','||c==='.'?px*.3:px*.62),0);
-const niceStride=(need:number,set:number[])=>set.find(s=>s>=need)??set.at(-1)!;
 function niceTicks(lo:number,hi:number){if(lo===hi){hi=lo+1;}const raw=(hi-lo)/4,p=Math.pow(10,Math.floor(Math.log10(raw))),m=raw/p,step=(m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*p;const a=Math.floor(lo/step)*step,b=Math.ceil(hi/step)*step;const t:number[]=[];for(let v=a;v<=b+step/2;v+=step)t.push(Math.round(v*1e6)/1e6);return t;}
 /* '26년 11월' / '3Q26' -> month number, so a YoY chart that starts a year later still follows its amount chart's window */
 function allKey(x:string):number|null{let r=/^(\d+)년 (\d+)월$/.exec(x);if(r)return +r[1]*12+(+r[2]-1);r=/^(\d)Q(\d+)$/.exec(x);if(r)return +r[2]*12+(+r[1]*3-1);return null;}
 
-export type Link={win:[string,string]|null;set:(w:[string,string]|null)=>void;hist:[string,string][]};
-type Props={rows:Row[];keys:string[];kind?:string;unit?:string;stack?:boolean;labels?:boolean;initialHidden?:string[];initialCount?:number;link?:Link};
+export type Link={win:[string,string]|null;set:(w:[string,string]|null)=>void;hist:[string,string][];hidden?:string[];setHidden?:Dispatch<SetStateAction<string[]>>};
+type Props={rows:Row[];keys:string[];kind?:string;unit?:string;stack?:boolean;labels?:boolean;initialHidden?:string[];initialCount?:number;link?:Link;legend?:boolean;table?:string};
 
-export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialHidden=[],initialCount,link}:Props){
+/* Tables are not drawn under their charts: each chart hands its table to the nearest TableDock, which lists them all
+   below the charts, in page order, so an amount chart and its YoY chart sit right next to each other. */
+type DockItem={title:string;rows:Row[];allRows:Row[];keys:string[];allKeys:string[];unit:string};
+const DockCtx=createContext<((id:string,d:DockItem|null)=>void)|null>(null);
+export const PanelTitle=createContext<string|undefined>(undefined);
+export function TableDock({children}:{children:ReactNode}){
+  const [items,setItems]=useState<[string,DockItem][]>([]);
+  const reg=useCallback((id:string,d:DockItem|null)=>setItems(p=>{const i=p.findIndex(e=>e[0]===id);if(!d)return i<0?p:p.filter(e=>e[0]!==id);if(i<0)return [...p,[id,d]];const n=p.slice();n[i]=[id,d];return n;}),[]);
+  return <DockCtx.Provider value={reg}>{children}{items.length>0&&<div className="dock"><div className="section-line dock-head"><h2>시계열 표</h2></div>{items.map(([id,d])=><SeriesTable key={id} {...d}/>)}</div>}</DockCtx.Provider>;
+}
+
+export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialHidden=[],initialCount,link,legend=true,table}:Props){
   /* A newest period with no value for any series of this chart is not drawn. */
   let shown=allRows.length;while(shown>1&&keys.every(k=>allRows[shown-1][k]==null))shown--;
   const rows=shown===allRows.length?allRows:allRows.slice(0,shown);
   const n=rows.length;
   const def:[number,number]=[Math.max(0,n-(initialCount??n)),Math.max(0,n-1)];
-  const [hidden,setHidden]=useState<string[]>(initialHidden);
+  const [ownHidden,setOwnHidden]=useState<string[]>(initialHidden);
+  const hidden=link?.hidden??ownHidden,setHidden=link?.setHidden??setOwnHidden;
   const [own,setOwn]=useState<[string,string]|null>(null);
   const ownHist=useRef<[string,string][]>([]);
   const [hover,setHover]=useState<number|null>(null);
@@ -47,6 +58,16 @@ export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialH
   const pctUnit=unit==='%';
   const f=(v:number|null|undefined)=>v==null?'—':number(v)+(pctUnit?'%':'');
 
+  /* every period gets its own label; when they don't fit side by side they stand upright and the chart grows downward */
+  const step0=PW/Math.max(view.length,1);
+  const horiz=view.every(r=>textW(r.x,AX)+8<=step0);
+  const xFs=horiz?AX:Math.max(9,Math.min(AX,step0*.92));
+  const B=horiz?44:Math.ceil(Math.max(0,...view.map(r=>textW(r.x,xFs))))+20,H=T+PH+B,BASE=H-B;
+
+  const dock=useContext(DockCtx),panelTitle=useContext(PanelTitle),tableTitle=table??panelTitle,id=useId();
+  useEffect(()=>()=>dock?.(id,null),[dock,id]);
+  useEffect(()=>{if(dock&&tableTitle)dock(id,{title:tableTitle,rows:view,allRows:rows,keys:visible,allKeys:keys,unit});},[dock,id,tableTitle,allRows,shown,lo,hi,visible.join('|'),keys.join('|'),unit]);
+
   const g=useMemo(()=>{
     const m=view.length,step=PW/Math.max(m,1),cx=(i:number)=>L+step*(i+.5);
     const stacks=view.map(r=>{let up=0,down=0;const seg:Record<string,[number,number]>={};for(const k of visible){const v=r[k];if(v==null)continue;if(v>=0){seg[k]=[up,up+v];up+=v}else{seg[k]=[down+v,down];down+=v}}return {seg,up,down,total:visible.some(k=>r[k]!=null)?visible.reduce((t,k)=>t+(r[k]??0),0):null};});
@@ -61,10 +82,8 @@ export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialH
   const {m,step,cx,stacks,ticks,y}=g;
   const last=m-1;
 
-  /* x labels: monthly '26년 11월' (stride), quarterly '3Q26'; thin separators at each new year */
+  /* thin separators at each new year */
   const monthly=/년 \d+월$/.test(view[0]?.x??'');
-  const xNeed=(textW(monthly?'26년 11월':'3Q26',AX)+12)/step;
-  const xStride=niceStride(xNeed,monthly?[1,2,3,4,6,12,24]:[1,2,4,8,12]);
   const newYear=(x:string)=>monthly?/ 1월$/.test(x):/^1Q/.test(x);
 
   const barW=Math.min(34,step*(stacked||visible.length<2?.72:.84));
@@ -109,7 +128,7 @@ export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialH
         {view.map((r,i)=>i>0&&newYear(r.x)?<line key={'s'+i} x1={cx(i)-step/2} x2={cx(i)-step/2} y1={BASE+3} y2={H-2} stroke="rgba(255,255,255,.2)"/>:null)}
         {hv!=null&&<rect x={cx(hv)-step/2} y={T} width={step} height={PH} fill="rgba(255,203,5,.12)"/>}
         {drag&&drag[1]!==drag[0]&&<rect x={cx(Math.min(...drag))-step/2} y={T} width={step*(Math.abs(drag[1]-drag[0])+1)} height={PH} fill={drag[1]>drag[0]?'rgba(255,203,5,.16)':'rgba(91,155,213,.14)'}/>}
-        {view.map((r,i)=>(i===last||(last-i)%xStride===0)&&!(i!==last&&cx(last)-cx(i)<textW(r.x,AX)+4)?<text key={i} x={cx(i)} y={BASE+25} textAnchor="middle" className={i===last?'es-xlast':'es-xtick'}>{r.x}</text>:null)}
+        {view.map((r,i)=>horiz?<text key={i} x={cx(i)} y={BASE+25} textAnchor="middle" className={i===last?'es-xlast':'es-xtick'} style={hv===i?{fill:'#FFCB05'}:undefined}>{r.x}</text>:<text key={i} x={cx(i)} y={BASE+9} dy=".35em" transform={`rotate(-90 ${cx(i).toFixed(1)} ${BASE+9})`} textAnchor="end" className={i===last?'es-xlast':'es-xtick'} style={{fontSize:xFs,...(hv===i?{fill:'#FFCB05'}:{})}}>{r.x}</text>)}
         {kind!=='선'&&visible.map(k=>{const c=color(k,keys.indexOf(k));if(kind==='면적'&&stacked)return <path key={k} d={areaPath(k)} fill={c} fillOpacity={.55} stroke={c} strokeWidth={1.6}/>;
           return <g key={k}>{view.map((r,i)=>{const v=r[k];if(v==null)return null;let a:number,b:number,x:number,w=barW;if(stacked){[a,b]=stacks[i].seg[k];x=cx(i)-w/2}else{const j=visible.indexOf(k);w=barW/visible.length;x=cx(i)-barW/2+j*w;a=Math.min(0,v);b=Math.max(0,v)}return <rect key={i} x={x} width={Math.max(w-.6,1)} y={y(b)} height={Math.max(y(a)-y(b),.5)} fill={c} fillOpacity={hv===i?1:.9} stroke="#161d25" strokeWidth={stacked?.8:0}/>})}</g>})}
         {kind==='선'&&visible.map(k=>{const c=color(k,keys.indexOf(k)),bold=['전체','3사 합산'].includes(k);return <g key={k}><path d={linePath(k)} fill="none" stroke={c} strokeWidth={bold?3.2:2.6} strokeLinejoin="round"/>{view.map((r,i)=>r[k]==null?null:<circle key={i} cx={cx(i)} cy={y(r[k])} r={hv===i?6:m<=40?3.6:2.4} fill={c}/>)}</g>})}
@@ -120,17 +139,15 @@ export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialH
       </svg>
       {hv!=null&&<div className="es-tip" style={tipRight?{left:`${(cx(hv)+step/2+8)/VW*100}%`}:{right:`${(VW-cx(hv)+step/2+8)/VW*100}%`}}><div className="es-tip-x">{view[hv].x}</div>{visible.filter(k=>view[hv][k]!=null).sort((a,b)=>view[hv][b]-view[hv][a]).map(k=><div key={k} className="es-tip-r"><span><i style={{background:color(k,keys.indexOf(k))}}/>{k}</span><b>{f(view[hv][k])}</b></div>)}{stacked&&stacks[hv].total!=null&&<div className="es-tip-r es-tip-t"><span>합계</span><b>{f(stacks[hv].total)}</b></div>}</div>}
     </div>
-    <div className="legend" aria-label="차트 항목 표시">{keys.map((k,i)=><button key={k} aria-pressed={!hidden.includes(k)} onClick={()=>toggle(k)}><i style={{background:color(k,i)}}/>{k}</button>)}</div>
-    <div className="latest-values">{visible.map(k=><div key={k}><span><i style={{background:color(k,keys.indexOf(k))}}/>{k} · {view[last]?.x}</span><b>{f(view[last]?.[k])}{!pctUnit&&<small>{unit}</small>}</b></div>)}</div>
-    <SeriesTable rows={view} allRows={rows} keys={visible} allKeys={keys} unit={unit} hover={hv} onHover={setHover}/>
+    {legend&&<div className="legend" aria-label="차트 항목 표시">{keys.map((k,i)=><button key={k} aria-pressed={!hidden.includes(k)} onClick={()=>toggle(k)}><i style={{background:color(k,i)}}/>{k}</button>)}</div>}
   </>;
 }
 
 function downloadCsv(name:string,header:string[],values:(string|number|null|undefined)[][]){const encode=(v:unknown)=>'"'+String(v??'').replaceAll('"','""')+'"';const csv='﻿'+[header,...values].map(r=>r.map(encode).join(',')).join('\r\n');const href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));const a=document.createElement('a');a.href=href;a.download=name+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),1000);}
 
 /* Periods run down the rows (newest first) so the table never scrolls sideways. */
-function SeriesTable({rows,allRows,keys,allKeys,unit,hover,onHover}:{rows:Row[];allRows:Row[];keys:string[];allKeys:string[];unit:string;hover:number|null;onHover:(i:number|null)=>void}){
+function SeriesTable({title,rows,allRows,keys,allKeys,unit}:DockItem){
   const p=unit==='%';const order=rows.map((_,i)=>i).reverse();
-  return <div className="series"><div className="series-toolbar"><span>항목별 시계열 <span className="muted">· {unit==='M'?'mil USD':unit}</span></span><button className="link-button" onClick={()=>downloadCsv('화장품_시계열',['기간',...allKeys],allRows.map(r=>[r.x,...allKeys.map(k=>r[k]??null)]))}>이 표 CSV ↓</button></div>
-    <div className="table-wrap series-v" onMouseLeave={()=>onHover(null)}><table><thead><tr><th>기간</th>{keys.map(k=><th key={k}><i style={{background:color(k,allKeys.indexOf(k))}}/>{k}</th>)}</tr></thead><tbody>{order.map((i,j)=><tr key={i} className={`${j===0?'last':''} ${hover===i?'hov':''}`} onMouseEnter={()=>onHover(i)}><th>{rows[i].x}</th>{keys.map(k=><td key={k}>{number(rows[i][k])}{rows[i][k]!=null&&p?'%':''}</td>)}</tr>)}</tbody></table></div></div>;
+  return <div className={`series ${allKeys.length<=4?'half':''}`}><div className="series-toolbar"><span>{title} <span className="muted">· {unit==='M'?'mil USD':unit}</span></span><button className="link-button" onClick={()=>downloadCsv(title,['기간',...allKeys],allRows.map(r=>[r.x,...allKeys.map(k=>r[k]??null)]))}>CSV ↓</button></div>
+    <div className="table-wrap series-v"><table><thead><tr><th>기간</th>{keys.map(k=><th key={k}><i style={{background:color(k,allKeys.indexOf(k))}}/>{k}</th>)}</tr></thead><tbody>{order.map((i,j)=><tr key={i} className={j===0?'last':''}><th>{rows[i].x}</th>{keys.map(k=><td key={k}>{number(rows[i][k])}{rows[i][k]!=null&&p?'%':''}</td>)}</tr>)}</tbody></table></div></div>;
 }
