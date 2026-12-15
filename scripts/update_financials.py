@@ -25,6 +25,23 @@ def get(url):
             err = e; time.sleep(5 * (i + 1))
     raise RuntimeError("FnGuide 실패: %s" % err)
 
+def survey():
+    """--probe: 어느 주소가 이 러너에서 열리는지 본다(제목·길이·분기 표 유무)."""
+    c = "192820"
+    for u in [URL.format(code=c), URL.format(code=c).replace("&stkGb=701", ""), "https://comp.fnguide.com/SVO2/ASP/SVD_Main.asp?pGB=1&gicode=A%s&cID=&MenuYn=Y&ReportGB=&NewMenuID=101&stkGb=701" % c,
+              "https://comp.fnguide.com/SVO2/ASP/SVD_Finance.asp?pGB=1&gicode=A%s" % c, "https://navercomp.wisereport.co.kr/v2/company/c1030001.aspx?cmp_cd=%s&cn=" % c,
+              "https://finance.naver.com/item/main.naver?code=%s" % c]:
+        for ref in (None, "https://comp.fnguide.com/"):
+            try:
+                h = {"User-Agent": UA, "Accept-Language": "ko-KR,ko;q=0.9", "Accept": "text/html,application/xhtml+xml"}
+                if ref: h["Referer"] = ref
+                r = urllib.request.urlopen(urllib.request.Request(u, headers=h), timeout=40)
+                b = r.read().decode("utf-8", "replace")
+                t = re.search(r"<title>(.*?)</title>", b, re.S)
+                print("~", r.status, r.geturl()[:110], "ref" if ref else "-", len(b), (t.group(1).strip()[:40] if t else None), "divSonikQ" in b)
+            except Exception as e:
+                print("~ ERR", u[:110], e)
+
 def cells(tr):
     out = []
     for c in re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", tr, re.S):
@@ -64,6 +81,7 @@ def qkey(q):  # '3Q26' → 2026*4+3
 
 def main():
     check, probe = "--check" in sys.argv, "--probe" in sys.argv
+    if probe: survey()
     now = datetime.datetime.now(KST)
     f = json.loads(FIN.read_text(encoding="utf-8"))
     corps = f["meta"]["corps"]
