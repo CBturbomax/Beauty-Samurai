@@ -1,141 +1,156 @@
-"""ODM 3사 한국법인 별도(OFS) 분기 매출·영업이익을 FnGuide 재무제표 화면에서 받아 data/financials.json 에 새 분기를 붙인다.
+"""ODM 3사 한국법인 별도(OFS) 분기 매출·영업이익을 OpenDART에서 받아 data/financials.json 을 갱신한다.
 
-GitHub Actions(.github/workflows/daily-update.yml)가 매일 돌린다. 표준 라이브러리만 쓴다. 키가 필요 없다.
-- 새 분기만 더한다. 이미 있는 분기(DART 원 단위 확정치)는 덮어쓰지 않는다. 겹치는 분기로 출처가 맞는지 먼저 대조한다.
-- 별도(ReportGB=B)만 쓴다. 연결로 대신하지 않는다. 세 회사가 모두 나온 분기만 넣는다.
+GitHub Actions(.github/workflows/daily-update.yml)가 매일 돌린다. 표준 라이브러리만 쓴다.
+- 키: 저장소 Secrets 의 DART_KEY(OpenDART 인증키). 없으면 건너뛰고 상태에 그렇게 적는다.
+  (FnGuide·네이버 재무 화면은 GitHub 러너(해외 IP)에서 '페이지 없음'·접속 끊김이라 못 쓴다 — 12/15 실측.)
+- 기존 값과 같은 출처(DART 정기보고서 별도 손익, 원 단위)라 겹치는 분기는 0.01억원 안에서 맞아야 한다.
+  어긋나면 아무것도 바꾸지 않고 실패로 끝낸다.
+- 1~3분기는 분기보고서의 3개월 값, 4분기는 사업보고서 연간 − 1~3분기 합. 세 회사가 모두 나온 분기만 붙인다.
+- 비어 있는 칸(공시 전이라 null)과 잠정치(provenance.preliminary)는 정기보고서 값이 나오면 채운다/바꾼다.
 사용: python3 scripts/update_financials.py [--check] [--probe]
 """
-import datetime, html, json, re, sys, time, urllib.request
+import datetime, io, json, os, re, sys, time, urllib.parse, urllib.request, zipfile
 from pathlib import Path
 
 KST = datetime.timezone(datetime.timedelta(hours=9))
 FIN = Path("data/financials.json")
 STATUS = Path("data/update-status.json")
-URL = "https://comp.fnguide.com/SVO2/ASP/SVD_Finance.asp?pGB=1&gicode=A{code}&cID=&MenuYn=Y&ReportGB=B&NewMenuID=103&stkGb=701"
-UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
-ROWS = {"매출액": "매출액", "영업이익": "영업이익"}
+KEY = os.environ.get("DART_KEY", "").strip()
+API = "https://opendart.fss.or.kr/api"
+REPRT = {1: "11013", 2: "11012", 3: "11014", 4: "11011"}   # 1분기·반기·3분기·사업보고서
+TOL = 0.01   # 억원 = 100만원. 같은 원장이라 반올림 차이만 허용.
 
-def get(url):
+def http(url, timeout=60):
     err = None
     for i in range(4):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "ko-KR,ko;q=0.9"})
-            return urllib.request.urlopen(req, timeout=60).read().decode("utf-8", "replace")
+            return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=timeout).read()
         except Exception as e:
             err = e; time.sleep(5 * (i + 1))
-    raise RuntimeError("FnGuide 실패: %s" % err)
+    raise RuntimeError("OpenDART 접속 실패: %s" % err)
 
-def survey():
-    """--probe: 어느 주소가 이 러너에서 열리는지 본다(제목·길이·분기 표 유무)."""
-    c = "192820"
-    for u in [URL.format(code=c), URL.format(code=c).replace("&stkGb=701", ""), "https://comp.fnguide.com/SVO2/ASP/SVD_Main.asp?pGB=1&gicode=A%s&cID=&MenuYn=Y&ReportGB=&NewMenuID=101&stkGb=701" % c,
-              "https://comp.fnguide.com/SVO2/ASP/SVD_Finance.asp?pGB=1&gicode=A%s" % c, "https://navercomp.wisereport.co.kr/v2/company/c1030001.aspx?cmp_cd=%s&cn=" % c,
-              "https://finance.naver.com/item/main.naver?code=%s" % c]:
-        for ref in (None, "https://comp.fnguide.com/"):
-            try:
-                h = {"User-Agent": UA, "Accept-Language": "ko-KR,ko;q=0.9", "Accept": "text/html,application/xhtml+xml"}
-                if ref: h["Referer"] = ref
-                r = urllib.request.urlopen(urllib.request.Request(u, headers=h), timeout=40)
-                b = r.read().decode("utf-8", "replace")
-                t = re.search(r"<title>(.*?)</title>", b, re.S)
-                print("~", r.status, r.geturl()[:110], "ref" if ref else "-", len(b), (t.group(1).strip()[:40] if t else None), "divSonikQ" in b)
-            except Exception as e:
-                print("~ ERR", u[:110], e)
-
-def cells(tr):
-    out = []
-    for c in re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", tr, re.S):
-        t = html.unescape(re.sub(r"<[^>]+>", " ", c))
-        out.append(re.sub(r"\s+", " ", t).strip())
+def corp_codes(stocks):
+    z = zipfile.ZipFile(io.BytesIO(http("%s/corpCode.xml?crtfc_key=%s" % (API, KEY), 120)))
+    xml = z.read(z.namelist()[0]).decode("utf-8", "replace")
+    out = {}
+    for blk in re.findall(r"<list>(.*?)</list>", xml, re.S):
+        sc = re.search(r"<stock_code>\s*(\d{6})\s*</stock_code>", blk)
+        if sc and sc.group(1) in stocks:
+            out[sc.group(1)] = re.search(r"<corp_code>(\d+)</corp_code>", blk).group(1)
+    missing = set(stocks) - set(out)
+    if missing: raise RuntimeError("고유번호 못 찾음: %s" % sorted(missing))
     return out
 
-def quarter_table(page):
-    """'divSonikQ' 블록(분기 손익계산서)의 머리글 분기와 매출액·영업이익 줄 → {분기: {항목: 억원}}"""
-    m = re.search(r'id="divSonikQ".*?<table.*?</table>', page, re.S)
-    if not m:
-        ids = re.findall(r'id="(div[A-Za-z]+)"', page)[:20]
-        title = re.search(r"<title>(.*?)</title>", page, re.S)
-        raise RuntimeError("분기 손익 표 없음 — 쪽 길이 %d, 제목 %r, div %s, 앞부분 %r" % (len(page), title and title.group(1).strip()[:80], ids, page[:300]))
-    t = m.group(0)
-    trs = re.findall(r"<tr[^>]*>.*?</tr>", t, re.S)
-    head = cells(trs[0])
-    qs = []
-    for h in head[1:]:
-        mm = re.match(r"(\d{4})/(\d{2})", h)
-        qs.append("%dQ%s" % ((int(mm.group(2)) + 2) // 3, mm.group(1)[2:]) if mm else None)
-    out = {}
-    for tr in trs[1:]:
-        c = cells(tr)
-        if not c: continue
-        name = re.sub(r"\s*(펼치기|계산에 참여한 계정 펼치기)\s*", "", c[0]).strip()
-        if name not in ROWS: continue
-        for q, v in zip(qs, c[1:]):
-            if not q: continue
-            v = v.replace(",", "").strip()
-            if re.fullmatch(r"-?\d+(\.\d+)?", v):
-                out.setdefault(q, {})[ROWS[name]] = float(v)
-    return out, head
+def accounts(corp, year, reprt):
+    q = urllib.parse.urlencode({"crtfc_key": KEY, "corp_code": corp, "bsns_year": year, "reprt_code": reprt, "fs_div": "OFS"})
+    d = json.loads(http("%s/fnlttSinglAcntAll.json?%s" % (API, q)).decode("utf-8"))
+    st = d.get("status")
+    if st == "013": return None                      # 아직 없음
+    if st != "000": raise RuntimeError("OpenDART %s %s %s: %s %s" % (corp, year, reprt, st, d.get("message")))
+    return d.get("list") or []
 
-def qkey(q):  # '3Q26' → 2026*4+3
-    return int(q[2:]) * 4 + int(q[0])
+def num(s):
+    s = (s or "").replace(",", "").strip()
+    return float(s) / 1e8 if re.fullmatch(r"-?\d+", s) else None
+
+def pick(rows):
+    """손익계산서(IS, 없으면 CIS)에서 매출액·영업이익의 이번 기 3개월(분기보고서) 또는 연간(사업보고서) 값, 억원."""
+    out = {}
+    for sj in ("IS", "CIS"):
+        for r in (r for r in rows if r.get("sj_div") == sj):
+            aid, nm = r.get("account_id", ""), re.sub(r"\s", "", r.get("account_nm", ""))
+            if "매출액" not in out and (aid == "ifrs-full_Revenue" or nm in ("매출액", "수익(매출액)", "매출")):
+                out["매출액"] = num(r.get("thstrm_amount"))
+            if "영업이익" not in out and (aid == "dart_OperatingIncomeLoss" or nm in ("영업이익", "영업이익(손실)")):
+                out["영업이익"] = num(r.get("thstrm_amount"))
+        if {"매출액", "영업이익"} <= set(out): break
+    return out
+
+def qkey(q): return int(q[2:]) * 4 + int(q[0])
+def qname(k): return "%dQ%02d" % ((k - 1) % 4 + 1, (k - 1) // 4)
 
 def main():
     check, probe = "--check" in sys.argv, "--probe" in sys.argv
-    if probe: survey()
     now = datetime.datetime.now(KST)
+    stamp = now.strftime("%Y-%m-%d %H:%M")
     f = json.loads(FIN.read_text(encoding="utf-8"))
-    corps = f["meta"]["corps"]
+    qs, comp, corps = f["q"], f["companies"], f["meta"]["corps"]
+    if not KEY:
+        print("SKIPPED DART_KEY 없음 — ODM 손익 자동 확인 건너뜀")
+        if not check and not probe:
+            status(now, "partial", None, "%s KST: ODM 손익 자동 확인 대기 — 저장소에 OpenDART 키(DART_KEY)가 등록되면 매일 확인합니다. 지금 값은 %s까지 DART 확정치." % (stamp, qs[-1]))
+        return
+    codes = corp_codes(set(corps.values()))
+    prelim = f["meta"].get("provenance", {}).get("preliminary", {}) or {}
+    last = qkey(qs[-1])
+    targets = [qname(k) for k in range(last - 1, last + 3)]   # 저장된 마지막 2개 분기 대조 + 다음 2개 분기
+    cache = {}
+    def report(name, year, n):
+        key = (name, year, n)
+        if key not in cache:
+            rows = accounts(codes[corps[name]], str(year), REPRT[n])
+            cache[key] = None if rows is None else pick(rows)
+            if probe: print("~", name, year, REPRT[n], cache[key])
+        return cache[key]
     got = {}
-    for name, code in corps.items():
-        tab, head = quarter_table(get(URL.format(code=code)))
-        got[name] = tab
-        if probe: print("==", name, head, json.dumps(tab, ensure_ascii=False))
-    if probe: return
-    qs = f["q"]
-    # 겹치는 분기 대조: FnGuide 별도 억원(반올림) vs 저장값
-    bad = []
+    for name in corps:
+        for q in targets:
+            n, year = int(q[0]), 2000 + int(q[2:])
+            r = report(name, year, n)
+            if not r or None in (r.get("매출액"), r.get("영업이익")): continue
+            if n == 4:   # 연간 − 1~3분기(저장값, 없으면 DART)
+                parts = []
+                for p in (1, 2, 3):
+                    pq = "%dQ%02d" % (p, year % 100)
+                    if pq in qs and all(comp[name][k][qs.index(pq)] is not None for k in r): parts.append({k: comp[name][k][qs.index(pq)] for k in r})
+                    else: parts.append(report(name, year, p))
+                if any(not p or None in p.values() for p in parts): continue
+                r = {k: r[k] - sum(p[k] for p in parts) for k in r}
+            got.setdefault(name, {})[q] = r
+    if probe: print(json.dumps(got, ensure_ascii=False, indent=1)); return
+    bad, fills = [], []
     for name, tab in got.items():
         for q, row in tab.items():
-            if q in qs:
-                i = qs.index(q)
-                for k, v in row.items():
-                    old = f["companies"][name][k][i]
-                    if old is not None and abs(old - v) > max(2, abs(old) * 0.01):
-                        bad.append("%s %s %s 저장 %.0f vs FnGuide %.0f" % (name, q, k, old, v))
-    print("겹치는 분기 대조:", sorted({q for t in got.values() for q in t if q in qs}, key=qkey), "불일치", len(bad))
+            if q not in qs: continue
+            i = qs.index(q)
+            for k, v in row.items():
+                old = comp[name][k][i]
+                if old is None or (prelim.get(q) or {}).get(name) is not None:
+                    if old is None or abs(old - v) > 1e-9: fills.append((name, q, k, v))
+                elif abs(old - v) > TOL: bad.append("%s %s %s 저장 %.2f vs DART %.2f" % (name, q, k, old, v))
+    print("대조 분기:", [q for q in targets if q in qs], "불일치", len(bad), "채움", len(fills))
     if bad:
-        print("대조 불일치(새 분기 넣지 않음):"); [print("  ", b) for b in bad]
-        status(now, "error", None, "FnGuide 별도 손익이 기존 DART 값과 어긋나 새 분기를 넣지 않음: " + "; ".join(bad[:3]))
+        for b in bad: print("  ", b)
+        if not check: status(now, "error", None, "%s KST: DART 별도 손익이 저장값과 어긋나 아무것도 바꾸지 않음: %s" % (stamp, "; ".join(bad[:3])))
         raise SystemExit(1)
-    new = sorted({q for tab in got.values() for q in tab if q not in qs and qkey(q) > qkey(qs[-1])}, key=qkey)
-    ready = [q for q in new if all(q in got[n] and {"매출액", "영업이익"} <= set(got[n][q]) for n in corps)]
-    # 빈 분기 없이 이어지는 것만
-    add = []
-    for q in ready:
-        last = add[-1] if add else qs[-1]
-        if qkey(q) == qkey(last) + 1: add.append(q)
-    if not add:
-        print("NO_CHANGE 새 분기 없음 (최신 %s)" % qs[-1])
-        if not check: status(now, "no_change", None, "%s KST: FnGuide 별도 손익 확인. %s가 최신, 새 분기 없음." % (now.strftime("%Y-%m-%d %H:%M"), qs[-1]))
+    new = []
+    for k in range(last + 1, last + 3):
+        q = qname(k)
+        if all(q in got.get(n, {}) for n in corps): new.append(q)
+        else: break
+    for x in fills: print("  채움 %s %s %s → %.2f" % x)
+    for q in new: print("  새 분기", q, {n: got[n][q] for n in corps})
+    if not fills and not new:
+        print("NO_CHANGE 최신 %s, 저장값과 DART 일치" % qs[-1])
+        if not check: status(now, "no_change", None, "%s KST: OpenDART 별도 손익으로 %s 대조 — 일치. 새 분기 없음." % (stamp, ", ".join(q for q in targets if q in qs)))
         return
-    for q in add:
-        print("새 분기", q, {n: got[n][q] for n in corps})
     if check: print("CHECK_ONLY"); return
-    for q in add:
-        f["q"].append(q)
-        for n in f["companies"]:
-            for k in f["companies"][n]:
-                f["companies"][n][k].append(got.get(n, {}).get(q, {}).get(k))
-    prov = f["meta"].setdefault("provenance", {})
-    prov.setdefault("fnguide", {})
-    for q in add:
-        prov["fnguide"][q] = {"source": "FnGuide 재무제표 별도(IFRS 별도) 분기 손익, 억원 반올림", "checkedAt": now.isoformat(timespec="seconds"),
-                              "note": "DART 정기보고서 별도 손익을 옮긴 값. 원 단위 확정치로 바꿀 땐 DART 원문 대조."}
+    for name, q, k, v in fills:
+        comp[name][k][qs.index(q)] = v
+        if (prelim.get(q) or {}).get(name) is not None: prelim[q].pop(name, None)
+    for q in new:
+        qs.append(q)
+        for n in comp:
+            for k in comp[n]: comp[n][k].append(got.get(n, {}).get(q, {}).get(k))
+    f["meta"].setdefault("provenance", {}).setdefault("opendart", {})[now.strftime("%Y-%m-%d")] = {
+        "source": "OpenDART fnlttSinglAcntAll fs_div=OFS (분기보고서 3개월 / 사업보고서 연간−1~3분기)", "filled": ["%s %s %s" % x[:3] for x in fills], "added": new}
+    f["meta"]["checkedAt"] = now.isoformat(timespec="seconds")
     FIN.write_text(json.dumps(f, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
-    msg = "%s KST: 새 분기 %s 별도 매출·영업이익 반영(FnGuide, 억원 반올림): " % (now.strftime("%Y-%m-%d %H:%M"), ", ".join(add))
-    msg += ", ".join("%s 매출 %.0f억·영업이익 %.0f억" % (n, got[n][add[-1]]["매출액"], got[n][add[-1]]["영업이익"]) for n in corps)
-    status(now, "updated", "%s · ODM 3사 별도" % add[-1], msg)
-    print("UPDATED", add[-1])
+    lq = qs[-1]
+    msg = "%s KST: OpenDART 별도 손익 반영 — %s. " % (stamp, ", ".join(new) if new else "빈칸·잠정치를 확정치로")
+    msg += ", ".join("%s %s 매출 %.0f억·영업이익 %.0f억" % (n, lq, comp[n]["매출액"][-1] or 0, comp[n]["영업이익"][-1] or 0) for n in corps)
+    status(now, "updated", "%s · ODM 3사 OFS 확정" % lq, msg)
+    print("UPDATED", lq)
 
 def status(now, st, latest, msg):
     s = json.loads(STATUS.read_text(encoding="utf-8"))
