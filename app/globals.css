@@ -227,3 +227,11 @@ body{min-width:1060px}
 .dock .table-wrap table{font-size:17px}
 .dock .table-wrap td,.dock .table-wrap th{padding:7px 9px}
 @media(max-width:600px){.dock{grid-template-columns:1fr}.dock .series.half{grid-column:1/-1}}
+/* 한 화면 캡쳐용으로 촘촘하게 (12/15) */
+.panel{padding:18px 20px 16px}
+.panel-head{margin-bottom:6px}
+.panel h3{font-size:24px;margin:0}
+.yoy-head{margin:2px 0 0;padding-top:10px}
+.yoy-head h4{font-size:20px;margin:0}
+.es-chart+.legend{margin:8px 0 0}
+.legend button{font-size:16px;padding:3px 10px}

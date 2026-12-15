@@ -10,7 +10,7 @@ export const palette=['#FFCB05','#5B9BD5','#ED7D31','#62B786','#B995D2','#4DC4B9
 const named:Record<string,string>={'중화권':'#FFCB05','아시아':'#ED7D31','북미':'#5B9BD5','유럽':'#62B786','기타 지역':'#8996A5','코스맥스':'#FFCB05','한국콜마':'#5B9BD5','한국콜마(이노엔 제외)':'#5B9BD5','코스메카코리아':'#ED7D31','3사 합산':'#FFFFFF','전체':'#FFFFFF','기초':'#FFCB05','색조':'#5B9BD5','기타':'#ED7D31','미국':'#5B9BD5','일본':'#B995D2','동남아시아':'#ED7D31','중화권외':'#5B9BD5','생산능력':'#5B9BD5','생산실적':'#ED7D31','가동률':'#FFCB05','영국':'#5B9BD5','러시아':'#ED7D31','네덜란드':'#FFCB05','폴란드':'#62B786','프랑스':'#B995D2','독일':'#4DC4B9','튀르키예':'#D3AC55','에스토니아':'#E78A87'};
 export const color=(k:string,i:number)=>named[k]||(k.startsWith('기타 ')?'#8996A5':palette[i%palette.length]);
 
-const W=880,L=62,R=14,EX=112,T=26,PH=350;
+const W=880,L=62,R=14,EX=112,T=22,PH0=250;
 const PW=W-L-R,VW=W+EX;
 const FS=14,AX=15;
 const textW=(s:string,px:number)=>Array.from(s).reduce((w,c)=>w+(/[가-힣]/.test(c)?px:/[0-9]/.test(c)?px*.6:c===','||c==='.'?px*.3:px*.62),0);
@@ -19,7 +19,7 @@ function niceTicks(lo:number,hi:number){if(lo===hi){hi=lo+1;}const raw=(hi-lo)/4
 function allKey(x:string):number|null{let r=/^(\d+)년 (\d+)월$/.exec(x);if(r)return +r[1]*12+(+r[2]-1);r=/^(\d)Q(\d+)$/.exec(x);if(r)return +r[2]*12+(+r[1]*3-1);return null;}
 
 export type Link={win:[string,string]|null;set:(w:[string,string]|null)=>void;hist:[string,string][];hidden?:string[];setHidden?:Dispatch<SetStateAction<string[]>>};
-type Props={rows:Row[];keys:string[];kind?:string;unit?:string;stack?:boolean;labels?:boolean;initialHidden?:string[];initialCount?:number;link?:Link;legend?:boolean;legendKeys?:string[];table?:string};
+type Props={rows:Row[];keys:string[];kind?:string;unit?:string;stack?:boolean;labels?:boolean;initialHidden?:string[];initialCount?:number;link?:Link;legend?:boolean;legendKeys?:string[];table?:string;plotH?:number};
 
 /* Tables are not drawn under their charts: each chart hands its table to the nearest TableDock, which lists them all
    below the charts, in page order, so an amount chart and its YoY chart sit right next to each other. */
@@ -32,7 +32,8 @@ export function TableDock({children}:{children:ReactNode}){
   return <DockCtx.Provider value={reg}>{children}{items.length>0&&<div className="dock"><div className="section-line dock-head"><h2>시계열 표</h2></div>{items.map(([id,d])=><SeriesTable key={id} {...d}/>)}</div>}</DockCtx.Provider>;
 }
 
-export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialHidden=[],initialCount,link,legend=true,legendKeys,table}:Props){
+export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialHidden=[],initialCount,link,legend=true,legendKeys,table,plotH}:Props){
+  const PH=plotH??PH0;
   /* A newest period with no value for any series of this chart is not drawn. */
   let shown=allRows.length;while(shown>1&&keys.every(k=>allRows[shown-1][k]==null))shown--;
   const rows=shown===allRows.length?allRows:allRows.slice(0,shown);
@@ -61,8 +62,8 @@ export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialH
   /* every period gets its own label; when they don't fit side by side they stand upright and the chart grows downward */
   const step0=PW/Math.max(view.length,1);
   const horiz=view.every(r=>textW(r.x,AX)+8<=step0);
-  const xFs=horiz?AX:Math.max(9,Math.min(AX,step0*.96));
-  const B=horiz?44:Math.ceil(Math.max(0,...view.map(r=>textW(r.x,xFs))))+20,H=T+PH+B,BASE=H-B;
+  const xFs=horiz?AX:Math.max(8.5,Math.min(11,step0*.8));
+  const B=horiz?40:Math.ceil(Math.max(0,...view.map(r=>textW(r.x,xFs))))+14,H=T+PH+B,BASE=H-B;
 
   const dock=useContext(DockCtx),panelTitle=useContext(PanelTitle),tableTitle=table??panelTitle,id=useId();
   useEffect(()=>()=>dock?.(id,null),[dock,id]);
@@ -128,7 +129,7 @@ export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialH
         {view.map((r,i)=>i>0&&newYear(r.x)?<line key={'s'+i} x1={cx(i)-step/2} x2={cx(i)-step/2} y1={BASE+3} y2={H-2} stroke="rgba(255,255,255,.2)"/>:null)}
         {hv!=null&&<rect x={cx(hv)-step/2} y={T} width={step} height={PH} fill="rgba(255,203,5,.12)"/>}
         {drag&&drag[1]!==drag[0]&&<rect x={cx(Math.min(...drag))-step/2} y={T} width={step*(Math.abs(drag[1]-drag[0])+1)} height={PH} fill={drag[1]>drag[0]?'rgba(255,203,5,.16)':'rgba(91,155,213,.14)'}/>}
-        {view.map((r,i)=>horiz?<text key={i} x={cx(i)} y={BASE+25} textAnchor="middle" className={i===last?'es-xlast':'es-xtick'} style={hv===i?{fill:'#FFCB05'}:undefined}>{r.x}</text>:<text key={i} x={cx(i)} y={BASE+9} dy=".35em" transform={`rotate(-90 ${cx(i).toFixed(1)} ${BASE+9})`} textAnchor="end" className={i===last?'es-xlast':'es-xtick'} style={{fontSize:xFs,...(hv===i?{fill:'#FFCB05'}:{})}}>{r.x}</text>)}
+        {view.map((r,i)=>horiz?<text key={i} x={cx(i)} y={BASE+25} textAnchor="middle" className={i===last?'es-xlast':'es-xtick'} style={hv===i?{fill:'#FFCB05'}:undefined}>{r.x}</text>:<text key={i} x={cx(i)} y={BASE+9} dy=".35em" transform={`rotate(-90 ${cx(i).toFixed(1)} ${BASE+9})`} textAnchor="end" className={i===last?'es-xlast':'es-xtick'} style={{fontSize:xFs,fontWeight:i===last?800:500,...(hv===i?{fill:'#FFCB05'}:{})}}>{r.x}</text>)}
         {kind!=='선'&&visible.map(k=>{const c=color(k,keys.indexOf(k));if(kind==='면적'&&stacked)return <path key={k} d={areaPath(k)} fill={c} fillOpacity={.55} stroke={c} strokeWidth={1.6}/>;
           return <g key={k}>{view.map((r,i)=>{const v=r[k];if(v==null)return null;let a:number,b:number,x:number,w=barW;if(stacked){[a,b]=stacks[i].seg[k];x=cx(i)-w/2}else{const j=visible.indexOf(k);w=barW/visible.length;x=cx(i)-barW/2+j*w;a=Math.min(0,v);b=Math.max(0,v)}return <rect key={i} x={x} width={Math.max(w-.6,1)} y={y(b)} height={Math.max(y(a)-y(b),.5)} fill={c} fillOpacity={hv===i?1:.9} stroke="#161d25" strokeWidth={stacked?.8:0}/>})}</g>})}
         {kind==='선'&&visible.map(k=>{const c=color(k,keys.indexOf(k)),bold=['전체','3사 합산'].includes(k);return <g key={k}><path d={linePath(k)} fill="none" stroke={c} strokeWidth={bold?3.2:2.6} strokeLinejoin="round"/>{view.map((r,i)=>r[k]==null?null:<circle key={i} cx={cx(i)} cy={y(r[k])} r={hv===i?6:m<=40?3.6:2.4} fill={c}/>)}</g>})}
