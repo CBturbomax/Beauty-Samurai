@@ -26,12 +26,12 @@
 .calls-matrix-heading p,.calls-matrix-heading>span{font-size:17px;color:var(--muted-foreground);margin:0}
 .calls-matrix-heading>span{border:1px solid var(--border);padding:2px 10px;white-space:nowrap}
 .calls-matrix-scroll{overflow-x:auto}
-.calls-matrix{width:100%;border-collapse:separate;border-spacing:0;min-width:1050px;table-layout:fixed;line-height:1.25}
-.calls-matrix th,.calls-matrix td{padding:2px 8px;text-align:right;font-size:19px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);white-space:nowrap;font-variant-numeric:tabular-nums}
+.calls-matrix{width:100%;border-collapse:separate;border-spacing:0;min-width:0;table-layout:fixed;line-height:1.25}
+.calls-matrix th,.calls-matrix td{padding:2px 5px;text-align:right;font-size:16px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);white-space:nowrap;font-variant-numeric:tabular-nums}
 .calls-matrix thead th{position:sticky;top:0;z-index:2;font-weight:800;color:var(--muted-foreground);background:#1d2732;border-top:1px solid var(--border)}
-.calls-matrix th:first-child{width:220px;text-align:left;border-left:1px solid var(--border)}
+.calls-matrix th:first-child{width:150px;text-align:left;border-left:1px solid var(--border)}
 .calls-matrix thead th:first-child{position:sticky;left:0;z-index:4;color:#fff}
-.calls-matrix th:nth-last-child(-n+2){width:78px;color:#fff}
+.calls-matrix th:nth-last-child(-n+2){width:58px;color:#fff}
 .calls-matrix thead th.latest-quarter{background:#fff;color:#0f1419}
 .calls-matrix td.latest-quarter{font-weight:800}
 .calls-matrix tbody tr{cursor:pointer}
