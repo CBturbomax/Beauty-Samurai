@@ -18,6 +18,8 @@
 - 직접 집계는 national.exp, regional.exp, grouped.exp의 공통 월 정렬 배열에 저장한다. data/trade-samsung-202609.json은 2024-10~2026-09 삼성 보고서의 검증된 숫자와 정밀도·주의사항이며, scripts/import-samsung-monthly.py는 그 특정 보고서의 재현용이다. 새 보고서를 덮어쓰기 입력하지 않는다. 공식 전체 국가 원장이 나오면 과거 수정치와 정의를 대조해 갱신한다.
 - 출처 변경 구간을 잇는 권역 YoY를 계산하지 않는다. 2024-10부터 삼성 권역: 중화권=CN/HK/TW, 아시아=삼성 Asia−중화권(중동 제외), 아프리카=아프리카·기타. 이전 자체 분류와 동일하다고 간주하지 않는다. 반올림 오차를 맞추려고 국가에 잔차를 배분하지 않는다. 국가·수입 순위는 실제 완결 분기로 표시한다.
 
+- 유럽 주요국 차트(07)는 data/trade-customs-europe.json(관세청 HS 3304 국가별, 천 USD)을 쓴다. 새 월이 나오면 trade_stats(hs='3304',breakdown='country')로 같은 국가 코드의 월 값을 months·countries 배열 끝에 이어 붙이고 checkedAt을 갱신한다. 상위 20국에 빠진 국가는 국가 코드로 따로 조회하고, 못 구하면 null로 둔다.
+
 ## 2. ODM
 - kr_financials(company='코스맥스,한국콜마,코스메카코리아',mode='quarterly',periods=4,basis='OFS'). 연결(CFS)로 대체하지 않는다.
 - data/financials.json q와 companies의 매출액/영업이익 배열에 분기별 병합. 원÷100000000=억원. 실제 보고기간을 검증하고 누적치/연간을 단독 분기로 넣지 않는다. 결산기간 경고는 원공시를 읽어 해결한다.

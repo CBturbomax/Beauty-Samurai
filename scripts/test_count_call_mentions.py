@@ -33,7 +33,7 @@ class MentionCountingTests(unittest.TestCase):
    if d['status']=='missing':self.assertNotIn('counts',d)
    else:
     for category,total in d['counts'].items():self.assertEqual(total,sum(t['count'] for t in d['terms'] if t['category']==category))
-  ulta=[d for d in docs if d['company']=='Ulta Beauty'];self.assertEqual(len(ulta),23);self.assertTrue(all(d['status']=='complete' for d in ulta))
+  ulta=[d for d in docs if d['company']=='Ulta Beauty'];self.assertEqual(len(ulta),25);self.assertTrue(all(d['status']=='complete' for d in ulta))
  def test_translated_duplicate_not_counted(self):
   d=counter.count('[10-12] South Korea.\n  → 한국.');self.assertEqual(d['counts']['direct'],1)
  def test_every_existing_comment_has_counted_evidence(self):

@@ -1,7 +1,7 @@
 {
-  "updated": "2026-11-25",
+  "updated": "2026-12-15",
   "version": 4,
-  "range": "2024.01 ~ 2026.11",
+  "range": "2024.01 ~ 2026.12",
   "directTerms": [
     "K-beauty",
     "한국 관련",
@@ -9233,6 +9233,307 @@
       ],
       "wordCount": 9397,
       "sha256": "10fc26118cf33985742ee8c4098712d7b0f464d8d1a515cb8a0a35ac5d4c9c99"
+    },
+    {
+      "id": "224863",
+      "company": "Ulta Beauty",
+      "date": "2026-12-03",
+      "title": "Q3 2027",
+      "type": "earnings",
+      "source": "StockNow 자동전사",
+      "status": "complete",
+      "callId": 224863,
+      "counts": {
+        "direct": 1,
+        "brands": 1,
+        "general": 33
+      },
+      "terms": [
+        {
+          "term": "K-beauty",
+          "category": "direct",
+          "count": 1,
+          "prepared": 1,
+          "qna": 0,
+          "unknown": 0
+        },
+        {
+          "term": "Peach & Lily",
+          "category": "brands",
+          "count": 1,
+          "prepared": 1,
+          "qna": 0,
+          "unknown": 0
+        },
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 29,
+          "prepared": 23,
+          "qna": 6,
+          "unknown": 0
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 3,
+          "prepared": 3,
+          "qna": 0,
+          "unknown": 0
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 1,
+          "prepared": 0,
+          "qna": 1,
+          "unknown": 0
+        }
+      ],
+      "moments": [
+        {
+          "term": "K-beauty",
+          "category": "direct",
+          "count": 1,
+          "section": "prepared",
+          "seconds": 1375.34,
+          "line": 138
+        },
+        {
+          "term": "Peach & Lily",
+          "category": "brands",
+          "count": 1,
+          "section": "prepared",
+          "seconds": 425.23,
+          "line": 54
+        }
+      ],
+      "wordCount": 9385,
+      "sha256": "0be23265086f51b00953bf8c334db5e5b9f6d767d3aaa3f4b5bdf0e362542623"
+    },
+    {
+      "id": "241608",
+      "company": "Ulta Beauty",
+      "date": "2026-12-09",
+      "title": "Raymond James TMT and Consumer Conference",
+      "type": "conference",
+      "source": "StockNow 자동전사",
+      "status": "complete",
+      "callId": 241608,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 18
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 16,
+          "prepared": 2,
+          "qna": 14,
+          "unknown": 0
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 2,
+          "prepared": 0,
+          "qna": 2,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 5741,
+      "sha256": "589b18f4bf383e7302d3f47b4d4626cc5c695bd54d6dcb6555bab336db3d00f0"
+    },
+    {
+      "id": "228193",
+      "company": "Costco",
+      "date": "2026-12-10",
+      "title": "Q1 2027",
+      "type": "earnings",
+      "source": "StockNow 자동전사",
+      "status": "complete",
+      "callId": 228193,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 12
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 11,
+          "prepared": 6,
+          "qna": 5,
+          "unknown": 0
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 1,
+          "prepared": 1,
+          "qna": 0,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 9259,
+      "sha256": "a130785e36b36c699150cdd0b73eb46bf7e219bb8aa89ec0b4763b31d1b2d13c"
+    },
+    {
+      "id": "236508",
+      "company": "Costco",
+      "date": "2026-12-02",
+      "title": "Monthly Sales Update December",
+      "type": "conference",
+      "source": "StockNow 자동전사",
+      "status": "complete",
+      "callId": 236508,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 0
+      },
+      "terms": [],
+      "moments": [],
+      "wordCount": 650,
+      "sha256": "49425d5d5367a33d96908b965dea46ab5ab4d705618bffa683d23131655450c6"
+    },
+    {
+      "id": "242629",
+      "company": "Walmart",
+      "date": "2026-12-01",
+      "title": "Morgan Stanley Global Consumer & Retail Conference",
+      "type": "conference",
+      "source": "StockNow 자동전사",
+      "status": "complete",
+      "callId": 242629,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 0
+      },
+      "terms": [],
+      "moments": [],
+      "wordCount": 6794,
+      "sha256": "e6510ef024632266d9613d0b85ace4014513db07f542d2318db3353e41af09a5"
+    },
+    {
+      "id": "242648",
+      "company": "Walmart",
+      "date": "2026-12-02",
+      "title": "30th Annual UBS Global Technology and AI Conference",
+      "type": "conference",
+      "source": "StockNow 자동전사",
+      "status": "complete",
+      "callId": 242648,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 0
+      },
+      "terms": [],
+      "moments": [],
+      "wordCount": 5062,
+      "sha256": "bc83cea1c246918f783e975f8828d441a99e1448a8f3bee9af07794f5f49924f"
+    },
+    {
+      "id": "250077",
+      "company": "Amazon",
+      "date": "2026-12-01",
+      "title": "AWS re:invent 2026 Developer Keynote",
+      "type": "conference",
+      "source": "StockNow 자동전사",
+      "status": "complete",
+      "callId": 250077,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 0
+      },
+      "terms": [],
+      "moments": [],
+      "wordCount": 17236,
+      "sha256": "e6386fe880717c4718f2fbfd91c012e6d34dd0b01736847f2df468e1cea02844"
+    },
+    {
+      "id": "250064",
+      "company": "Amazon",
+      "date": "2026-12-01",
+      "title": "AWS re:invent 2026 CEO Keynote",
+      "type": "conference",
+      "source": "StockNow 자동전사",
+      "status": "complete",
+      "callId": 250064,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 0
+      },
+      "terms": [],
+      "moments": [],
+      "wordCount": 30313,
+      "sha256": "d7ffb3ff3394bcd0ff91c2820c27ecf83760aeeb3485ea388cd395f08de3c314"
+    },
+    {
+      "id": "250072",
+      "company": "Amazon",
+      "date": "2026-12-02",
+      "title": "AWS re:invent 2026 Partner Keynote",
+      "type": "conference",
+      "source": "StockNow 자동전사",
+      "status": "complete",
+      "callId": 250072,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 0
+      },
+      "terms": [],
+      "moments": [],
+      "wordCount": 20467,
+      "sha256": "41046e7354b965b3b719160fffaebb220e9505359538928fc54b4623ab85bced"
+    },
+    {
+      "id": "250069",
+      "company": "Amazon",
+      "date": "2026-12-02",
+      "title": "AWS re:invent 2026 Data & AI Keynote",
+      "type": "conference",
+      "source": "StockNow 자동전사",
+      "status": "complete",
+      "callId": 250069,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 0
+      },
+      "terms": [],
+      "moments": [],
+      "wordCount": 9446,
+      "sha256": "d1099a3370ad8325aa4d5dc64b7cdd7b69e1c1bcaa78307befcff343f6250958"
+    },
+    {
+      "id": "250075",
+      "company": "Amazon",
+      "date": "2026-12-03",
+      "title": "AWS re:invent 2026 Technical Innovations Keynote",
+      "type": "conference",
+      "source": "StockNow 자동전사",
+      "status": "complete",
+      "callId": 250075,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 0
+      },
+      "terms": [],
+      "moments": [],
+      "wordCount": 19612,
+      "sha256": "2fab4ce3b1d4c1e46a58355f31568edfaea3d6bfd8bfc79b5271271f6dcc0694"
     }
   ]
 }

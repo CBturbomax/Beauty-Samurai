@@ -11,17 +11,17 @@
     },
     "financials": {
       "label": "ODM 별도 손익",
-      "checkedAt": "2026-11-24T23:03:07Z",
+      "checkedAt": "2026-12-15T10:25:00+09:00",
       "status": "no_change",
       "latest": "3Q26 · 코스맥스·한국콜마·코스메카코리아 OFS 확정",
-      "message": "2026-11-25 KST: InvestingWiki DART kr_financials OFS 3사 2025Q4~2026Q3 분기 단독값과 기존 파일 대조. 매출·영업이익 모두 일치. 3Q26 코스맥스 6161.4921/676.6123억원, 한국콜마 4336.7469/629.0634억원, 코스메카코리아 2010.9323/233.9158억원. 기존 기수 경고·원공시 기준 유지, CFS 혼합 없음."
+      "message": "2026-12-15 KST: InvestingWiki DART kr_financials OFS 3사 최근 2개 분기 대조. 3Q26이 최신이며 매출·영업이익 기존 값과 일치. 4Q26 미발표."
     },
     "calls": {
       "label": "컨콜",
-      "checkedAt": "2026-11-24T23:03:07Z",
-      "status": "partial",
-      "latest": "2026-11-24 · Kohl's Q3 2027 공개 전사 확인 · 조선미녀/K뷰티 2회",
-      "message": "2026-11-25 KST: 미국상장 11개사 11/10~11/24 일괄 조회; Kohl's 11/24 신규 콜 call_id=224651. StockNow 전문 응답 없음, StockAnalysis 공개 전체 전사 96행(질의응답 종료까지) 확보 및 Motley Fool 교차대조; 14행(공개 웹 164행) CEO 발표에서 K-beauty 1회, Beauty of Joseon 1회 확인. 출처별 25단어 제한 내 원문·번역·맥락과 근거 추가. 유럽 5개사 최신 IR/공개 전사 검색에서 신규 유효 발언 미확인(우선 10월 기존 근거 유지). e.l.f. 11/16 Citi 전문 조회 오류, 공식 IR은 웹캐스트만. 과거 미확보 10건 전문 조회 빈 응답; 미확보를 0회로 처리하지 않음. 총 258건(complete 135/excerpt 6/missing 117), 65개 근거·311회; 백필 미완료로 partial."
+      "checkedAt": "2026-12-15T10:13:37+09:00",
+      "status": "updated",
+      "latest": "2026-12-03 · 울타 Q3 2027 · K뷰티 1회·피치앤릴리 1회",
+      "message": "2026-12-15 KST: 미국상장 11개사 11/10~12/15 조회. 신규 11건 전체 원문 확보·집계: 울타 Q3 2027(12/3, K-beauty 1·Peach & Lily 1), 울타 레이먼드제임스(12/9, 0), 코스트코 Q1 2027(12/10, 0), 코스트코 11월 월매출 업데이트(12/2, Korea 1회는 해외 지역 실적 열거라 제외, 0), 월마트 모건스탠리(12/1, 0)·UBS 기술·AI(12/2, 0), 아마존 AWS re:Invent 키노트 5건(12/1~12/3, 0; Dr. G 3회는 진행자 별명이라 제외). Document/Proxy filing 2건 제외, EL AGM·TGT/TJX/WMT/KSS 실적콜은 기존 수록. 총 269건(complete 146/excerpt 6/missing 117). 울타 Q3 근거 2구간(K뷰티·피치앤릴리) 원문·번역·맥락 추가."
     }
   }
 }
