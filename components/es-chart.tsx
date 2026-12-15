@@ -51,20 +51,18 @@ export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialH
 
   /* x labels: monthly '26년 11월', quarterly '3Q26' */
   const monthly=/년 \d+월$/.test(view[0]?.x??'');
-  const shortX=(s:string)=>monthly?s:s;
-  const xNeed=(textW(monthly?'26년 11월':'3Q26',15)+14)/step;
+    const xNeed=(textW(monthly?'26년 11월':'3Q26',15)+14)/step;
   const xStride=niceStride(xNeed,monthly?[1,2,3,4,6,12,24]:[1,2,4,8,12]);
   /* value labels */
   const sample=f(Math.max(...view.flatMap(r=>visible.map(k=>Math.abs(r[k]??0))),0)*(pctUnit?1:1));
-  const vNeed=(textW(sample,14)+10)/step;
-  const vStride=niceStride(vNeed,monthly?[1,2,3,4,6,12,24]:[1,2,4,8,12]);
+  const vNeed=(textW(sample,14)+(visible.length>=4?40:visible.length>=2?24:12))/step;
+  const vStride=niceStride(vNeed,monthly?[1,2,3,6,12,24]:[1,2,4,8,12]);
   const last=m-1;
 
   const valueLabels:{x:number;y:number;t:string;c:string}[]=[];
   for(let i=last-vStride;i>=0;i-=vStride){
     if(stacked){const tot=stacks[i].total;if(tot!=null)valueLabels.push({x:cx(i),y:y(stacks[i].up)-9,t:f(tot),c:'#FFFFFF'});continue;}
     const col=visible.filter(k=>view[i][k]!=null).map(k=>({x:cx(i),y:y(view[i][k])-11,t:f(view[i][k]),c:color(k,keys.indexOf(k))}));
-    if(kind==='막대'&&!stack){col.forEach(c=>c.y-=0);}
     spread(col,16,T+8,H-B-4).forEach(c=>valueLabels.push(c));
   }
   const endLabels=spread(visible.filter(k=>view[last]?.[k]!=null).map(k=>{const v=view[last][k];const s=stacks[last]?.seg[k];const yy=stacked&&s?y((s[0]+s[1])/2):y(v);return {y:yy+6,t:f(v),c:color(k,keys.indexOf(k)),k};}),20,T+10,H-B);
@@ -85,7 +83,7 @@ export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialH
         {ticks.map(t=><g key={t}><line x1={L} x2={W-R} y1={y(t)} y2={y(t)} stroke={t===0?'#59636e':'#2a3542'} strokeWidth={t===0?1.4:1}/><text x={L-10} y={y(t)+5} textAnchor="end" className="es-ytick">{number(t)}{pctUnit?'%':''}</text></g>)}
         {hv!=null&&<rect x={cx(hv)-step/2} y={T} width={step} height={PH} fill="rgba(255,203,5,.13)"/>}
         {m>1&&<line x1={cx(last)} x2={cx(last)} y1={T} y2={H-B} stroke="#FFCB05" strokeOpacity={.55} strokeDasharray="4 4"/>}
-        {view.map((r,i)=>(i===last||(last-i)%xStride===0)&&!(i!==last&&cx(last)-cx(i)<textW(r.x,15)+6)?<text key={i} x={cx(i)} y={H-B+26} textAnchor="middle" className={i===last?'es-xlast':'es-xtick'}>{shortX(r.x)}</text>:null)}
+        {view.map((r,i)=>(i===last||(last-i)%xStride===0)&&!(i!==last&&cx(last)-cx(i)<textW(r.x,15)+6)?<text key={i} x={cx(i)} y={H-B+26} textAnchor="middle" className={i===last?'es-xlast':'es-xtick'}>{r.x}</text>:null)}
         {kind!=='선'&&visible.map(k=>{const c=color(k,keys.indexOf(k));if(kind==='면적'&&stacked)return <path key={k} d={areaPath(k)} fill={c} fillOpacity={.55} stroke={c} strokeWidth={1.6}/>;
           return <g key={k}>{view.map((r,i)=>{const v=r[k];if(v==null)return null;let a:number,b:number,x:number,w=barW;if(stacked){[a,b]=stacks[i].seg[k];x=cx(i)-w/2}else{const j=visible.indexOf(k);w=barW/visible.length;x=cx(i)-barW/2+j*w;a=Math.min(0,v);b=Math.max(0,v)}return <rect key={i} x={x} width={Math.max(w-.5,1)} y={y(b)} height={Math.max(y(a)-y(b),.5)} fill={hv===i?'#FFCB05':c} fillOpacity={hv===i?.92:1}/>})}</g>})}
         {kind==='선'&&visible.map(k=>{const c=color(k,keys.indexOf(k)),bold=['전체','3사 합산'].includes(k);return <g key={k}><path d={linePath(k)} fill="none" stroke={c} strokeWidth={bold?3.2:2.4} strokeLinejoin="round"/>{view.map((r,i)=>r[k]==null?null:<circle key={i} cx={cx(i)} cy={y(r[k])} r={hv===i?6.5:i===last?5:m<=36?3:0} fill={hv===i?'#FFCB05':c} stroke="#161d25" strokeWidth={1.4}/>)}</g>})}
