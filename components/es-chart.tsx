@@ -13,6 +13,9 @@ export const color=(k:string,i:number)=>named[k]||(k.startsWith('기타 ')?'#899
 const W=880,L=62,R=14,EX=112,T=22,PH0=250;
 const PW=W-L-R,VW=W+EX;
 const FS=14,AX=15;
+/* text on a coloured bar piece: dark ink on light colours, white on dark */
+const lum=(c:string)=>{const m=/^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i.exec(c);if(!m)return .5;const [r,g,b]=[m[1],m[2],m[3]].map(h=>parseInt(h,16)/255);return .2126*r+.7152*g+.0722*b;};
+const segInk=(c:string)=>lum(c)>.45?'#0b0f14':'#ffffff',segHalo=(c:string)=>lum(c)>.45?'rgba(255,255,255,.35)':'rgba(0,0,0,.45)';
 const textW=(s:string,px:number)=>Array.from(s).reduce((w,c)=>w+(/[가-힣]/.test(c)?px:/[0-9]/.test(c)?px*.6:c===','||c==='.'?px*.3:px*.62),0);
 function niceTicks(lo:number,hi:number){if(lo===hi){hi=lo+1;}const raw=(hi-lo)/4,p=Math.pow(10,Math.floor(Math.log10(raw))),m=raw/p,step=(m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*p;const a=Math.floor(lo/step)*step,b=Math.ceil(hi/step)*step;const t:number[]=[];for(let v=a;v<=b+step/2;v+=step)t.push(Math.round(v*1e6)/1e6);return t;}
 /* '26년 11월' / '3Q26' -> month number, so a YoY chart that starts a year later still follows its amount chart's window */
@@ -62,7 +65,7 @@ export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialH
   /* every period gets its own label; when they don't fit side by side they stand upright and the chart grows downward */
   const step0=PW/Math.max(view.length,1);
   const horiz=view.every(r=>textW(r.x,AX)+8<=step0);
-  const xFs=horiz?AX:Math.max(8.5,Math.min(11,step0*.8));
+  const xFs=horiz?AX:Math.max(9,Math.min(12,step0*.85));
   const B=horiz?40:Math.ceil(Math.max(0,...view.map(r=>textW(r.x,xFs))))+14,H=T+PH+B,BASE=H-B;
 
   const dock=useContext(DockCtx),panelTitle=useContext(PanelTitle),tableTitle=table??panelTitle,id=useId();
@@ -131,7 +134,13 @@ export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialH
         {drag&&drag[1]!==drag[0]&&<rect x={cx(Math.min(...drag))-step/2} y={T} width={step*(Math.abs(drag[1]-drag[0])+1)} height={PH} fill={drag[1]>drag[0]?'rgba(255,203,5,.16)':'rgba(91,155,213,.14)'}/>}
         {view.map((r,i)=>horiz?<text key={i} x={cx(i)} y={BASE+25} textAnchor="middle" className={i===last?'es-xlast':'es-xtick'} style={hv===i?{fill:'#FFCB05'}:undefined}>{r.x}</text>:<text key={i} x={cx(i)} y={BASE+9} dy=".35em" transform={`rotate(-90 ${cx(i).toFixed(1)} ${BASE+9})`} textAnchor="end" className={i===last?'es-xlast':'es-xtick'} style={{fontSize:xFs,fontWeight:i===last?800:500,...(hv===i?{fill:'#FFCB05'}:{})}}>{r.x}</text>)}
         {kind!=='선'&&visible.map(k=>{const c=color(k,keys.indexOf(k));if(kind==='면적'&&stacked)return <path key={k} d={areaPath(k)} fill={c} fillOpacity={.55} stroke={c} strokeWidth={1.6}/>;
-          return <g key={k}>{view.map((r,i)=>{const v=r[k];if(v==null)return null;let a:number,b:number,x:number,w=barW;if(stacked){[a,b]=stacks[i].seg[k];x=cx(i)-w/2}else{const j=visible.indexOf(k);w=barW/visible.length;x=cx(i)-barW/2+j*w;a=Math.min(0,v);b=Math.max(0,v)}return <rect key={i} x={x} width={Math.max(w-.6,1)} y={y(b)} height={Math.max(y(a)-y(b),.5)} fill={c} fillOpacity={hv===i?1:.9} stroke="#161d25" strokeWidth={stacked?.8:0}/>})}</g>})}
+          return <g key={k}>{view.map((r,i)=>{const v=r[k];if(v==null)return null;let a:number,b:number,x:number,w=barW;if(stacked){[a,b]=stacks[i].seg[k];x=cx(i)-w/2}else{const j=visible.indexOf(k);w=barW/visible.length;x=cx(i)-barW/2+j*w;a=Math.min(0,v);b=Math.max(0,v)}const rect=<rect key={i} x={x} width={Math.max(w-.6,1)} y={y(b)} height={Math.max(y(a)-y(b),.5)} fill={c} fillOpacity={hv===i?1:.9} stroke="#161d25" strokeWidth={stacked?.8:0}/>;if(!stacked||kind!=='막대')return rect;
+            /* number inside each stacked piece: across if it fits, else upright, else none (Earning Samurai style) */
+            const t=f(v),h=y(a)-y(b),mid=(y(a)+y(b))/2,st={fontWeight:800,fill:segInk(c),paintOrder:'stroke',stroke:segHalo(c),strokeWidth:2,pointerEvents:'none'} as const;let fs=12,lab=null;
+            while(fs>8&&(textW(t,fs)>w-1||h<fs+2))fs--;
+            if(textW(t,fs)<=w-1&&h>=fs+2)lab=<text x={cx(i)} y={mid+fs*.36} textAnchor="middle" style={{...st,fontSize:fs}}>{t}</text>;
+            else{let fv=Math.min(12,Math.floor(w-2));while(fv>8&&textW(t,fv)>h-3)fv--;if(fv>=8&&textW(t,fv)<=h-3)lab=<text transform={`translate(${(cx(i)+fv*.36).toFixed(1)} ${mid.toFixed(1)}) rotate(-90)`} textAnchor="middle" style={{...st,fontSize:fv}}>{t}</text>;}
+            return <g key={i}>{rect}{lab}</g>})}</g>})}
         {kind==='선'&&visible.map(k=>{const c=color(k,keys.indexOf(k)),bold=['전체','3사 합산'].includes(k);return <g key={k}><path d={linePath(k)} fill="none" stroke={c} strokeWidth={bold?3.2:2.6} strokeLinejoin="round"/>{view.map((r,i)=>r[k]==null?null:<circle key={i} cx={cx(i)} cy={y(r[k])} r={hv===i?6:m<=40?3.6:2.4} fill={c}/>)}</g>})}
         {labs.map((l,i)=><text key={i} x={l.x} y={l.y+FS*.36} textAnchor="middle" fill={l.c} className="es-vn">{l.t}</text>)}
         {ends.map(e=><text key={e.k} x={W-R+8} y={e.y-(e.lines.length-1)*8.5+5} fill={e.c} className="es-end">{e.lines.map((s,i)=><tspan key={i} x={W-R+8} dy={i?17:0}>{s}</tspan>)}</text>)}
