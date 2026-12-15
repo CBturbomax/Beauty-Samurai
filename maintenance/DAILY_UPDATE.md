@@ -1,5 +1,17 @@
 # 화장품 트래커 자동 갱신 실행 지침
 
+## 0. 지금은 저장소 Actions가 매일 돈다 (2026-12-15부터)
+- `.github/workflows/daily-update.yml` — 매일 07:30 KST(크론 22:30 UTC). 손으로 돌리려면 Actions에서 mode=run/check/probe.
+- 수출입: `scripts/update_trade_customs.py` — 관세청 tradedata.go.kr(키 없음)에서 2026-11(BASIS_START)부터 전국·HS10·국가·기초/색조를 받아
+  새 달을 붙이고 정정치를 반영(허용폭 3천 달러, 사이트는 천 달러 정수). 국가 150개 미만이면 그 달은 아직 안 붙인다.
+- ODM 손익: `scripts/update_financials.py` — OpenDART(fnlttSinglAcntAll, OFS). 저장소 Secrets `DART_KEY` 가 있어야 돈다(없으면 건너뜀·상태 '일부 확인').
+  FnGuide·네이버 재무 화면은 GitHub 러너(해외)에서 막혀 못 쓴다(12/15 실측).
+- 바뀌면 data/ 커밋 → build-tracker.yml 을 직접 불러 사이트를 다시 만든다.
+- Actions로 못 하는 것(사람이나 Claude가 따로): 컨콜 수집·판단(아래 3장), 삼성·교보 잠정치·메일 속 PDF, 출처가 갈리는 과거 달 판단.
+  컨콜은 update-status.json 에서 auto:false 라 '확인 지연' 경고를 띄우지 않는다.
+
+## (예전) Claude 예약 실행 지침 — 아래는 수동으로 할 때 참고
+
 대상: CBturbomax/Beauty-Samurai main, GitHub Pages /docs.
 이 작업은 알림이 아니라 실제 데이터 수정·빌드·배포 작업이다. 사용자가 반복 배포를 승인했다. 기존 UI/색상/기본 선택은 STYLE.md를 따른다. 매 실행 최신 main을 가져오고 다른 변경을 덮어쓰지 않는다. 연결된 InvestingWiki·GitHub·Gmail 도구를 사용한다. 임시 원문이나 인증정보를 저장소에 올리지 않는다.
 
