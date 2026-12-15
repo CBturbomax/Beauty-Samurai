@@ -11,10 +11,10 @@
     },
     "financials": {
       "label": "ODM 별도 손익",
-      "checkedAt": "2026-12-15T10:25:00+09:00",
-      "status": "no_change",
+      "checkedAt": "2026-12-15T11:22:17+09:00",
+      "status": "partial",
       "latest": "3Q26 · 코스맥스·한국콜마·코스메카코리아 OFS 확정",
-      "message": "2026-12-15 KST: InvestingWiki DART kr_financials OFS 3사 최근 2개 분기 대조. 3Q26이 최신이며 매출·영업이익 기존 값과 일치. 4Q26 미발표."
+      "message": "2026-12-15 11:22 KST: ODM 손익 자동 확인 대기 — 저장소에 OpenDART 키(DART_KEY)가 등록되면 매일 확인합니다. 지금 값은 3Q26까지 DART 확정치."
     },
     "calls": {
       "label": "컨콜",
