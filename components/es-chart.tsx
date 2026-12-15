@@ -137,9 +137,9 @@ export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialH
           return <g key={k}>{view.map((r,i)=>{const v=r[k];if(v==null)return null;let a:number,b:number,x:number,w=barW;if(stacked){[a,b]=stacks[i].seg[k];x=cx(i)-w/2}else{const j=visible.indexOf(k);w=barW/visible.length;x=cx(i)-barW/2+j*w;a=Math.min(0,v);b=Math.max(0,v)}const rect=<rect key={i} x={x} width={Math.max(w-.6,1)} y={y(b)} height={Math.max(y(a)-y(b),.5)} fill={c} fillOpacity={hv===i?1:.9} stroke="#161d25" strokeWidth={stacked?.8:0}/>;if(!stacked||kind!=='막대')return rect;
             /* number inside each stacked piece: across if it fits, else upright, else none (Earning Samurai style) */
             const t=f(v),h=y(a)-y(b),mid=(y(a)+y(b))/2,st={fontWeight:800,fill:segInk(c),paintOrder:'stroke',stroke:segHalo(c),strokeWidth:2,pointerEvents:'none'} as const;let fs=12,lab=null;
-            while(fs>8&&(textW(t,fs)>w-1||h<fs+2))fs--;
+            while(fs>11&&(textW(t,fs)>w-1||h<fs+2))fs--;
             if(textW(t,fs)<=w-1&&h>=fs+2)lab=<text x={cx(i)} y={mid+fs*.36} textAnchor="middle" style={{...st,fontSize:fs}}>{t}</text>;
-            else{let fv=Math.min(12,Math.floor(w-2));while(fv>8&&textW(t,fv)>h-3)fv--;if(fv>=8&&textW(t,fv)<=h-3)lab=<text transform={`translate(${(cx(i)+fv*.36).toFixed(1)} ${mid.toFixed(1)}) rotate(-90)`} textAnchor="middle" style={{...st,fontSize:fv}}>{t}</text>;}
+            else{let fv=Math.min(13,Math.floor(w-1));while(fv>9&&textW(t,fv)>h-3)fv--;if(fv>=9&&textW(t,fv)<=h-3)lab=<text transform={`translate(${(cx(i)+fv*.36).toFixed(1)} ${mid.toFixed(1)}) rotate(-90)`} textAnchor="middle" style={{...st,fontSize:fv}}>{t}</text>;}
             return <g key={i}>{rect}{lab}</g>})}</g>})}
         {kind==='선'&&visible.map(k=>{const c=color(k,keys.indexOf(k)),bold=['전체','3사 합산'].includes(k);return <g key={k}><path d={linePath(k)} fill="none" stroke={c} strokeWidth={bold?3.2:2.6} strokeLinejoin="round"/>{view.map((r,i)=>r[k]==null?null:<circle key={i} cx={cx(i)} cy={y(r[k])} r={hv===i?6:m<=40?3.6:2.4} fill={c}/>)}</g>})}
         {labs.map((l,i)=><text key={i} x={l.x} y={l.y+FS*.36} textAnchor="middle" fill={l.c} className="es-vn">{l.t}</text>)}
