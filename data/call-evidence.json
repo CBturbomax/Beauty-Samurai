@@ -290,6 +290,99 @@
     ]
   },
   {
+    "id": "110096",
+    "company": "e.l.f. Beauty",
+    "date": "2024-05-22",
+    "title": "Q4 2024",
+    "source": "StockNow 자동전사",
+    "url": null,
+    "callId": 110096,
+    "sha256": "620ffd75ebb4876a9c6e537d55f95794f8902def119b2f29ce4d4c390ea25f91",
+    "coverage": "전체 원문",
+    "dateSource": null,
+    "count": 1,
+    "segments": [
+      {
+        "id": "110096:155",
+        "en": "Korea in Mexico for e.l.f.",
+        "ko": "멕시코와 한국에서의 e.l.f. 출시",
+        "context": "애널리스트(레이먼드제임스 올리비아 통) 질문. 울타의 내추리움 입점과 함께 e.l.f.의 한국·멕시코 출시로 늘어날 매대 규모를 물었습니다(전사본은 \"in Korea in Mexico\"로 받아씀). 한국 시장 진출 계획을 짚은 질문입니다.",
+        "line": 155,
+        "location": "41:14–42:00",
+        "speaker": "전사본 화자 9",
+        "count": 1,
+        "terms": [
+          {
+            "term": "한국 관련",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "109944",
+    "company": "Estée Lauder",
+    "date": "2024-05-29",
+    "title": "Bernstein’s 40th Annual Strategic Decisions Conference",
+    "source": "StockNow 자동전사",
+    "url": null,
+    "callId": 109944,
+    "sha256": "5c83431dcc0ded32dae341d587efd151d22c6d1bfc282652d03bbf15c1691f11",
+    "coverage": "전체 원문",
+    "dateSource": null,
+    "count": 1,
+    "segments": [
+      {
+        "id": "109944:103",
+        "en": "So Korea, 60% of the market is luxury versus mass.",
+        "ko": "한국은 시장의 60%가 매스가 아닌 럭셔리입니다.",
+        "context": "신흥 시장마다 중산층 성장과 뷰티 소비 증가, 럭셔리 비중 확대가 공통이라며 중국 다음 예로 한국을 들었습니다. 한국 뷰티 시장은 럭셔리(프레스티지) 비중이 매우 높다는 설명입니다.",
+        "line": 103,
+        "location": "28:25–29:21",
+        "speaker": "전사본 화자 1",
+        "count": 1,
+        "terms": [
+          {
+            "term": "한국 관련",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "109655",
+    "company": "Estée Lauder",
+    "date": "2024-06-04",
+    "title": "Deutsche Bank dbAccess 2024 Global Consumer Conference",
+    "source": "StockNow 자동전사",
+    "url": null,
+    "callId": 109655,
+    "sha256": "58e04ecd01c04592fa56b9a7288183c82b4333cf54adf090585907c759ad007c",
+    "coverage": "전체 원문",
+    "dateSource": null,
+    "count": 1,
+    "segments": [
+      {
+        "id": "109655:421",
+        "en": "markets like Japan and Korea",
+        "ko": "일본·한국 같은 시장",
+        "context": "아시아 전반 성장에 대한 낙관을 유지한다며 중화권과 함께 일본·한국·동남아를 중점 시장으로 꼽았습니다.",
+        "line": 421,
+        "location": "27:23–27:47",
+        "speaker": "전사본 화자 1",
+        "count": 1,
+        "terms": [
+          {
+            "term": "한국 관련",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "eu-46",
     "company": "L'Oréal",
     "date": "2024-06-27",
@@ -502,6 +595,37 @@
         "terms": [
           {
             "term": "Peach & Lily",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "14644",
+    "company": "Coty",
+    "date": "2024-11-07",
+    "title": "Q1 2025",
+    "source": "StockNow 자동전사",
+    "url": null,
+    "callId": 14644,
+    "sha256": "227e576af54bbf35b6c31b822be824799cae5005141eed2aab2dd822b8f4225d",
+    "coverage": "전체 원문",
+    "dateSource": null,
+    "count": 1,
+    "segments": [
+      {
+        "id": "14644:187",
+        "en": "a disruption happening mainly in Korea and in China, in the Asian travel retail",
+        "ko": "주로 한국과 중국, 아시아 트래블리테일에서 혼란이 일어나고 있습니다",
+        "context": "Q&A. 빠르게 커 온 면세(트래블리테일) 채널을 설명하며 아시아, 특히 한국·중국 면세에서 혼란이 있다고 했습니다. 다른 두 면세 거점은 잘 되고 있다고 덧붙였습니다.",
+        "line": 187,
+        "location": "19:11–19:17",
+        "speaker": "전사본 화자 2",
+        "count": 1,
+        "terms": [
+          {
+            "term": "한국 관련",
             "count": 1
           }
         ]
@@ -881,6 +1005,37 @@
     ]
   },
   {
+    "id": "18945",
+    "company": "Coty",
+    "date": "2025-02-11",
+    "title": "Q2 2025",
+    "source": "StockNow 자동전사",
+    "url": null,
+    "callId": 18945,
+    "sha256": "6672e1ceb49427d07a4e565baac45ec4f3eb1df98413e105401df30bc8528562",
+    "coverage": "전체 원문",
+    "dateSource": null,
+    "count": 1,
+    "segments": [
+      {
+        "id": "18945:268",
+        "en": "the restrictions that happen between Korea and China",
+        "ko": "한국과 중국 사이에서 생긴 규제",
+        "context": "Q&A. 아시아 면세가 부진한 건 프레스티지 색조 때문이며, 한국·중국 양쪽의 규제로 두 지역 사이 판매 흐름(따이공)이 사실상 끊겼다고 설명했습니다. 향수·스킨케어는 더 잘 크고 있다고 했습니다.",
+        "line": 268,
+        "location": "22:35–22:55",
+        "speaker": "전사본 화자 10",
+        "count": 1,
+        "terms": [
+          {
+            "term": "한국 관련",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "eu-37",
     "company": "L'Oréal",
     "date": "2025-02-21",
@@ -1082,6 +1237,101 @@
     ]
   },
   {
+    "id": "18050",
+    "company": "Estée Lauder",
+    "date": "2025-05-01",
+    "title": "Q3 2025",
+    "source": "StockNow 자동전사",
+    "url": null,
+    "callId": 18050,
+    "sha256": "6c375b1f10aad533d3c271ef77f835c36e08ea92cb5c01192979a24f515c11b1",
+    "coverage": "전체 원문",
+    "dateSource": null,
+    "count": 5,
+    "segments": [
+      {
+        "id": "18050:43",
+        "en": "U.K., Korea, and Mexico",
+        "ko": "영국·한국·멕시코",
+        "context": "미국·중국·일본에서 점유율을 올린 브랜드를 나열한 뒤, 영국·한국·멕시코에서도 점유율 회복을 노린다며 아직 할 일이 많다고 했습니다.",
+        "line": 43,
+        "location": "5:03–5:20",
+        "speaker": "전사본 화자 6",
+        "count": 1,
+        "terms": [
+          {
+            "term": "한국 관련",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "18050:104",
+        "en": "weak consumer sentiment in China and Korea",
+        "ko": "중국과 한국의 소비심리 약세",
+        "context": "본업(면세 제외) 매출과 소매 판매의 차이를 설명하며 미국·유럽 일부와 함께 중국·한국의 소비심리 약세로 유통사들이 재고를 줄이고 있다고 했습니다.",
+        "line": 104,
+        "location": "14:24–14:30",
+        "speaker": "전사본 화자 6",
+        "count": 1,
+        "terms": [
+          {
+            "term": "한국 관련",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "18050:550",
+        "en": "Japan and Korea, we are the number one",
+        "ko": "일본과 한국에서 우리가 1위입니다",
+        "context": "Q&A. 라메르·로더·톰포드 등 여러 브랜드가 점유율을 높이고 있다며, 일본과 한국에서 1위 그룹이라는 점을 자신감의 근거로 들었습니다.",
+        "line": 550,
+        "location": "56:34–56:45",
+        "speaker": "전사본 화자 6",
+        "count": 1,
+        "terms": [
+          {
+            "term": "한국 관련",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "18050:551",
+        "en": "number one in Korea",
+        "ko": "한국에서 1위",
+        "context": "이어서 일본 프레스티지·럭셔리 1위를 3분기 연속 지켰고, 한국에서도 1위라고 말했습니다.",
+        "line": 551,
+        "location": "56:45–56:59",
+        "speaker": "전사본 화자 6",
+        "count": 1,
+        "terms": [
+          {
+            "term": "한국 관련",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "18050:553",
+        "en": "in Korea",
+        "ko": "한국에서",
+        "context": "일본·한국에서 통한 방식을 미국에 가져가고, 중국의 방식을 신흥국에 적용하겠다고 했습니다.",
+        "line": 553,
+        "location": "57:02–57:07",
+        "speaker": "전사본 화자 6",
+        "count": 1,
+        "terms": [
+          {
+            "term": "한국 관련",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "23322",
     "company": "e.l.f. Beauty",
     "date": "2025-05-28",
@@ -1181,6 +1431,163 @@
         "terms": [
           {
             "term": "Anua",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "39219",
+    "company": "Estée Lauder",
+    "date": "2025-06-03",
+    "title": "2025 dbAccess Global Consumer Conference",
+    "source": "StockNow 자동전사",
+    "url": null,
+    "callId": 39219,
+    "sha256": "b5350b81f8e2cadae3ce9cfd2899d80983f9bbfc291c9ce0e456e9ea1381b885",
+    "coverage": "전체 원문",
+    "dateSource": null,
+    "count": 4,
+    "segments": [
+      {
+        "id": "39219:197",
+        "en": "We've seen that in Korea.",
+        "ko": "한국에서도 그걸 봤습니다.",
+        "context": "중국 시장이 성숙하며 로컬 브랜드가 떠오르는 현상을 설명하며, 일본·한국에서도 같은 일이 있었다고 했습니다. 로컬과 글로벌 브랜드가 균형을 이룬다는 취지입니다.",
+        "line": 197,
+        "location": "19:09–19:10",
+        "speaker": "전사본 화자 0",
+        "count": 1,
+        "terms": [
+          {
+            "term": "한국 관련",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "39219:413",
+        "en": "and Korea.",
+        "ko": "그리고 한국.",
+        "context": "더 키울 여지가 큰 시장으로 영국과 한국을 꼽았습니다.",
+        "line": 413,
+        "location": "39:01–39:02",
+        "speaker": "전사본 화자 0",
+        "count": 1,
+        "terms": [
+          {
+            "term": "한국 관련",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "39219:414",
+        "en": "Korea, we're the leader in this market.",
+        "ko": "한국에서는 우리가 이 시장의 선두입니다.",
+        "context": "한국에선 선두이고 최근 몇 년 점유율이 조금 올랐지만 아직 목표에 못 미친다고 했습니다.",
+        "line": 414,
+        "location": "39:02–39:04",
+        "speaker": "전사본 화자 0",
+        "count": 1,
+        "terms": [
+          {
+            "term": "한국 관련",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "39219:417",
+        "en": "and in Korea.",
+        "ko": "그리고 한국에도.",
+        "context": "영국과 한국 모두 새 경영진을 두고 Beauty Reimagined 전략으로 점유율 회복에 나선다고 했습니다.",
+        "line": 417,
+        "location": "39:13–39:13",
+        "speaker": "전사본 화자 0",
+        "count": 1,
+        "terms": [
+          {
+            "term": "한국 관련",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "26181",
+    "company": "Estée Lauder",
+    "date": "2025-08-20",
+    "title": "Q4 2025",
+    "source": "StockNow 자동전사",
+    "url": null,
+    "callId": 26181,
+    "sha256": "a892d0641c1feda39db235ae01ed58bbf3e2622c1564b14a6fcaa9cdcdb8a900",
+    "coverage": "전체 원문",
+    "dateSource": null,
+    "count": 2,
+    "segments": [
+      {
+        "id": "26181:142",
+        "en": "challenges in Mainland China and Korea for Doctor.",
+        "ko": "닥터자르트의 중국 본토와 한국에서의 어려움",
+        "context": "4분기 닥터자르트·투페이스드 손상차손 4.25억 달러를 설명하며, 닥터자르트는 중국 본토와 한국에서의 부진이 원인이라고 했습니다(전사본은 \"Doctor. Jard\"로 받아씀).",
+        "line": 142,
+        "location": "21:36–21:40",
+        "speaker": "전사본 화자 6",
+        "count": 1,
+        "terms": [
+          {
+            "term": "한국 관련",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "26181:502",
+        "en": "Korea has been soft",
+        "ko": "한국은 부진했습니다",
+        "context": "Q&A. 아시아 지역별 흐름을 설명하며 한국은 약했고, 새 총괄(GM)을 앉혀 성장 가속에 나섰다고 했습니다.",
+        "line": 502,
+        "location": "59:22–59:33",
+        "speaker": "전사본 화자 10",
+        "count": 1,
+        "terms": [
+          {
+            "term": "한국 관련",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "32959",
+    "company": "Coty",
+    "date": "2025-08-21",
+    "title": "Q4 2025",
+    "source": "StockNow 자동전사",
+    "url": null,
+    "callId": 32959,
+    "sha256": "b3036e56bc84c2be918431bd497aac0a756b16b72941fc013768f35b7e859c32",
+    "coverage": "전체 원문",
+    "dateSource": null,
+    "count": 1,
+    "segments": [
+      {
+        "id": "32959:122",
+        "en": "between Hainan, China and Korea ecosystem",
+        "ko": "하이난·중국·한국 생태계 사이",
+        "context": "Q&A. 프레스티지 색조의 아시아 부진은 하이난·중국·한국을 오가던 리셀러(따이공) 수요가 줄거나 사라졌기 때문이라고 설명했습니다. 향수는 계속 성장했다고 했습니다.",
+        "line": 122,
+        "location": "12:36–12:57",
+        "speaker": "전사본 화자 4",
+        "count": 1,
+        "terms": [
+          {
+            "term": "한국 관련",
             "count": 1
           }
         ]
@@ -1407,6 +1814,37 @@
         "terms": [
           {
             "term": "한국 관련",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "51234",
+    "company": "Kohl's (Sephora 숍인숍)",
+    "date": "2025-11-25",
+    "title": "Q3 2026",
+    "source": "StockNow 자동전사",
+    "url": null,
+    "callId": 51234,
+    "sha256": "5f11b3e96a60bbc0aa6ca8021ac619feab4029e0020d2d9a03cffa59cc2045cb",
+    "coverage": "전체 원문",
+    "dateSource": null,
+    "count": 1,
+    "segments": [
+      {
+        "id": "51234:162",
+        "en": "additional brands like Danessa Myricks, Astora, Biodance, and Kayali",
+        "ko": "다네사 마이릭스, 아스토라, 바이오던스, 카얄리 같은 추가 브랜드",
+        "context": "세포라 숍인숍에서 3분기에 들여온 신규 브랜드에 이어 연말에 추가 브랜드를 들인다며 한국 브랜드 바이오던스를 포함해 소개했습니다.",
+        "line": 162,
+        "location": "21:03–21:17",
+        "speaker": "전사본 화자 6",
+        "count": 1,
+        "terms": [
+          {
+            "term": "Biodance",
             "count": 1
           }
         ]

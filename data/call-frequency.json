@@ -1229,8 +1229,59 @@
       "title": "Q4 2024",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 110096
+      "status": "complete",
+      "callId": 110096,
+      "counts": {
+        "direct": 1,
+        "brands": 0,
+        "general": 51
+      },
+      "terms": [
+        {
+          "term": "한국 관련",
+          "category": "direct",
+          "count": 1,
+          "prepared": 0,
+          "qna": 1,
+          "unknown": 0
+        },
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 10,
+          "prepared": 6,
+          "qna": 4,
+          "unknown": 0
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 18,
+          "prepared": 12,
+          "qna": 6,
+          "unknown": 0
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 23,
+          "prepared": 18,
+          "qna": 5,
+          "unknown": 0
+        }
+      ],
+      "moments": [
+        {
+          "term": "한국 관련",
+          "category": "direct",
+          "count": 1,
+          "section": "qna",
+          "seconds": 2474.88,
+          "line": 155
+        }
+      ],
+      "wordCount": 9854,
+      "sha256": "620ffd75ebb4876a9c6e537d55f95794f8902def119b2f29ce4d4c390ea25f91"
     },
     {
       "id": "4761",
@@ -1275,8 +1326,26 @@
       "title": "Q1 2025",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 4326
+      "status": "complete",
+      "callId": 4326,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 1
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 1,
+          "prepared": 0,
+          "qna": 1,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 8673,
+      "sha256": "d3bcab4fb308c212e8dda8a43569405e9ceedfdd93cc17ee3b642b5754657266"
     },
     {
       "id": "109944",
@@ -1285,8 +1354,51 @@
       "title": "Bernstein’s 40th Annual Strategic Decisions Conference",
       "type": "conference",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 109944
+      "status": "complete",
+      "callId": 109944,
+      "counts": {
+        "direct": 1,
+        "brands": 0,
+        "general": 26
+      },
+      "terms": [
+        {
+          "term": "한국 관련",
+          "category": "direct",
+          "count": 1,
+          "prepared": 0,
+          "qna": 1,
+          "unknown": 0
+        },
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 9,
+          "prepared": 0,
+          "qna": 9,
+          "unknown": 0
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 17,
+          "prepared": 0,
+          "qna": 17,
+          "unknown": 0
+        }
+      ],
+      "moments": [
+        {
+          "term": "한국 관련",
+          "category": "direct",
+          "count": 1,
+          "section": "qna",
+          "seconds": 1705.6,
+          "line": 103
+        }
+      ],
+      "wordCount": 7995,
+      "sha256": "5c83431dcc0ded32dae341d587efd151d22c6d1bfc282652d03bbf15c1691f11"
     },
     {
       "id": "3984",
@@ -1295,8 +1407,26 @@
       "title": "Q3 2024",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 3984
+      "status": "complete",
+      "callId": 3984,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 1
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 1,
+          "prepared": 1,
+          "qna": 0,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 10920,
+      "sha256": "db86292edbb19a18029b4baac7ea82d2d84d5cffe4614a5267958d45dd1b67e0"
     },
     {
       "id": "109802",
@@ -1305,8 +1435,34 @@
       "title": "Q1 2025",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 109802
+      "status": "complete",
+      "callId": 109802,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 3
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 2,
+          "prepared": 1,
+          "qna": 1,
+          "unknown": 0
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 1,
+          "prepared": 1,
+          "qna": 0,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 8906,
+      "sha256": "b07226000fba74cc83abf0b8723a2a8c5403b3e9fb671e9dafe98c5283847755"
     },
     {
       "id": "6159",
@@ -1351,8 +1507,59 @@
       "title": "Deutsche Bank dbAccess 2024 Global Consumer Conference",
       "type": "conference",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 109655
+      "status": "complete",
+      "callId": 109655,
+      "counts": {
+        "direct": 1,
+        "brands": 0,
+        "general": 18
+      },
+      "terms": [
+        {
+          "term": "한국 관련",
+          "category": "direct",
+          "count": 1,
+          "prepared": 0,
+          "qna": 1,
+          "unknown": 0
+        },
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 3,
+          "prepared": 0,
+          "qna": 3,
+          "unknown": 0
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 13,
+          "prepared": 0,
+          "qna": 13,
+          "unknown": 0
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 2,
+          "prepared": 0,
+          "qna": 2,
+          "unknown": 0
+        }
+      ],
+      "moments": [
+        {
+          "term": "한국 관련",
+          "category": "direct",
+          "count": 1,
+          "section": "qna",
+          "seconds": 1643.65,
+          "line": 421
+        }
+      ],
+      "wordCount": 6493,
+      "sha256": "58e04ecd01c04592fa56b9a7288183c82b4333cf54adf090585907c759ad007c"
     },
     {
       "id": "109517",
@@ -1361,8 +1568,26 @@
       "title": "Baird 2024 Global Consumer, Technology & Services Conference",
       "type": "conference",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 109517
+      "status": "complete",
+      "callId": 109517,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 1
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 1,
+          "prepared": 0,
+          "qna": 1,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 4188,
+      "sha256": "d4833cc6d293a2fee639f37d532dc112d2a1a67ff56bda006aa99ae210233a73"
     },
     {
       "id": "109601",
@@ -1407,8 +1632,26 @@
       "title": "2024 Deutsche Bank dbAccess Global Consumer Conference",
       "type": "conference",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 109657
+      "status": "complete",
+      "callId": 109657,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 7
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 7,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 7
+        }
+      ],
+      "moments": [],
+      "wordCount": 5887,
+      "sha256": "facf11236fd1154dc0879a59338fc8cb6f120484fb9bd5dbc15b04102a5e8c06"
     },
     {
       "id": "109405",
@@ -1417,8 +1660,42 @@
       "title": "2024 Deutsche Bank dbAccess Global Consumer Conference",
       "type": "conference",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 109405
+      "status": "complete",
+      "callId": 109405,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 46
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 33,
+          "prepared": 31,
+          "qna": 2,
+          "unknown": 0
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 7,
+          "prepared": 7,
+          "qna": 0,
+          "unknown": 0
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 6,
+          "prepared": 5,
+          "qna": 1,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 5600,
+      "sha256": "b0f61bb4ecc237e166339e12b95d4babee7f413e750673624b5d4c43e27d80c2"
     },
     {
       "id": "108283",
@@ -1427,8 +1704,26 @@
       "title": "Oppenheimer's 24th Annual Virtual Consumer Growth and E-Commerce Conference",
       "type": "conference",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 108283
+      "status": "complete",
+      "callId": 108283,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 2
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 2,
+          "prepared": 0,
+          "qna": 2,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 6238,
+      "sha256": "6242ba198403ae5468d889526e63f2145cb325f9e1d731d9fa156e2a4913bccb"
     },
     {
       "id": "108099",
@@ -1473,8 +1768,17 @@
       "title": "4th Annual Evercore ISI Consumer and Retail Conference",
       "type": "conference",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 108119
+      "status": "complete",
+      "callId": 108119,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 0
+      },
+      "terms": [],
+      "moments": [],
+      "wordCount": 5942,
+      "sha256": "402dd10700cf1bf89b4e8232604af05ba6c8eb628c2a9e7cd981d216939dbc5d"
     },
     {
       "id": "107648",
@@ -1483,8 +1787,42 @@
       "title": "4th Annual Evercore ISI Consumer & Retail Conference",
       "type": "conference",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 107648
+      "status": "complete",
+      "callId": 107648,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 53
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 27,
+          "prepared": 3,
+          "qna": 24,
+          "unknown": 0
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 16,
+          "prepared": 0,
+          "qna": 16,
+          "unknown": 0
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 10,
+          "prepared": 0,
+          "qna": 10,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 5828,
+      "sha256": "bf196d7021799225465b12d2e0a92024fe1bd44cd5a0826585d300efad1f077d"
     },
     {
       "id": "107233",
@@ -1493,8 +1831,26 @@
       "title": "NYSE/Bank of America London Investor Conference",
       "type": "conference",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 107233
+      "status": "complete",
+      "callId": 107233,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 1
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 1,
+          "prepared": 0,
+          "qna": 1,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 7501,
+      "sha256": "7b112c7e706cb070a1dfd3ed1f9a9b338800241c8f3d4507ace49dc53c656e7c"
     },
     {
       "id": "eu-46",
@@ -1542,8 +1898,34 @@
       "title": "H1 2024",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 106277
+      "status": "complete",
+      "callId": 106277,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 27
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 25,
+          "prepared": 7,
+          "qna": 18,
+          "unknown": 0
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 2,
+          "prepared": 1,
+          "qna": 1,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 10852,
+      "sha256": "f5593ec04b486cc05b9edd0e19ea10b547548e8e82b57703a89a2ec411c8ac0a"
     },
     {
       "id": "3892",
@@ -1552,8 +1934,26 @@
       "title": "Q2 2024",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 3892
+      "status": "complete",
+      "callId": 3892,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 1
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 1,
+          "prepared": 1,
+          "qna": 0,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 7934,
+      "sha256": "6ba51ef13a55e3dc922cc9340fc8424e748e7a37fea1df74839e03e6f3d29696"
     },
     {
       "id": "11097",
@@ -1562,8 +1962,42 @@
       "title": "Q1 2025",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 11097
+      "status": "complete",
+      "callId": 11097,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 51
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 16,
+          "prepared": 14,
+          "qna": 2,
+          "unknown": 0
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 14,
+          "prepared": 5,
+          "qna": 9,
+          "unknown": 0
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 21,
+          "prepared": 13,
+          "qna": 8,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 9373,
+      "sha256": "2c6879604d5a4aaf8c05e892d2511b86ede53d3cc4164c6b2222c62b97c1952a"
     },
     {
       "id": "3919",
@@ -1572,8 +2006,17 @@
       "title": "Q2 2025",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 3919
+      "status": "complete",
+      "callId": 3919,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 0
+      },
+      "terms": [],
+      "moments": [],
+      "wordCount": 10113,
+      "sha256": "825d234397f0bf2861e785e99d3c285d9f9be7173cfcd3ff6ba5ddbe98580b2a"
     },
     {
       "id": "5474",
@@ -1651,8 +2094,42 @@
       "title": "Q4 2024 Prepared Remarks",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 104616
+      "status": "complete",
+      "callId": 104616,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 59
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 43,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 43
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 10,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 10
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 6,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 6
+        }
+      ],
+      "moments": [],
+      "wordCount": 5794,
+      "sha256": "3dbcd498407a05f1bdf984f02b1e8d2c92e00cd02659ed35bebf161ef85943c6"
     },
     {
       "id": "11230",
@@ -1661,8 +2138,42 @@
       "title": "Q4 2024 (Q&A)",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 11230
+      "status": "complete",
+      "callId": 11230,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 56
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 32,
+          "prepared": 0,
+          "qna": 32,
+          "unknown": 0
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 7,
+          "prepared": 0,
+          "qna": 7,
+          "unknown": 0
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 17,
+          "prepared": 0,
+          "qna": 17,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 9416,
+      "sha256": "12fa595e0f5b19b9577dec74126bb76a09b1fe6eb055477552aba55c2a9c6abc"
     },
     {
       "id": "4757",
@@ -1671,8 +2182,42 @@
       "title": "Q2 2024",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 4757
+      "status": "complete",
+      "callId": 4757,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 8
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 6,
+          "prepared": 5,
+          "qna": 1,
+          "unknown": 0
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 1,
+          "prepared": 1,
+          "qna": 0,
+          "unknown": 0
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 1,
+          "prepared": 1,
+          "qna": 0,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 10662,
+      "sha256": "e02bcbd08d43eb799dfb6056560c1f4bce574f2deabfb52e4efbc9b7473cc6e5"
     },
     {
       "id": "4333",
@@ -1681,8 +2226,17 @@
       "title": "Q2 2025",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 4333
+      "status": "complete",
+      "callId": 4333,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 0
+      },
+      "terms": [],
+      "moments": [],
+      "wordCount": 9238,
+      "sha256": "06c710553c79f75df9785294d72ce197b23102e601eab0c0b2415529ca208d96"
     },
     {
       "id": "13547",
@@ -1691,8 +2245,34 @@
       "title": "Q2 2025",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 13547
+      "status": "complete",
+      "callId": 13547,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 6
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 4,
+          "prepared": 3,
+          "qna": 1,
+          "unknown": 0
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 2,
+          "prepared": 1,
+          "qna": 1,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 7613,
+      "sha256": "28a045a09d935bde372919dfefed1fe0a524f5b54ef9f346725227c27b224dd7"
     },
     {
       "id": "6168",
@@ -1778,8 +2358,34 @@
       "title": "Barclays 17th Annual Global Consumer Staples Conference",
       "type": "conference",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 104241
+      "status": "complete",
+      "callId": 104241,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 19
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 10,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 10
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 9,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 9
+        }
+      ],
+      "moments": [],
+      "wordCount": 5945,
+      "sha256": "12a85773ae3e4a636086f18e940baaf2d4015b9da70aa1795e3066e80482e319"
     },
     {
       "id": "103890",
@@ -1788,8 +2394,34 @@
       "title": "Barclays 17th Annual Global Consumer Staples Conference",
       "type": "conference",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 103890
+      "status": "complete",
+      "callId": 103890,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 15
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 12,
+          "prepared": 0,
+          "qna": 12,
+          "unknown": 0
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 3,
+          "prepared": 0,
+          "qna": 3,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 7426,
+      "sha256": "470a1d9e063c97f1d08c07880316b7954aba2bc05f7ac30a2305de757c61d9cf"
     },
     {
       "id": "104075",
@@ -1843,8 +2475,17 @@
       "title": "Goldman Sachs Communacopia + Technology Conference",
       "type": "conference",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 103095
+      "status": "complete",
+      "callId": 103095,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 0
+      },
+      "terms": [],
+      "moments": [],
+      "wordCount": 6572,
+      "sha256": "a02a6eb135bb30dd45ef4ad7ac6f0ea975b52829320cae652efc80503a21f020"
     },
     {
       "id": "102704",
@@ -1853,8 +2494,17 @@
       "title": "Goldman Sachs Communacopia + Technology Conference 2024",
       "type": "conference",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 102704
+      "status": "complete",
+      "callId": 102704,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 0
+      },
+      "terms": [],
+      "moments": [],
+      "wordCount": 4730,
+      "sha256": "93acee8eb293dd7d463d900f4332b7184af4454f1b0a66cf5add6a7eca509957"
     },
     {
       "id": "101930",
@@ -1863,8 +2513,26 @@
       "title": "Bernstein Annual Pan-European Strategic Decisions Conference",
       "type": "conference",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 101930
+      "status": "complete",
+      "callId": 101930,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 3
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 3,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 3
+        }
+      ],
+      "moments": [],
+      "wordCount": 8781,
+      "sha256": "dc1244c13ec901289960928b3100e2ddbbf546e44dcde3756b2b260e7094103e"
     },
     {
       "id": "3982",
@@ -1873,8 +2541,26 @@
       "title": "Q4 2024",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 3982
+      "status": "complete",
+      "callId": 3982,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 2
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 2,
+          "prepared": 2,
+          "qna": 0,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 9692,
+      "sha256": "a5217d27856e25636bd0b67502ad0c7792f7b8dbb363eb4b42f961784a782581"
     },
     {
       "id": "101897",
@@ -1883,8 +2569,17 @@
       "title": "2024 Goldman Sachs Global Sustainability Forum",
       "type": "conference",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 101897
+      "status": "complete",
+      "callId": 101897,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 0
+      },
+      "terms": [],
+      "moments": [],
+      "wordCount": 5964,
+      "sha256": "d2424e66c5b197cc12107e16b7c6b1bac0b3e557b7a4749071e36ecb2da6fa59"
     },
     {
       "id": "6170",
@@ -1970,8 +2665,34 @@
       "title": "Q3 2024 TU",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 101474
+      "status": "complete",
+      "callId": 101474,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 14
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 13,
+          "prepared": 8,
+          "qna": 5,
+          "unknown": 0
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 1,
+          "prepared": 1,
+          "qna": 0,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 8475,
+      "sha256": "039fd8c6047b4b86a5f0ec71772079263a13046189aa45854d2957f5a73f6dc7"
     },
     {
       "id": "3875",
@@ -1980,8 +2701,26 @@
       "title": "Q3 2024",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 3875
+      "status": "complete",
+      "callId": 3875,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 1
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 1,
+          "prepared": 1,
+          "qna": 0,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 7912,
+      "sha256": "0422d59810261a93f6f940fa249a03f506f6056c42f09d6ee1d703354706763b"
     },
     {
       "id": "5477",
@@ -1990,8 +2729,34 @@
       "title": "Q1 2025",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 5477
+      "status": "complete",
+      "callId": 5477,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 42
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 20,
+          "prepared": 19,
+          "qna": 1,
+          "unknown": 0
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 22,
+          "prepared": 14,
+          "qna": 8,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 8863,
+      "sha256": "31c6d8ad317a5ee5efd253b13d2457779ff0f812d0831468139e8030fc5cdcb5"
     },
     {
       "id": "19162",
@@ -2000,8 +2765,42 @@
       "title": "Q1 2025",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 19162
+      "status": "complete",
+      "callId": 19162,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 54
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 39,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 39
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 5,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 5
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 10,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 10
+        }
+      ],
+      "moments": [],
+      "wordCount": 5668,
+      "sha256": "3d26327b0f89f8bc2b4b2441f12115f0ec83446cb835c248f19238f8802d1367"
     },
     {
       "id": "15831",
@@ -2010,8 +2809,42 @@
       "title": "Q2 2025",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 15831
+      "status": "complete",
+      "callId": 15831,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 58
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 24,
+          "prepared": 15,
+          "qna": 9,
+          "unknown": 0
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 10,
+          "prepared": 6,
+          "qna": 4,
+          "unknown": 0
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 24,
+          "prepared": 15,
+          "qna": 9,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 9727,
+      "sha256": "907aca694c2b3ca11a95c6465ecda83072dc024d6c6d4f95e48d3aa880006dc2"
     },
     {
       "id": "14644",
@@ -2020,8 +2853,59 @@
       "title": "Q1 2025",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 14644
+      "status": "complete",
+      "callId": 14644,
+      "counts": {
+        "direct": 1,
+        "brands": 0,
+        "general": 32
+      },
+      "terms": [
+        {
+          "term": "한국 관련",
+          "category": "direct",
+          "count": 1,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 1
+        },
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 20,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 20
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 6,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 6
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 6,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 6
+        }
+      ],
+      "moments": [
+        {
+          "term": "한국 관련",
+          "category": "direct",
+          "count": 1,
+          "section": "unknown",
+          "seconds": 1151.14,
+          "line": 187
+        }
+      ],
+      "wordCount": 6943,
+      "sha256": "227e576af54bbf35b6c31b822be824799cae5005141eed2aab2dd822b8f4225d"
     },
     {
       "id": "3918",
@@ -2030,8 +2914,26 @@
       "title": "Q3 2025",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 3918
+      "status": "complete",
+      "callId": 3918,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 1
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 1,
+          "prepared": 1,
+          "qna": 0,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 10842,
+      "sha256": "a7bd6c34145e64386393bb5c9346f66544660807702c5eff70655406f121a299"
     },
     {
       "id": "4759",
@@ -2040,8 +2942,34 @@
       "title": "Q3 2024",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 4759
+      "status": "complete",
+      "callId": 4759,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 9
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 8,
+          "prepared": 7,
+          "qna": 1,
+          "unknown": 0
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 1,
+          "prepared": 1,
+          "qna": 0,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 11617,
+      "sha256": "79ebd3a29a3756b2220cbb4f11e6218fb110b2ce824ddb111a806a5ca4a0d38c"
     },
     {
       "id": "4331",
@@ -2050,8 +2978,26 @@
       "title": "Q3 2025",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 4331
+      "status": "complete",
+      "callId": 4331,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 3
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 3,
+          "prepared": 0,
+          "qna": 3,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 9108,
+      "sha256": "b48de3d1662a1be6e076b82a7f6d51534ba5103ebdbf351792023825e1141943"
     },
     {
       "id": "17395",
@@ -2113,8 +3059,26 @@
       "title": "Morgan Stanley Global Consumer & Retail Conference",
       "type": "conference",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 98765
+      "status": "complete",
+      "callId": 98765,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 1
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 1,
+          "prepared": 0,
+          "qna": 1,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 7421,
+      "sha256": "73879a854e933dc161171aede3d35044e7622a18129a2e977253ada3740a9f4b"
     },
     {
       "id": "98384",
@@ -2123,8 +3087,42 @@
       "title": "Morgan Stanley Global Consumer & Retail Conference",
       "type": "conference",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 98384
+      "status": "complete",
+      "callId": 98384,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 42
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 15,
+          "prepared": 1,
+          "qna": 14,
+          "unknown": 0
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 16,
+          "prepared": 0,
+          "qna": 16,
+          "unknown": 0
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 11,
+          "prepared": 1,
+          "qna": 10,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 6693,
+      "sha256": "a02dd3c317a75582434d416090aa5464202f0645658d0cbb8e7aa16153823718"
     },
     {
       "id": "6165",
@@ -2205,8 +3203,26 @@
       "title": "Q1 2025",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 1819
+      "status": "complete",
+      "callId": 1819,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 2
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 2,
+          "prepared": 1,
+          "qna": 1,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 10616,
+      "sha256": "b5bfa9e83e94732e4a25c64814b6f68d62675d338573adffaff73f4af21004ff"
     },
     {
       "id": "5476",
@@ -2316,8 +3332,26 @@
       "title": "Q4 2024",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 17497
+      "status": "complete",
+      "callId": 17497,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 1
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 1,
+          "prepared": 1,
+          "qna": 0,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 8254,
+      "sha256": "bb45e8c6a4599662e8f882c69a3c3d4e7949f04f01270cde6ccd3b779e339311"
     },
     {
       "id": "18759",
@@ -2610,8 +3644,59 @@
       "title": "Q2 2025",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 18945
+      "status": "complete",
+      "callId": 18945,
+      "counts": {
+        "direct": 1,
+        "brands": 0,
+        "general": 40
+      },
+      "terms": [
+        {
+          "term": "한국 관련",
+          "category": "direct",
+          "count": 1,
+          "prepared": 0,
+          "qna": 1,
+          "unknown": 0
+        },
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 18,
+          "prepared": 0,
+          "qna": 18,
+          "unknown": 0
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 6,
+          "prepared": 0,
+          "qna": 6,
+          "unknown": 0
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 16,
+          "prepared": 0,
+          "qna": 16,
+          "unknown": 0
+        }
+      ],
+      "moments": [
+        {
+          "term": "한국 관련",
+          "category": "direct",
+          "count": 1,
+          "section": "qna",
+          "seconds": 1355.354,
+          "line": 268
+        }
+      ],
+      "wordCount": 6834,
+      "sha256": "6672e1ceb49427d07a4e565baac45ec4f3eb1df98413e105401df30bc8528562"
     },
     {
       "id": "57228",
@@ -2620,8 +3705,42 @@
       "title": "Q2 2025 Prepared Remarks",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 57228
+      "status": "complete",
+      "callId": 57228,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 41
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 18,
+          "prepared": 0,
+          "qna": 18,
+          "unknown": 0
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 6,
+          "prepared": 0,
+          "qna": 6,
+          "unknown": 0
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 17,
+          "prepared": 0,
+          "qna": 17,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 6841,
+      "sha256": "9b02f577dde8ef754f1355a0210167d95d603864b4be360cb3f88e18866546b3"
     },
     {
       "id": "96580",
@@ -2630,8 +3749,34 @@
       "title": "H2 2024",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 96580
+      "status": "complete",
+      "callId": 96580,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 21
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 19,
+          "prepared": 16,
+          "qna": 3,
+          "unknown": 0
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 2,
+          "prepared": 2,
+          "qna": 0,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 11217,
+      "sha256": "3cf4b2a6491a233f9007b989c4f7a0a34aac34233ffa3b1550dff9aef0cae28b"
     },
     {
       "id": "24761",
@@ -2640,8 +3785,42 @@
       "title": "Consumer Analyst Group of New York Conference 2025",
       "type": "conference",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 24761
+      "status": "complete",
+      "callId": 24761,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 80
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 53,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 53
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 15,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 15
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 12,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 12
+        }
+      ],
+      "moments": [],
+      "wordCount": 6846,
+      "sha256": "407c8c6248d12f03f635c2f37d14ed4cf1af19b70255873479f25e5482581fd6"
     },
     {
       "id": "25112",
@@ -2650,8 +3829,42 @@
       "title": "Consumer Analyst Group of New York Conference (CAGNY) 2025",
       "type": "conference",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 25112
+      "status": "complete",
+      "callId": 25112,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 62
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 21,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 21
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 14,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 14
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 27,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 27
+        }
+      ],
+      "moments": [],
+      "wordCount": 8069,
+      "sha256": "04886640a527ba1c2a9e34ff697a126a79fa199a90c5e48b63373451a2226b0f"
     },
     {
       "id": "3920",
@@ -2660,8 +3873,17 @@
       "title": "Q4 2025",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 3920
+      "status": "complete",
+      "callId": 3920,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 0
+      },
+      "terms": [],
+      "moments": [],
+      "wordCount": 10477,
+      "sha256": "681bf8364f6d174c8980f38acf6644b76bea59685f462f9183c03bf8a7730db4"
     },
     {
       "id": "eu-37",
@@ -2797,8 +4019,34 @@
       "title": "TD Cowen Glowing Ahead: Beauty & Wellness Summit",
       "type": "conference",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 25543
+      "status": "complete",
+      "callId": 25543,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 17
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 14,
+          "prepared": 0,
+          "qna": 14,
+          "unknown": 0
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 3,
+          "prepared": 0,
+          "qna": 3,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 5448,
+      "sha256": "f802d55e0ba8096872ea6781f8e9926ade4f846fee9ccb2a62693df14c24576d"
     },
     {
       "id": "4332",
@@ -2807,8 +4055,17 @@
       "title": "Q4 2025",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 4332
+      "status": "complete",
+      "callId": 4332,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 0
+      },
+      "terms": [],
+      "moments": [],
+      "wordCount": 8874,
+      "sha256": "00005d320bf588892d9a24a05b690089af4a1b65bd9af592df269465d44f5af8"
     },
     {
       "id": "20270",
@@ -2817,8 +4074,27 @@
       "title": "Q4 2024",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 20270
+      "status": "complete",
+      "callId": 20270,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 12
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 12,
+          "prepared": 12,
+          "qna": 0,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 20105,
+      "sha256": "d20169f8f07ca4ce318685d9a67446d655d9e6ede2b499106198173635773de7",
+      "note": "전사 마지막 약 6분(7,520초 이후 마무리 발언)은 원문 분량 한도로 집계 파일에서 빠짐. 그 구간을 직접 읽어 한국·K뷰티 관련 표현이 없음을 확인(2026-12-15)."
     },
     {
       "id": "21111",
@@ -2827,8 +4103,17 @@
       "title": "Q2 2025",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 21111
+      "status": "complete",
+      "callId": 21111,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 0
+      },
+      "terms": [],
+      "moments": [],
+      "wordCount": 10248,
+      "sha256": "deeb9c60a78507bba8e2753c2a9e84e0052b6869720fffb24990d7f385883706"
     },
     {
       "id": "91293",
@@ -2837,8 +4122,34 @@
       "title": "Fireside Chat",
       "type": "conference",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 91293
+      "status": "complete",
+      "callId": 91293,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 27
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 26,
+          "prepared": 0,
+          "qna": 26,
+          "unknown": 0
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 1,
+          "prepared": 0,
+          "qna": 1,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 11972,
+      "sha256": "5fb967a604e7784ae5a0bdbb906a2f80acd629032e5331730df1d474df02808c"
     },
     {
       "id": "27611",
@@ -2847,8 +4158,17 @@
       "title": "Morgan Stanley Technology, Media & Telecom Conference",
       "type": "conference",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 27611
+      "status": "complete",
+      "callId": 27611,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 0
+      },
+      "terms": [],
+      "moments": [],
+      "wordCount": 5123,
+      "sha256": "7b2f16603e0b44655052a472aff611b3c9abf029551d0c900ad34f3248059e7c"
     },
     {
       "id": "20249",
@@ -3015,8 +4335,42 @@
       "title": "Q1 2025 TU",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 93449
+      "status": "complete",
+      "callId": 93449,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 30
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 27,
+          "prepared": 11,
+          "qna": 16,
+          "unknown": 0
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 2,
+          "prepared": 1,
+          "qna": 1,
+          "unknown": 0
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 1,
+          "prepared": 1,
+          "qna": 0,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 9605,
+      "sha256": "d08255792286c68183fd0833a93f5e5b5ebaeecd9d6d972006b8191647979cd5"
     },
     {
       "id": "24471",
@@ -3025,8 +4379,26 @@
       "title": "Q1 2025",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 24471
+      "status": "complete",
+      "callId": 24471,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 1
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 1,
+          "prepared": 1,
+          "qna": 0,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 8435,
+      "sha256": "08be6b8146b281b087f341fb676bf6db01117c72c625a374eebad8cb1a132122"
     },
     {
       "id": "18050",
@@ -3035,8 +4407,83 @@
       "title": "Q3 2025",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 18050
+      "status": "complete",
+      "callId": 18050,
+      "counts": {
+        "direct": 5,
+        "brands": 0,
+        "general": 23
+      },
+      "terms": [
+        {
+          "term": "한국 관련",
+          "category": "direct",
+          "count": 5,
+          "prepared": 2,
+          "qna": 3,
+          "unknown": 0
+        },
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 17,
+          "prepared": 13,
+          "qna": 4,
+          "unknown": 0
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 6,
+          "prepared": 1,
+          "qna": 5,
+          "unknown": 0
+        }
+      ],
+      "moments": [
+        {
+          "term": "한국 관련",
+          "category": "direct",
+          "count": 1,
+          "section": "prepared",
+          "seconds": 303.6,
+          "line": 43
+        },
+        {
+          "term": "한국 관련",
+          "category": "direct",
+          "count": 1,
+          "section": "prepared",
+          "seconds": 864.3,
+          "line": 104
+        },
+        {
+          "term": "한국 관련",
+          "category": "direct",
+          "count": 1,
+          "section": "qna",
+          "seconds": 3394.02,
+          "line": 550
+        },
+        {
+          "term": "한국 관련",
+          "category": "direct",
+          "count": 1,
+          "section": "qna",
+          "seconds": 3405.96,
+          "line": 551
+        },
+        {
+          "term": "한국 관련",
+          "category": "direct",
+          "count": 1,
+          "section": "qna",
+          "seconds": 3422.64,
+          "line": 553
+        }
+      ],
+      "wordCount": 10066,
+      "sha256": "6c375b1f10aad533d3c271ef77f835c36e08ea92cb5c01192979a24f515c11b1"
     },
     {
       "id": "57229",
@@ -3045,8 +4492,42 @@
       "title": "Q3 2025 Prepared Remarks",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 57229
+      "status": "complete",
+      "callId": 57229,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 53
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 36,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 36
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 3,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 3
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 14,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 14
+        }
+      ],
+      "moments": [],
+      "wordCount": 6656,
+      "sha256": "0c7ccd6e906c4bcf5bc4c60b92eb2b9b66655ced254dcd2bdbb772a7eabe132c"
     },
     {
       "id": "24846",
@@ -3055,8 +4536,42 @@
       "title": "Q3 2025",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 24846
+      "status": "complete",
+      "callId": 24846,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 53
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 19,
+          "prepared": 0,
+          "qna": 19,
+          "unknown": 0
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 3,
+          "prepared": 0,
+          "qna": 3,
+          "unknown": 0
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 31,
+          "prepared": 0,
+          "qna": 31,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 7082,
+      "sha256": "5cebf8381dd60e71c29b75e4c1a7d59ce84452636738bcba0dd2eae6af0b3649"
     },
     {
       "id": "21379",
@@ -3065,8 +4580,17 @@
       "title": "Q1 2026",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 21379
+      "status": "complete",
+      "callId": 21379,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 0
+      },
+      "terms": [],
+      "moments": [],
+      "wordCount": 11083,
+      "sha256": "35a6b1b0cae70619a4cf52024df253bebbdc4440681515ecd655da2bea4f9698"
     },
     {
       "id": "28137",
@@ -3075,8 +4599,26 @@
       "title": "Q1 2025",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 28137
+      "status": "complete",
+      "callId": 28137,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 2
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 2,
+          "prepared": 1,
+          "qna": 1,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 9814,
+      "sha256": "ef7ccd31fa12bbcadc6e981a25988d3583a8f960b276002ac695e686ca62f9a0"
     },
     {
       "id": "24573",
@@ -3085,8 +4627,17 @@
       "title": "Q1 2026",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 24573
+      "status": "complete",
+      "callId": 24573,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 0
+      },
+      "terms": [],
+      "moments": [],
+      "wordCount": 8618,
+      "sha256": "e4af5ab3d58790d883c48c21eb4128bb6b166c6588e1360f7ff68c80ed115e91"
     },
     {
       "id": "23322",
@@ -3156,8 +4707,26 @@
       "title": "Bernstein 41st Annual Strategic Decisions Conference 2025",
       "type": "conference",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 38832
+      "status": "complete",
+      "callId": 38832,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 1
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 1,
+          "prepared": 0,
+          "qna": 1,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 6874,
+      "sha256": "cef1aa76170a37020c7f1394665d99fbb1adb32bbb9275e57a1dd7ce1c826dab"
     },
     {
       "id": "28832",
@@ -3166,8 +4735,26 @@
       "title": "Q3 2025",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 28832
+      "status": "complete",
+      "callId": 28832,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 2
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 2,
+          "prepared": 1,
+          "qna": 1,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 10640,
+      "sha256": "77216f166c8b21de60edd59621c7a14d56ddd73f8022a0f0799a67354a83d779"
     },
     {
       "id": "29369",
@@ -3176,8 +4763,34 @@
       "title": "Q1 2026",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 29369
+      "status": "complete",
+      "callId": 29369,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 3
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 2,
+          "prepared": 1,
+          "qna": 1,
+          "unknown": 0
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 1,
+          "prepared": 0,
+          "qna": 1,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 9152,
+      "sha256": "9efc7e8a96f23f761ce4ecae8755ca226b786185a0d845581d6f93c37906473f"
     },
     {
       "id": "30158",
@@ -3295,8 +4908,75 @@
       "title": "2025 dbAccess Global Consumer Conference",
       "type": "conference",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 39219
+      "status": "complete",
+      "callId": 39219,
+      "counts": {
+        "direct": 4,
+        "brands": 0,
+        "general": 31
+      },
+      "terms": [
+        {
+          "term": "한국 관련",
+          "category": "direct",
+          "count": 4,
+          "prepared": 0,
+          "qna": 4,
+          "unknown": 0
+        },
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 28,
+          "prepared": 0,
+          "qna": 28,
+          "unknown": 0
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 3,
+          "prepared": 0,
+          "qna": 3,
+          "unknown": 0
+        }
+      ],
+      "moments": [
+        {
+          "term": "한국 관련",
+          "category": "direct",
+          "count": 1,
+          "section": "qna",
+          "seconds": 1149.48,
+          "line": 197
+        },
+        {
+          "term": "한국 관련",
+          "category": "direct",
+          "count": 1,
+          "section": "qna",
+          "seconds": 2341.44,
+          "line": 413
+        },
+        {
+          "term": "한국 관련",
+          "category": "direct",
+          "count": 1,
+          "section": "qna",
+          "seconds": 2342.34,
+          "line": 414
+        },
+        {
+          "term": "한국 관련",
+          "category": "direct",
+          "count": 1,
+          "section": "qna",
+          "seconds": 2353.08,
+          "line": 417
+        }
+      ],
+      "wordCount": 6698,
+      "sha256": "b5350b81f8e2cadae3ce9cfd2899d80983f9bbfc291c9ce0e456e9ea1381b885"
     },
     {
       "id": "38597",
@@ -3306,7 +4986,8 @@
       "type": "conference",
       "source": "StockNow 자동전사",
       "status": "missing",
-      "callId": 38597
+      "callId": 38597,
+      "reason": "StockNow에 전사본 없음(2026-12-15 재확인)"
     },
     {
       "id": "39986",
@@ -3351,8 +5032,42 @@
       "title": "2025 dbAccess Global Consumer Conference",
       "type": "conference",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 39534
+      "status": "complete",
+      "callId": 39534,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 50
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 19,
+          "prepared": 1,
+          "qna": 18,
+          "unknown": 0
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 14,
+          "prepared": 0,
+          "qna": 14,
+          "unknown": 0
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 17,
+          "prepared": 0,
+          "qna": 17,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 6939,
+      "sha256": "9fda7f640535759ab4bc1d5b01d984cacd26de08be4bf8883a64c4b229a46084"
     },
     {
       "id": "40713",
@@ -3361,8 +5076,26 @@
       "title": "25th Annual Consumer Growth and E-Commerce Conference",
       "type": "conference",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 40713
+      "status": "complete",
+      "callId": 40713,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 1
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 1,
+          "prepared": 0,
+          "qna": 1,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 5871,
+      "sha256": "a35ba8c0e819cd842f791b44faa9f1722e98c299bde57c2da0c8eeab26b6346c"
     },
     {
       "id": "40739",
@@ -3371,8 +5104,26 @@
       "title": "5th Annual Evercore ISI Consumer and Retail Conference",
       "type": "conference",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 40739
+      "status": "complete",
+      "callId": 40739,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 1
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 1,
+          "prepared": 0,
+          "qna": 1,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 6358,
+      "sha256": "c19bb5a5bea885b7ef526b737a4b2e34bb113f7a7df53ae82bf253994a4dc61a"
     },
     {
       "id": "35426",
@@ -3381,8 +5132,17 @@
       "title": "Q2 2025",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 35426
+      "status": "complete",
+      "callId": 35426,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 0
+      },
+      "terms": [],
+      "moments": [],
+      "wordCount": 8693,
+      "sha256": "73effd893ebc1f400f55bb57f426fe1fed143cf124e00aee1649cc43a9f88539"
     },
     {
       "id": "39727",
@@ -3391,8 +5151,42 @@
       "title": "Q1 2026",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 39727
+      "status": "complete",
+      "callId": 39727,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 41
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 16,
+          "prepared": 11,
+          "qna": 5,
+          "unknown": 0
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 10,
+          "prepared": 7,
+          "qna": 3,
+          "unknown": 0
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 15,
+          "prepared": 12,
+          "qna": 3,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 9172,
+      "sha256": "ae383d7340b9912b03ac633075457cbb85ceea33b69ca1800b42183f9a2a975e"
     },
     {
       "id": "50949",
@@ -3401,8 +5195,42 @@
       "title": "Q4 2025",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 50949
+      "status": "complete",
+      "callId": 50949,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 57
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 39,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 39
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 3,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 3
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 15,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 15
+        }
+      ],
+      "moments": [],
+      "wordCount": 6725,
+      "sha256": "3120cc66575af73b5f4b1f3273b9c8f554e647eccebca3ba57d5efe98c748701"
     },
     {
       "id": "26181",
@@ -3411,8 +5239,59 @@
       "title": "Q4 2025",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 26181
+      "status": "complete",
+      "callId": 26181,
+      "counts": {
+        "direct": 2,
+        "brands": 0,
+        "general": 37
+      },
+      "terms": [
+        {
+          "term": "한국 관련",
+          "category": "direct",
+          "count": 2,
+          "prepared": 1,
+          "qna": 1,
+          "unknown": 0
+        },
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 34,
+          "prepared": 20,
+          "qna": 14,
+          "unknown": 0
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 3,
+          "prepared": 3,
+          "qna": 0,
+          "unknown": 0
+        }
+      ],
+      "moments": [
+        {
+          "term": "한국 관련",
+          "category": "direct",
+          "count": 1,
+          "section": "prepared",
+          "seconds": 1296.345,
+          "line": 142
+        },
+        {
+          "term": "한국 관련",
+          "category": "direct",
+          "count": 1,
+          "section": "qna",
+          "seconds": 3562.33,
+          "line": 502
+        }
+      ],
+      "wordCount": 11047,
+      "sha256": "a892d0641c1feda39db235ae01ed58bbf3e2622c1564b14a6fcaa9cdcdb8a900"
     },
     {
       "id": "39119",
@@ -3421,8 +5300,34 @@
       "title": "Q2 2025",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 39119
+      "status": "complete",
+      "callId": 39119,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 9
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 8,
+          "prepared": 5,
+          "qna": 3,
+          "unknown": 0
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 1,
+          "prepared": 0,
+          "qna": 1,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 10802,
+      "sha256": "61d74b5cd79a01fd063ac6de89b610b16a62d963f4533faec0bd3cb2de0685ae"
     },
     {
       "id": "26184",
@@ -3431,8 +5336,26 @@
       "title": "Q2 2026",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 26184
+      "status": "complete",
+      "callId": 26184,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 1
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 1,
+          "prepared": 0,
+          "qna": 1,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 9372,
+      "sha256": "b5843045d6323c421c4e4ceda2257e078727108e3316a6ddf0293d9bb0e1c063"
     },
     {
       "id": "32959",
@@ -3441,8 +5364,59 @@
       "title": "Q4 2025",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 32959
+      "status": "complete",
+      "callId": 32959,
+      "counts": {
+        "direct": 1,
+        "brands": 0,
+        "general": 28
+      },
+      "terms": [
+        {
+          "term": "한국 관련",
+          "category": "direct",
+          "count": 1,
+          "prepared": 0,
+          "qna": 1,
+          "unknown": 0
+        },
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 9,
+          "prepared": 0,
+          "qna": 9,
+          "unknown": 0
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 10,
+          "prepared": 0,
+          "qna": 10,
+          "unknown": 0
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 9,
+          "prepared": 0,
+          "qna": 9,
+          "unknown": 0
+        }
+      ],
+      "moments": [
+        {
+          "term": "한국 관련",
+          "category": "direct",
+          "count": 1,
+          "section": "qna",
+          "seconds": 756.18,
+          "line": 122
+        }
+      ],
+      "wordCount": 7499,
+      "sha256": "b3036e56bc84c2be918431bd497aac0a756b16b72941fc013768f35b7e859c32"
     },
     {
       "id": "26227",
@@ -3451,8 +5425,17 @@
       "title": "Q2 2026",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 26227
+      "status": "complete",
+      "callId": 26227,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 0
+      },
+      "terms": [],
+      "moments": [],
+      "wordCount": 10772,
+      "sha256": "7341c1f091d4537cd5dc1bb7003a4d5c2a350e52fde8e81ee2fb1c0421d0fe24"
     },
     {
       "id": "39853",
@@ -3461,8 +5444,26 @@
       "title": "Q2 2026",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 39853
+      "status": "complete",
+      "callId": 39853,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 3
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 3,
+          "prepared": 3,
+          "qna": 0,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 9325,
+      "sha256": "d1d16633af3b5cc77189944ae648245da50b732427805e4ad609f0698597d164"
     },
     {
       "id": "39877",
@@ -3601,8 +5602,17 @@
       "title": "Goldman Sachs 32nd Annual Global Retailing Conference 2025",
       "type": "conference",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 51704
+      "status": "complete",
+      "callId": 51704,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 0
+      },
+      "terms": [],
+      "moments": [],
+      "wordCount": 5830,
+      "sha256": "19c7ca3a18907e5e08e5e84734f5deaaeeca882a78b5b8c3329e49c884fabef4"
     },
     {
       "id": "51313",
@@ -3664,8 +5674,17 @@
       "title": "Barclays 18th Annual Global Consumer Staples Conference 2025",
       "type": "conference",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 51751
+      "status": "complete",
+      "callId": 51751,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 0
+      },
+      "terms": [],
+      "moments": [],
+      "wordCount": 6821,
+      "sha256": "a57b8f02c5c9cfd5364c98e10041ab1887c8958b39eeddeab78cd4c4a6389cb2"
     },
     {
       "id": "95324",
@@ -3674,8 +5693,26 @@
       "title": "The Magnum Ice Cream Company CMD 2025",
       "type": "conference",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 95324
+      "status": "complete",
+      "callId": 95324,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 4
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 4,
+          "prepared": 1,
+          "qna": 3,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 34808,
+      "sha256": "ab74f3013acdc2f78be9b2d59ee23ca872188741587f547aa0aee169fb942002"
     },
     {
       "id": "51851",
@@ -3684,8 +5721,17 @@
       "title": "Goldman Sachs Communicopia + Technology Conference 2025",
       "type": "conference",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 51851
+      "status": "complete",
+      "callId": 51851,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 0
+      },
+      "terms": [],
+      "moments": [],
+      "wordCount": 4914,
+      "sha256": "9e721328034bba067a98602cd1e8946ae0d27a0d09f50252d662d5897627f86b"
     },
     {
       "id": "51399",
@@ -3722,8 +5768,17 @@
       "title": "Piper Sandler 4th Annual Growth Frontiers Conference",
       "type": "conference",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 51892
+      "status": "complete",
+      "callId": 51892,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 0
+      },
+      "terms": [],
+      "moments": [],
+      "wordCount": 7187,
+      "sha256": "b2da1f7151c0ed9a2a69b9e8e995c68cd7f76e77be6cec127bcc77264cff8578"
     },
     {
       "id": "39887",
@@ -3732,8 +5787,26 @@
       "title": "Q4 2025",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 39887
+      "status": "complete",
+      "callId": 39887,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 1
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 1,
+          "prepared": 1,
+          "qna": 0,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 10953,
+      "sha256": "770f113a894d8bde0322a0ffee2dbb80bc08e96d831af2549489e291abb06985"
     },
     {
       "id": "eu-29",
@@ -3805,8 +5878,34 @@
       "title": "Q3 2025 TU",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 215595
+      "status": "complete",
+      "callId": 215595,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 19
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 18,
+          "prepared": 7,
+          "qna": 11,
+          "unknown": 0
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 1,
+          "prepared": 0,
+          "qna": 1,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 7542,
+      "sha256": "e25fb4eb6c78200e49aabbd0a71b989f90fe92de250c5cd26ea63d0b9f711ded"
     },
     {
       "id": "46684",
@@ -3815,8 +5914,26 @@
       "title": "Q3 2025",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 46684
+      "status": "complete",
+      "callId": 46684,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 1
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 1,
+          "prepared": 0,
+          "qna": 1,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 7875,
+      "sha256": "4f8cd296c14367d915889c0e63b49a0c5e259956cf2243d060b24b3e285f4d1b"
     },
     {
       "id": "35805",
@@ -3894,8 +6011,42 @@
       "title": "Q1 2026 Prepared Remarks",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 57224
+      "status": "complete",
+      "callId": 57224,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 78
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 48,
+          "prepared": 0,
+          "qna": 48,
+          "unknown": 0
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 13,
+          "prepared": 0,
+          "qna": 13,
+          "unknown": 0
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 17,
+          "prepared": 0,
+          "qna": 17,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 6403,
+      "sha256": "c869cedcd3baecf03e4c43e627d61ec35b53912cd7ee6f4243ba348b5db0993e"
     },
     {
       "id": "47835",
@@ -3904,8 +6055,42 @@
       "title": "Q2 2026",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 47835
+      "status": "complete",
+      "callId": 47835,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 34
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 17,
+          "prepared": 14,
+          "qna": 3,
+          "unknown": 0
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 7,
+          "prepared": 7,
+          "qna": 0,
+          "unknown": 0
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 10,
+          "prepared": 10,
+          "qna": 0,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 8829,
+      "sha256": "b7bc0e4a5664c049289bbb4a463a307ef8a2b4aee5fc1ab4748835e299e03dbc"
     },
     {
       "id": "50770",
@@ -3914,8 +6099,42 @@
       "title": "Q1 2026",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 50770
+      "status": "complete",
+      "callId": 50770,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 33
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 16,
+          "prepared": 0,
+          "qna": 16,
+          "unknown": 0
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 7,
+          "prepared": 0,
+          "qna": 7,
+          "unknown": 0
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 10,
+          "prepared": 0,
+          "qna": 10,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 6984,
+      "sha256": "b2d196c33f2a97600f8e6b5e61628455f1763c080d4f5e72d0afa20d6f922261"
     },
     {
       "id": "63990",
@@ -3986,7 +6205,8 @@
       "type": "conference",
       "source": "StockNow 자동전사",
       "status": "missing",
-      "callId": 64761
+      "callId": 64761,
+      "reason": "StockNow에 전사본 없음(2026-12-15 재확인)"
     },
     {
       "id": "50650",
@@ -3995,8 +6215,26 @@
       "title": "Q3 2026",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 50650
+      "status": "complete",
+      "callId": 50650,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 1
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 1,
+          "prepared": 1,
+          "qna": 0,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 10899,
+      "sha256": "cb873372545b923485c034c9765ea03c2ee07f46a56451ebac46ba5e776b46d7"
     },
     {
       "id": "39476",
@@ -4005,8 +6243,17 @@
       "title": "Q3 2026",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 39476
+      "status": "complete",
+      "callId": 39476,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 0
+      },
+      "terms": [],
+      "moments": [],
+      "wordCount": 8926,
+      "sha256": "c56648da59c6a6322db9597d1b43960dabc08fffd0aad50f0958536f1e7afb95"
     },
     {
       "id": "39565",
@@ -4015,8 +6262,17 @@
       "title": "Q3 2026",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 39565
+      "status": "complete",
+      "callId": 39565,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 0
+      },
+      "terms": [],
+      "moments": [],
+      "wordCount": 10600,
+      "sha256": "0506f49fd68ea00f5c568cffe27b27b3f828c770ae078104c7b6da6f3a76fa69"
     },
     {
       "id": "51234",
@@ -4025,8 +6281,43 @@
       "title": "Q3 2026",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 51234
+      "status": "complete",
+      "callId": 51234,
+      "counts": {
+        "direct": 0,
+        "brands": 1,
+        "general": 1
+      },
+      "terms": [
+        {
+          "term": "Biodance",
+          "category": "brands",
+          "count": 1,
+          "prepared": 1,
+          "qna": 0,
+          "unknown": 0
+        },
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 1,
+          "prepared": 0,
+          "qna": 1,
+          "unknown": 0
+        }
+      ],
+      "moments": [
+        {
+          "term": "Biodance",
+          "category": "brands",
+          "count": 1,
+          "section": "prepared",
+          "seconds": 1263.96,
+          "line": 162
+        }
+      ],
+      "wordCount": 9466,
+      "sha256": "5f11b3e96a60bbc0aa6ca8021ac619feab4029e0020d2d9a03cffa59cc2045cb"
     },
     {
       "id": "65168",
@@ -4126,8 +6417,17 @@
       "title": "Morgan Stanley Global Consumer & Retail Conference 2025",
       "type": "conference",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 66243
+      "status": "complete",
+      "callId": 66243,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 0
+      },
+      "terms": [],
+      "moments": [],
+      "wordCount": 6270,
+      "sha256": "32c230f42e134e1b26d274efcc74d67a0481d8cf37d4597c4bb0d0ab9e5660bf"
     },
     {
       "id": "64048",
@@ -4136,8 +6436,42 @@
       "title": "2025 Morgan Stanley Global Consumer & Retail Conference",
       "type": "conference",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 64048
+      "status": "complete",
+      "callId": 64048,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 30
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 4,
+          "prepared": 0,
+          "qna": 4,
+          "unknown": 0
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 16,
+          "prepared": 0,
+          "qna": 16,
+          "unknown": 0
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 10,
+          "prepared": 0,
+          "qna": 10,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 7366,
+      "sha256": "32f5684c83986a76425056e977d3eb680628198ef34760281da525c2c8d8037d"
     },
     {
       "id": "66326",
@@ -4146,8 +6480,17 @@
       "title": "UBS Global Technology and AI Conference 2025",
       "type": "conference",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 66326
+      "status": "complete",
+      "callId": 66326,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 0
+      },
+      "terms": [],
+      "moments": [],
+      "wordCount": 5061,
+      "sha256": "aa848fc551cbf598a718556b5f42516150f17d0b95466b1e0a848fb87ad47da2"
     },
     {
       "id": "51460",
@@ -4337,8 +6680,26 @@
       "title": "Q1 2026",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 55419
+      "status": "complete",
+      "callId": 55419,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 3
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 3,
+          "prepared": 2,
+          "qna": 1,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 10738,
+      "sha256": "49ced85379b65c7d7a2b43c0714b84ac27f5858f95d7e0e6ca3a8e4f74cf0e97"
     },
     {
       "id": "66381",
@@ -4347,8 +6708,26 @@
       "title": "ICR Conference 2026",
       "type": "conference",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 66381
+      "status": "complete",
+      "callId": 66381,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 1
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 1,
+          "prepared": 0,
+          "qna": 1,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 7870,
+      "sha256": "20330c2da4c92e12f3b66a384f8ea3ae2b3b6f90e6df61031b778c1b492f89fa"
     },
     {
       "id": "eu-24",
@@ -4540,8 +6919,17 @@
       "title": "Cisco AI Summit 2026",
       "type": "conference",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 109015
+      "status": "complete",
+      "callId": 109015,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 0
+      },
+      "terms": [],
+      "moments": [],
+      "wordCount": 4496,
+      "sha256": "78d3637c7f780c7af57b974dcadea61a25ca204fe054e195851c06cbf8d1d585"
     },
     {
       "id": "62080",
@@ -4570,8 +6958,34 @@
       "title": "Q4 2025",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 61132
+      "status": "complete",
+      "callId": 61132,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 2
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 1,
+          "prepared": 1,
+          "qna": 0,
+          "unknown": 0
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 1,
+          "prepared": 1,
+          "qna": 0,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 9270,
+      "sha256": "c04d6af8d00bee500da14b63032d4755d7b43969f7dd03996837eaa40a7aad65"
     },
     {
       "id": "113048",
@@ -4580,8 +6994,42 @@
       "title": "Q2 2026 Prepared Remarks",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 113048
+      "status": "complete",
+      "callId": 113048,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 48
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 33,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 33
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 3,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 3
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 12,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 12
+        }
+      ],
+      "moments": [],
+      "wordCount": 5999,
+      "sha256": "34a5848af5203bd9c7e25da060fc30ecc001b100d4c44c87df7e5e76c51e72d2"
     },
     {
       "id": "49142",
@@ -4713,8 +7161,42 @@
       "title": "H2 2025",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 119470
+      "status": "complete",
+      "callId": 119470,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 32
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 26,
+          "prepared": 13,
+          "qna": 13,
+          "unknown": 0
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 5,
+          "prepared": 1,
+          "qna": 4,
+          "unknown": 0
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 1,
+          "prepared": 0,
+          "qna": 1,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 12218,
+      "sha256": "66545674af404ccdd3b0378586c146b4834d2ff0ca033b5e31389b986c568b8a"
     },
     {
       "id": "95826",
@@ -4723,8 +7205,42 @@
       "title": "CAGNY Conference 2026",
       "type": "conference",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 95826
+      "status": "complete",
+      "callId": 95826,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 18
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 16,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 16
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 1,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 1
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 1,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 1
+        }
+      ],
+      "moments": [],
+      "wordCount": 7314,
+      "sha256": "0a0ed889571fbbb610fa946d3d876e587a121107718677632068e3725fc3a82c"
     },
     {
       "id": "104635",
@@ -4733,8 +7249,42 @@
       "title": "Consumer Analyst Group of New York Conference (CAGNY) 2026",
       "type": "conference",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 104635
+      "status": "complete",
+      "callId": 104635,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 59
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 17,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 17
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 16,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 16
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 26,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 26
+        }
+      ],
+      "moments": [],
+      "wordCount": 6577,
+      "sha256": "09d4b752e99bcdc28174250d0509546bc5ab4dea10d7ed443b6bf3d764178039"
     },
     {
       "id": "51060",
@@ -4743,8 +7293,17 @@
       "title": "Q4 2026",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 51060
+      "status": "complete",
+      "callId": 51060,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 0
+      },
+      "terms": [],
+      "moments": [],
+      "wordCount": 10247,
+      "sha256": "81a20624f4549ac5ffd431fed394296733ca037aaac883839b27dd579eac879a"
     },
     {
       "id": "eu-22",
@@ -4864,8 +7423,17 @@
       "title": "Q4 2026",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 51672
+      "status": "complete",
+      "callId": 51672,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 0
+      },
+      "terms": [],
+      "moments": [],
+      "wordCount": 8858,
+      "sha256": "71a7099ba1378ff051240843118b0786e9556494b145c9de4d8caf105d7620b8"
     },
     {
       "id": "eu-21",
@@ -4937,8 +7505,26 @@
       "title": "Q4 2026",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 63907
+      "status": "complete",
+      "callId": 63907,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 17
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 17,
+          "prepared": 13,
+          "qna": 4,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 17941,
+      "sha256": "f6ebf24131562ab90e73c862694e358a5640ad03c7b54b8c8c0e2dbfb87c3422"
     },
     {
       "id": "136379",
@@ -4947,8 +7533,26 @@
       "title": "Morgan Stanley Technology, Media & Telecom Conference 2026",
       "type": "conference",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 136379
+      "status": "complete",
+      "callId": 136379,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 2
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 2,
+          "prepared": 0,
+          "qna": 2,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 5743,
+      "sha256": "aab7665f765026f51122bca16425bc5dc7b4a066846c34feb28ef96f86dbd6cd"
     },
     {
       "id": "92024",
@@ -4957,8 +7561,26 @@
       "title": "Q2 2026",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 92024
+      "status": "complete",
+      "callId": 92024,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 1
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 1,
+          "prepared": 1,
+          "qna": 0,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 10644,
+      "sha256": "52e9a11b04f9f590caa2708238f758597eea4ce7e5d036f6d9b5c20ab0e2aeaa"
     },
     {
       "id": "65883",
@@ -4967,8 +7589,26 @@
       "title": "Q4 2026",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 65883
+      "status": "complete",
+      "callId": 65883,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 1
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 1,
+          "prepared": 1,
+          "qna": 0,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 9984,
+      "sha256": "f90bd584d13d4b36ff1b67c56bab898c5234423ee093737442f3b2d79532dac9"
     },
     {
       "id": "65156",
@@ -5481,8 +8121,42 @@
       "title": "Fireside chat",
       "type": "conference",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 168996
+      "status": "complete",
+      "callId": 168996,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 17
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 14,
+          "prepared": 0,
+          "qna": 14,
+          "unknown": 0
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 2,
+          "prepared": 0,
+          "qna": 2,
+          "unknown": 0
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 1,
+          "prepared": 0,
+          "qna": 1,
+          "unknown": 0
+        }
+      ],
+      "moments": [],
+      "wordCount": 10560,
+      "sha256": "454bc5000c282251b6f2cc6b399b0029f6aeebfa429e57bc35a375deea7e058b"
     },
     {
       "id": "137049",
@@ -5491,8 +8165,17 @@
       "title": "J.P. Morgan Retail Round Up Forum 2026",
       "type": "conference",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 137049
+      "status": "complete",
+      "callId": 137049,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 0
+      },
+      "terms": [],
+      "moments": [],
+      "wordCount": 8047,
+      "sha256": "9a3ede35ee63954ed241faefbd350c2e743e3b2d6ad8daf73faa94a2a630a233"
     },
     {
       "id": "eu-16",
@@ -5564,8 +8247,17 @@
       "title": "What’s next with AWS",
       "type": "conference",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 173261
+      "status": "complete",
+      "callId": 173261,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 0
+      },
+      "terms": [],
+      "moments": [],
+      "wordCount": 13910,
+      "sha256": "db12a5f9f7d81f3470b49f819f0f49a0c6266ff447fb5a30435a6455c95a2deb"
     },
     {
       "id": "114409",
@@ -5574,8 +8266,17 @@
       "title": "Q1 2026",
       "type": "earnings",
       "source": "StockNow 자동전사",
-      "status": "missing",
-      "callId": 114409
+      "status": "complete",
+      "callId": 114409,
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 0
+      },
+      "terms": [],
+      "moments": [],
+      "wordCount": 8512,
+      "sha256": "7be64f89e2b315862e7ad6e4ea85085c2e35e71a4a365f47ed65af93ed893c9f"
     },
     {
       "id": "92337",
@@ -9140,7 +11841,7 @@
       "status": "missing",
       "callId": 234364,
       "coverage": "원문 미확보",
-      "reason": "2026-11-16 개최(한국시간 11/17 03:00). StockNow 전문 조회에서 전사 미제공 오류; 공개 원문도 미확인. 한국 화장품 발언 여부/횟수 미검증으로 0회 기재하지 않음."
+      "reason": "StockNow에 전사본 없음(2026-12-15 재확인)"
     },
     {
       "id": "186098",

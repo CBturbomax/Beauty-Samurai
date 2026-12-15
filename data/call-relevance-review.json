@@ -1158,5 +1158,180 @@
     "include": true,
     "reason": "2026-11 수기 검증으로 근거에 넣은 구간을 그대로 옮김(원문 줄 해시는 당시 기록 없음 — 이 출처를 다시 집계하면 재검토 필요).",
     "lineSha256": null
+  },
+  "110096:155": {
+    "include": true,
+    "reason": "화장품·뷰티 맥락의 한국 관련 발언(2026-12-15 옛 콜 백필 검토)",
+    "lineSha256": "7195144bab3d7f2d067079d875732ae1eb4c044d8540d2e46768c7c09d444639"
+  },
+  "109944:103": {
+    "include": true,
+    "reason": "화장품·뷰티 맥락의 한국 관련 발언(2026-12-15 옛 콜 백필 검토)",
+    "lineSha256": "1c784a131c0a35c58403be2871cac263f379e870ba6983f271c1e74e9d688684"
+  },
+  "3984:96": {
+    "include": false,
+    "reason": "코스트코 창고형 매장 출점 계획(한국 1곳) — 일반 매장 출점이라 제외",
+    "lineSha256": "a916e4dd810290938bff96f25ff0f0ca6d2b5315a537c931777eda8f4f06111d"
+  },
+  "3984:636": {
+    "include": false,
+    "reason": "우버 배달 제휴 지역 나열(한국 포함) — 화장품 맥락 아님",
+    "lineSha256": "0fa53a89a7aa0e27194cf717f1c16c435feff0256c77064549ae1e338505a81e"
+  },
+  "3984:827": {
+    "include": false,
+    "reason": "해외 히트 상품 일반 언급(대만·한국·영국) — 화장품 맥락 아님",
+    "lineSha256": "2787e28e04c77a71e129797ea7b1f63bd98b640e55f2262949da004b59ec9d03"
+  },
+  "109655:421": {
+    "include": true,
+    "reason": "화장품·뷰티 맥락의 한국 관련 발언(2026-12-15 옛 콜 백필 검토)",
+    "lineSha256": "9ced2acc3d615b4574331196ca5fea9dc1db0dd9df34932bc9ca5e452319c8b2"
+  },
+  "103890:1069": {
+    "include": false,
+    "reason": "플라스틱 국제협약 협상 개최지(한국) — 화장품 맥락 아님",
+    "lineSha256": "1518385e207d8fb0ab82c877a8a4fa6decadd15461af479b55018cbc1fc77cd1"
+  },
+  "3982:119": {
+    "include": false,
+    "reason": "코스트코 창고 출점(한국 1곳) — 일반 매장 출점이라 제외",
+    "lineSha256": "0d3c9e23c287445adab088601eb8f169956ac4a9eca432e8be1efe92941ea497"
+  },
+  "5477:170": {
+    "include": false,
+    "reason": "원화 환율 가정 — 환율 가정이라 제외",
+    "lineSha256": "59b3da779789ae0f86bb616b0a4d9b117696c54f400d51e3ea50cdcfa23638dc"
+  },
+  "14644:187": {
+    "include": true,
+    "reason": "화장품·뷰티 맥락의 한국 관련 발언(2026-12-15 옛 콜 백필 검토)",
+    "lineSha256": "ad39dcf2fc3ed897e7cc44c93aa145a8ade397684e3d3b52bcb645589a59e88b"
+  },
+  "18945:268": {
+    "include": true,
+    "reason": "화장품·뷰티 맥락의 한국 관련 발언(2026-12-15 옛 콜 백필 검토)",
+    "lineSha256": "1e315239d87c43660b815339fe426c75c7ab2b427cac2b9be0a85d144618a2d6"
+  },
+  "57228:277": {
+    "include": false,
+    "reason": "같은 분기 Q&A 전사본(18945)과 같은 발언이 중복 수록 — 중복 집계 방지로 제외",
+    "lineSha256": "4005dd6d40229826689275147c3a41149f63596141138245bccaf05bea34d298"
+  },
+  "20270:304": {
+    "include": false,
+    "reason": "셰프 앤 김의 한국계 배경 냉동피자 — 식품이라 제외",
+    "lineSha256": "7c688641eeb4f20e939eef9b4bf4860e36fce5f1882a8a5a419963db12a1810e"
+  },
+  "21111:177": {
+    "include": false,
+    "reason": "국가별 기존점 매출 강세 지역 나열 — 화장품 맥락 아님",
+    "lineSha256": "a4c04436f0c636b098590e12450f47c6df37fff7cc08e4d214ef55587591856e"
+  },
+  "21111:353": {
+    "include": false,
+    "reason": "설 연휴 영향 지역 — 화장품 맥락 아님",
+    "lineSha256": "383a504a3f6b303715c8a66e1b349acc1e7b2ea64058683e492fa63fb15d3cb9"
+  },
+  "21111:663": {
+    "include": false,
+    "reason": "한국 회원비 인상 — 회원 관련이라 제외",
+    "lineSha256": "6e9e868b3f8360fd61ec36bdcbb8d3c9e767de5f7c143d1eb7e22526fb52d4c2"
+  },
+  "18050:43": {
+    "include": true,
+    "reason": "화장품·뷰티 맥락의 한국 관련 발언(2026-12-15 옛 콜 백필 검토)",
+    "lineSha256": "5fbf9a856bc9fd0cb0505b0bc53d418a2e53a3af246ee1d78e3e92dc9d9400de"
+  },
+  "18050:104": {
+    "include": true,
+    "reason": "화장품·뷰티 맥락의 한국 관련 발언(2026-12-15 옛 콜 백필 검토)",
+    "lineSha256": "02b95a98d74ffcc18ca8a9a69982f4b31c6728d922512525d4a62730854c2d8f"
+  },
+  "18050:550": {
+    "include": true,
+    "reason": "화장품·뷰티 맥락의 한국 관련 발언(2026-12-15 옛 콜 백필 검토)",
+    "lineSha256": "b1e27aaeae151224b6c5c249b2d4ab182cb11f4796de732a08695bf4cdca6a8b"
+  },
+  "18050:551": {
+    "include": true,
+    "reason": "화장품·뷰티 맥락의 한국 관련 발언(2026-12-15 옛 콜 백필 검토)",
+    "lineSha256": "6fdc07ee429ad2f9ff5808cdc446c9274e8d93aa3b1a43c41016b436ce085c06"
+  },
+  "18050:553": {
+    "include": true,
+    "reason": "화장품·뷰티 맥락의 한국 관련 발언(2026-12-15 옛 콜 백필 검토)",
+    "lineSha256": "f96cc9b9f3d5d2e0488dd66cf40502f6da015d2af48ea3262355a8dbd281ec76"
+  },
+  "28832:29": {
+    "include": false,
+    "reason": "창고 출점 계획(한국 20호점) — 일반 매장 출점이라 제외",
+    "lineSha256": "12de6a24f64aeca86a94a6dd0d9967edfa55031e3c7fc4e763d7d50d6f8bb87c"
+  },
+  "39219:197": {
+    "include": true,
+    "reason": "화장품·뷰티 맥락의 한국 관련 발언(2026-12-15 옛 콜 백필 검토)",
+    "lineSha256": "0e2e7e07bac53a0bef9d3d3bf735fa9d05fbee6b8c56c2f91b1bf026794f4e3d"
+  },
+  "39219:413": {
+    "include": true,
+    "reason": "화장품·뷰티 맥락의 한국 관련 발언(2026-12-15 옛 콜 백필 검토)",
+    "lineSha256": "82b8e259c51679d5e5565ca94225cec897574654adf949120f34bb5c26907d49"
+  },
+  "39219:414": {
+    "include": true,
+    "reason": "화장품·뷰티 맥락의 한국 관련 발언(2026-12-15 옛 콜 백필 검토)",
+    "lineSha256": "42409fd3ce424d18f2b62e6eb8d0523efd7a055da38d8630f2cdc8d5629a44b0"
+  },
+  "39219:417": {
+    "include": true,
+    "reason": "화장품·뷰티 맥락의 한국 관련 발언(2026-12-15 옛 콜 백필 검토)",
+    "lineSha256": "c4dbc2917b7da9a9f9e06893c24362c9c6a4a12fbac44270398e7790e0a0d655"
+  },
+  "26181:142": {
+    "include": true,
+    "reason": "화장품·뷰티 맥락의 한국 관련 발언(2026-12-15 옛 콜 백필 검토)",
+    "lineSha256": "6d6513560be743787ee3cfd1001f8ac0d0f6117112d8f6e708ffda71d6cf74b4"
+  },
+  "26181:502": {
+    "include": true,
+    "reason": "화장품·뷰티 맥락의 한국 관련 발언(2026-12-15 옛 콜 백필 검토)",
+    "lineSha256": "869e98e491d96410dd6a99f88c577b7772704ad4e66c49629d61af7cf502e253"
+  },
+  "32959:122": {
+    "include": true,
+    "reason": "화장품·뷰티 맥락의 한국 관련 발언(2026-12-15 옛 콜 백필 검토)",
+    "lineSha256": "2ba01bd0cd614b3cb8f37ec63d75f64274e3c7eed4dd45cd78af2cb2ced348f9"
+  },
+  "95324:480": {
+    "include": false,
+    "reason": "매그넘 아이스크림 해외 진출 사례 — 화장품 맥락 아님",
+    "lineSha256": "e2933a114c66ea3dc3987628869a49939fe4af1ec9946574d316d712f4efadc5"
+  },
+  "95324:482": {
+    "include": false,
+    "reason": "매그넘 아이스크림 한국 진출 비교 — 화장품 맥락 아님",
+    "lineSha256": "41a255fa0eb146def09b7798eab93d6c851e495f0530af11fa9b9bc2729a2368"
+  },
+  "39887:29": {
+    "include": false,
+    "reason": "창고 출점(한국 20호점) — 일반 매장 출점이라 제외",
+    "lineSha256": "f34f9a2ab101cab01513f9e73add355510118a7bdb6dacb5810e369bc6c18102"
+  },
+  "51234:162": {
+    "include": true,
+    "reason": "화장품·뷰티 맥락의 한국 관련 발언(2026-12-15 옛 콜 백필 검토)",
+    "lineSha256": "f4d238e239dc679ad4c67fe8889a553882ebc57def2ed4216676722e61e3e8ff"
+  },
+  "92024:151": {
+    "include": false,
+    "reason": "국가별 기존점 매출 강세 지역 나열 — 화장품 맥락 아님",
+    "lineSha256": "e77e68087381ce2be6b594ff83eefd213d971af13b389cc5a51a1615dbe83807"
+  },
+  "92024:600": {
+    "include": false,
+    "reason": "해외 출점 방식 일반론(일본·한국·유럽) — 화장품 맥락 아님",
+    "lineSha256": "0ac2ba6b2f850c50414aa04074311250cd703bb3d23ec14c98f446a27bfcecef"
   }
 }
