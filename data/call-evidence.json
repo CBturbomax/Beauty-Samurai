@@ -5143,5 +5143,474 @@
         ]
       }
     ]
+  },
+  {
+    "id": "eu-beiersdorf-20240229",
+    "company": "Beiersdorf (NIVEA)",
+    "date": "2024-02-29",
+    "title": "Q4 2023 실적 컨퍼런스콜",
+    "source": "공개 전사본 · StockAnalysis",
+    "url": "https://stockanalysis.com/quote/etr/BEI/transcripts/126345-q4-2023/",
+    "callId": null,
+    "sha256": "2fab32db4b2f658afe17e87bf2f0549d5bab79609b47b708bf49a96a94cb51ac",
+    "coverage": "전체 원문",
+    "dateSource": "https://stockanalysis.com/quote/etr/BEI/transcripts/126345-q4-2023/",
+    "count": 3,
+    "segments": [
+      {
+        "id": "eu-beiersdorf-20240229:11",
+        "en": "our performance in Korea … 40% organic growth in the full year 2023",
+        "ko": "한국에서의 성과 … 2023년 연간 40% 유기적 성장",
+        "context": "더마(유세린 등) 사업의 저력으로 한국 실적을 들었습니다. 한국 화장품 규정상 특허 성분 티아미돌을 못 쓰는데도 현지 맞춤 혁신과 \"독일산\" 이미지로 2023년 40% 성장했다고 했습니다.",
+        "line": 11,
+        "location": "수집 원문 11행",
+        "speaker": "",
+        "count": 3,
+        "terms": [
+          {
+            "term": "한국 관련",
+            "count": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "eu-beiersdorf-20240416",
+    "company": "Beiersdorf (NIVEA)",
+    "date": "2024-04-16",
+    "title": "Q1 2024 실적 컨퍼런스콜",
+    "source": "공개 전사본 · StockAnalysis",
+    "url": "https://stockanalysis.com/quote/etr/BEI/transcripts/126348-q1-2024/",
+    "callId": null,
+    "sha256": "5c5dcf8261dfeaeeca5dbccc2650055dc14402840b4718eb3b6f31c8d479ae9d",
+    "coverage": "전체 원문",
+    "dateSource": "https://stockanalysis.com/quote/etr/BEI/transcripts/126348-q1-2024/",
+    "count": 4,
+    "segments": [
+      {
+        "id": "eu-beiersdorf-20240416:65",
+        "en": "the buildup of travel retail Korea stock",
+        "ko": "한국 면세 재고 쌓기",
+        "context": "Q&A. 라프레리 매출이 판매(셀아웃)보다 낮은 이유로 하이난 재고 조정과 함께, 작년 같은 때 한국 면세 재고를 쌓았던 기저 효과(5%p)를 들었습니다.",
+        "line": 65,
+        "location": "수집 원문 65행",
+        "speaker": "",
+        "count": 1,
+        "terms": [
+          {
+            "term": "한국 관련",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "eu-beiersdorf-20240416:83",
+        "en": "Japan, Singapore, Korea, Taiwan",
+        "ko": "일본·싱가포르·한국·대만",
+        "context": "Q&A. 라프레리가 일본·싱가포르·한국·대만 모두에서 두 자릿수 성장 중이고, 한국은 재고도 정상화됐다고 했습니다.",
+        "line": 83,
+        "location": "수집 원문 83행",
+        "speaker": "",
+        "count": 2,
+        "terms": [
+          {
+            "term": "한국 관련",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": "eu-beiersdorf-20240416:97",
+        "en": "growing extremely strongly in Korea, 90%",
+        "ko": "한국에서 90%로 매우 강하게 성장",
+        "context": "Q&A. 럭셔리 스킨케어 샹테카이가 1분기 4% 성장했고, 한국에서 90%, 대만에서 46% 늘었다고 했습니다.",
+        "line": 97,
+        "location": "수집 원문 97행",
+        "speaker": "",
+        "count": 1,
+        "terms": [
+          {
+            "term": "한국 관련",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "eu-douglas-20250814",
+    "company": "Douglas",
+    "date": "2025-08-14",
+    "title": "Q3 2025 실적 컨퍼런스콜",
+    "source": "공개 전사본 · StockAnalysis",
+    "url": "https://stockanalysis.com/quote/etr/DOU/transcripts/346825-q3-2025/",
+    "callId": null,
+    "sha256": "9c87068a323c2cbd8d87e670508e045d6efe8fe1e12041c3e5a765d694fb79f0",
+    "coverage": "전체 원문",
+    "dateSource": "https://stockanalysis.com/quote/etr/DOU/transcripts/346825-q3-2025/",
+    "count": 1,
+    "segments": [
+      {
+        "id": "eu-douglas-20250814:25",
+        "en": "Sol de Janeiro, Rituals, Erborian, Kérastase, and Color Wow",
+        "ko": "솔드자네이로·리추얼스·에르보리안·케라스타즈·컬러와우",
+        "context": "매출을 크게 끌어올리는 브랜드로 K뷰티 콘셉트 브랜드 에르보리안을 함께 꼽았습니다.",
+        "line": 25,
+        "location": "수집 원문 25행",
+        "speaker": "",
+        "count": 1,
+        "terms": [
+          {
+            "term": "Erborian",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "eu-douglas-20261210",
+    "company": "Douglas",
+    "date": "2026-12-10",
+    "title": "Q4 2026 실적 컨퍼런스콜",
+    "source": "공개 전사본 · StockAnalysis",
+    "url": "https://stockanalysis.com/quote/etr/DOU/transcripts/692345-q4-2026/",
+    "callId": null,
+    "sha256": "146f62624cfe99dbbeefc658acbe327ae0ba4432ec2da0ec79520fa915cfc6d8",
+    "coverage": "전체 원문",
+    "dateSource": "https://stockanalysis.com/quote/etr/DOU/transcripts/692345-q4-2026/",
+    "count": 2,
+    "segments": [
+      {
+        "id": "eu-douglas-20261210:28",
+        "en": "strong momentum in K-beauty, that however carries a lower average price",
+        "ko": "K뷰티의 강한 성장세, 다만 평균 가격은 더 낮음",
+        "context": "스킨케어가 0.9% 줄었지만 K뷰티의 강한 성장이 일부를 메웠다고 했습니다. 다만 K뷰티는 객단가가 낮다고 덧붙였습니다.",
+        "line": 28,
+        "location": "수집 원문 28행",
+        "speaker": "",
+        "count": 1,
+        "terms": [
+          {
+            "term": "K-beauty",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "eu-douglas-20261210:62",
+        "en": "K-beauty itself doing very well",
+        "ko": "K뷰티 자체도 아주 잘되고 있습니다",
+        "context": "Q&A. 장기 수익성 질문에 니치 향수와 함께 K뷰티가 아주 잘되고 있다며 새 성장 축의 예로 들었습니다.",
+        "line": 62,
+        "location": "수집 원문 62행",
+        "speaker": "",
+        "count": 1,
+        "terms": [
+          {
+            "term": "K-beauty",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "eu-loreal-20240731",
+    "company": "L'Oréal",
+    "date": "2024-07-31",
+    "title": "H1 2024 실적 컨퍼런스콜",
+    "source": "공개 전사본 · StockAnalysis",
+    "url": "https://stockanalysis.com/quote/epa/OR/transcripts/186007-h1-2024/",
+    "callId": null,
+    "sha256": "6f759cbd190b8501a66d9c4d5ecbeb4020f09a7845c59790f9bc936384a63a64",
+    "coverage": "전체 원문",
+    "dateSource": "https://stockanalysis.com/quote/epa/OR/transcripts/186007-h1-2024/",
+    "count": 3,
+    "segments": [
+      {
+        "id": "eu-loreal-20240731:97",
+        "en": "more traction in Japan or Korea",
+        "ko": "일본이나 한국에서 더 힘이 붙음",
+        "context": "Q&A. 면세 셀아웃은 하이난보다 일본·한국에서 더 잘 나온다고 했습니다.",
+        "line": 97,
+        "location": "수집 원문 97행",
+        "speaker": "",
+        "count": 1,
+        "terms": [
+          {
+            "term": "한국 관련",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "eu-loreal-20240731:145",
+        "en": "Korea and Thailand put more restrictive measures in place",
+        "ko": "한국과 태국이 따이공 활동을 막는 규제를 강화",
+        "context": "애널리스트 질문. 작년 한국·태국이 따이공(면세 대리구매) 규제를 강화한 뒤 아시아 면세 전망을 물었습니다.",
+        "line": 145,
+        "location": "수집 원문 145행",
+        "speaker": "",
+        "count": 1,
+        "terms": [
+          {
+            "term": "한국 관련",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "eu-loreal-20240731:151",
+        "en": "They've moved Hong Kong, Japan, Korea",
+        "ko": "홍콩·일본·한국으로 옮겨 갔다",
+        "context": "답변. 따이공 수요가 홍콩·일본·한국으로 옮겨 갔고, 가격 통제로 중국 내수 브랜드 가치를 지키고 있다고 했습니다.",
+        "line": 151,
+        "location": "수집 원문 151행",
+        "speaker": "",
+        "count": 1,
+        "terms": [
+          {
+            "term": "한국 관련",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "eu-loreal-20250417",
+    "company": "L'Oréal",
+    "date": "2025-04-17",
+    "title": "Q1 2025 실적 컨퍼런스콜",
+    "source": "공개 전사본 · StockAnalysis",
+    "url": "https://stockanalysis.com/quote/epa/OR/transcripts/314196-q1-2025/",
+    "callId": null,
+    "sha256": "41a80bbfc66a409e7c67e2990b766de5ca7fc7feb8b116cb60276faf869e1ce7",
+    "coverage": "전체 원문",
+    "dateSource": "https://stockanalysis.com/quote/epa/OR/transcripts/314196-q1-2025/",
+    "count": 1,
+    "segments": [
+      {
+        "id": "eu-loreal-20250417:62",
+        "en": "Both Hainan and Korea",
+        "ko": "하이난과 한국 모두",
+        "context": "아시아 면세가 계속 부진하며, 하이난과 한국 시내면세점이 따이공 감소로 힘을 잃었다고 했습니다.",
+        "line": 62,
+        "location": "수집 원문 62행",
+        "speaker": "",
+        "count": 1,
+        "terms": [
+          {
+            "term": "한국 관련",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "eu-loreal-20250730",
+    "company": "L'Oréal",
+    "date": "2025-07-30",
+    "title": "H1 2025 실적 컨퍼런스콜",
+    "source": "공개 전사본 · StockAnalysis",
+    "url": "https://stockanalysis.com/quote/epa/OR/transcripts/316337-h1-2025/",
+    "callId": null,
+    "sha256": "1aa90fe5078dba63b95cb22728d1defc679ca8dce793cf98b8ed588ec178ce32",
+    "coverage": "전체 원문",
+    "dateSource": "https://stockanalysis.com/quote/epa/OR/transcripts/316337-h1-2025/",
+    "count": 4,
+    "segments": [
+      {
+        "id": "eu-loreal-20250730:10",
+        "en": "the acquisition of Dr. G",
+        "ko": "3월 31일 닥터지 인수",
+        "context": "상반기 매출에 3월 31일 마무리한 한국 브랜드 닥터지 인수 효과가 들어갔다고 했습니다.",
+        "line": 10,
+        "location": "수집 원문 10행",
+        "speaker": "",
+        "count": 1,
+        "terms": [
+          {
+            "term": "Dr.G",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "eu-loreal-20250730:62",
+        "en": "We've acquired Dr. G to boost the CPD skincare presence",
+        "ko": "북아시아에서 대중 화장품 부문 스킨케어를 키우려고 닥터지를 인수했습니다.",
+        "context": "대중 화장품(CPD) 스킨케어 부진 대책으로 닥터지 인수를 들었습니다.",
+        "line": 62,
+        "location": "수집 원문 62행",
+        "speaker": "",
+        "count": 2,
+        "terms": [
+          {
+            "term": "Dr.G",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": "eu-loreal-20250730:105",
+        "en": "downtown stores in Seoul that are closing",
+        "ko": "서울의 시내면세점 상당수가 문을 닫는 중",
+        "context": "Q&A. 면세 시장은 공항은 좋지만 시내면세점이 매우 부진하다며 서울 시내면세점 폐점을 예로 들었습니다.",
+        "line": 105,
+        "location": "수집 원문 105행",
+        "speaker": "",
+        "count": 1,
+        "terms": [
+          {
+            "term": "한국 관련",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "eu-puig-20240906",
+    "company": "Puig",
+    "date": "2024-09-06",
+    "title": "H1 2024 실적 컨퍼런스콜",
+    "source": "공개 전사본 · StockAnalysis",
+    "url": "https://stockanalysis.com/quote/bme/PUIG/transcripts/183380-h1-2024/",
+    "callId": null,
+    "sha256": "1016212f5d611f2827bacf46013621ec6284b0cbbde783c32b2bddb12f18094c",
+    "coverage": "전체 원문",
+    "dateSource": "https://stockanalysis.com/quote/bme/PUIG/transcripts/183380-h1-2024/",
+    "count": 1,
+    "segments": [
+      {
+        "id": "eu-puig-20240906:18",
+        "en": "in Japan, India, and South Korea",
+        "ko": "일본·인도·한국에서",
+        "context": "아시아태평양에서 일본·인도·한국을 대리점 방식에서 직접 법인 방식으로 바꿨고 그 효과가 앞으로 나올 거라고 했습니다.",
+        "line": 18,
+        "location": "수집 원문 18행",
+        "speaker": "",
+        "count": 1,
+        "terms": [
+          {
+            "term": "한국 관련",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "eu-puig-20241029",
+    "company": "Puig",
+    "date": "2024-10-29",
+    "title": "Q3 2024 실적 컨퍼런스콜",
+    "source": "공개 전사본 · StockAnalysis",
+    "url": "https://stockanalysis.com/quote/bme/PUIG/transcripts/248623-q3-2024-tu/",
+    "callId": null,
+    "sha256": "ddba74d48ede002d2c02846fe91ec5f990f32d15918dce75af79366e88358549",
+    "coverage": "전체 원문",
+    "dateSource": "https://stockanalysis.com/quote/bme/PUIG/transcripts/248623-q3-2024-tu/",
+    "count": 1,
+    "segments": [
+      {
+        "id": "eu-puig-20241029:11",
+        "en": "India, Japan, and South Korea, where we have recently established subsidiaries",
+        "ko": "최근 법인을 세운 인도·일본·한국",
+        "context": "아시아태평양에 꾸준히 투자하며 인도·일본·한국에 최근 법인을 세웠다고 했습니다.",
+        "line": 11,
+        "location": "수집 원문 11행",
+        "speaker": "",
+        "count": 1,
+        "terms": [
+          {
+            "term": "한국 관련",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "eu-puig-20250428",
+    "company": "Puig",
+    "date": "2025-04-28",
+    "title": "Q1 2025 실적 컨퍼런스콜",
+    "source": "공개 전사본 · StockAnalysis",
+    "url": "https://stockanalysis.com/quote/bme/PUIG/transcripts/321886-q1-2025-tu/",
+    "callId": null,
+    "sha256": "7c4f272f5e0e702c5f238c44c51ef30621670f55e5a4cf4eb9d18e4aa1c64a33",
+    "coverage": "전체 원문",
+    "dateSource": "https://stockanalysis.com/quote/bme/PUIG/transcripts/321886-q1-2025-tu/",
+    "count": 1,
+    "segments": [
+      {
+        "id": "eu-puig-20250428:6",
+        "en": "strong performance in South Korea and Japan",
+        "ko": "한국과 일본의 강한 실적",
+        "context": "1분기 아시아태평양이 13% 성장했고, 한국·일본 법인 전환 효과가 컸다고 했습니다.",
+        "line": 6,
+        "location": "수집 원문 6행",
+        "speaker": "",
+        "count": 1,
+        "terms": [
+          {
+            "term": "한국 관련",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "eu-puig-20260428",
+    "company": "Puig",
+    "date": "2026-04-28",
+    "title": "Q1 2026 실적 컨퍼런스콜",
+    "source": "공개 전사본 · StockAnalysis",
+    "url": "https://stockanalysis.com/quote/bme/PUIG/transcripts/652358-q1-2026-tu/",
+    "callId": null,
+    "sha256": "92940b53670feddcaeede2ac714c172416b12b017575daaa1eb626b99e681aaa",
+    "coverage": "전체 원문",
+    "dateSource": "https://stockanalysis.com/quote/bme/PUIG/transcripts/652358-q1-2026-tu/",
+    "count": 2,
+    "segments": [
+      {
+        "id": "eu-puig-20260428:45",
+        "en": "we create a subsidiary in Korea",
+        "ko": "한국에 법인을 세웠습니다",
+        "context": "북동아시아에서는 니치 향수와 샬롯틸버리에 집중하겠다며, 일본·한국 법인을 세운 점을 들었습니다.",
+        "line": 45,
+        "location": "수집 원문 45행",
+        "speaker": "",
+        "count": 1,
+        "terms": [
+          {
+            "term": "한국 관련",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "eu-puig-20260428:54",
+        "en": "not yet present in Korea, in Japan, or in Taiwan",
+        "ko": "아직 한국·일본·대만에는 없음",
+        "context": "샬롯틸버리가 중국 매장 15곳 정도이고 한국·일본·대만엔 아직 진출하지 않아 성장 여지가 크다고 했습니다.",
+        "line": 54,
+        "location": "수집 원문 54행",
+        "speaker": "",
+        "count": 1,
+        "terms": [
+          {
+            "term": "한국 관련",
+            "count": 1
+          }
+        ]
+      }
+    ]
   }
 ]

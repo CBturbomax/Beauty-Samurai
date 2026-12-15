@@ -1333,5 +1333,135 @@
     "include": false,
     "reason": "해외 출점 방식 일반론(일본·한국·유럽) — 화장품 맥락 아님",
     "lineSha256": "0ac2ba6b2f850c50414aa04074311250cd703bb3d23ec14c98f446a27bfcecef"
+  },
+  "eu-beiersdorf-20240229:11": {
+    "include": true,
+    "reason": "화장품·뷰티 맥락의 한국 관련 발언(2026-12-15 유럽 옛 콜 백필 검토)",
+    "lineSha256": "21806a7ef66316c9856ce731ba2c218f0075703018623ef89a5dfdfaca75c699"
+  },
+  "eu-beiersdorf-20240416:65": {
+    "include": true,
+    "reason": "화장품·뷰티 맥락의 한국 관련 발언(2026-12-15 유럽 옛 콜 백필 검토)",
+    "lineSha256": "673e0b6402bcd99d6b1d8be1d05d547b8dc3c38eb1bbe6ff9410f8304200b6bf"
+  },
+  "eu-beiersdorf-20240416:83": {
+    "include": true,
+    "reason": "화장품·뷰티 맥락의 한국 관련 발언(2026-12-15 유럽 옛 콜 백필 검토)",
+    "lineSha256": "6fb4cfea876be278f940fba1d374726d74d2c31b7141bac439af7bf68ce0c3ca"
+  },
+  "eu-beiersdorf-20240416:97": {
+    "include": true,
+    "reason": "화장품·뷰티 맥락의 한국 관련 발언(2026-12-15 유럽 옛 콜 백필 검토)",
+    "lineSha256": "03cefa6b39f54152cbd04bba8c8f5235d27df0aa9fe288f42eea1f86b44c576e"
+  },
+  "eu-douglas-20250814:25": {
+    "include": true,
+    "reason": "화장품·뷰티 맥락의 한국 관련 발언(2026-12-15 유럽 옛 콜 백필 검토)",
+    "lineSha256": "ecb2971cdc739726fc122dc04d747ae6a1a43426d2ff778d8a85057c63fccff0"
+  },
+  "eu-douglas-20261210:28": {
+    "include": true,
+    "reason": "화장품·뷰티 맥락의 한국 관련 발언(2026-12-15 유럽 옛 콜 백필 검토)",
+    "lineSha256": "4a5ba2e854f10ef6943ba3d9801ffa2cc08658324d98eb9e20b8f45d86059ef0"
+  },
+  "eu-douglas-20261210:62": {
+    "include": true,
+    "reason": "화장품·뷰티 맥락의 한국 관련 발언(2026-12-15 유럽 옛 콜 백필 검토)",
+    "lineSha256": "3fa0264964e396266141ed257aec459a2cbc3494d2e5a64f023f8b3d3c9a6737"
+  },
+  "eu-loreal-20240731:97": {
+    "include": true,
+    "reason": "화장품·뷰티 맥락의 한국 관련 발언(2026-12-15 유럽 옛 콜 백필 검토)",
+    "lineSha256": "c94269148fe711280fc8b5072cddf0f2da8deff9d1beb173e0a02502a8ccd55c"
+  },
+  "eu-loreal-20240731:145": {
+    "include": true,
+    "reason": "화장품·뷰티 맥락의 한국 관련 발언(2026-12-15 유럽 옛 콜 백필 검토)",
+    "lineSha256": "60f7947b0ef3f16c36eebe3e7cc57eb0e5f6422087c8e307e58504833438ffe9"
+  },
+  "eu-loreal-20240731:151": {
+    "include": true,
+    "reason": "화장품·뷰티 맥락의 한국 관련 발언(2026-12-15 유럽 옛 콜 백필 검토)",
+    "lineSha256": "3d660ef509d3d2f27262960a97251e7ed5fa02cd946056d89c02bda9a3f28960"
+  },
+  "eu-loreal-20250417:62": {
+    "include": true,
+    "reason": "화장품·뷰티 맥락의 한국 관련 발언(2026-12-15 유럽 옛 콜 백필 검토)",
+    "lineSha256": "8778db15937a61d767398700c8e1e2dd679692d8eec0ab07d6ed968400abb5d6"
+  },
+  "eu-loreal-20250730:10": {
+    "include": true,
+    "reason": "화장품·뷰티 맥락의 한국 관련 발언(2026-12-15 유럽 옛 콜 백필 검토)",
+    "lineSha256": "383cbc7734fed09f218f872b680ca15b22a9eeae9ee0eb4f8c99fc66b805b851"
+  },
+  "eu-loreal-20250730:62": {
+    "include": true,
+    "reason": "화장품·뷰티 맥락의 한국 관련 발언(2026-12-15 유럽 옛 콜 백필 검토)",
+    "lineSha256": "f925dd0f18a8fe688f95d34a76608c5c8130dfebfdaa05bfca157518673182cd"
+  },
+  "eu-loreal-20250730:105": {
+    "include": true,
+    "reason": "화장품·뷰티 맥락의 한국 관련 발언(2026-12-15 유럽 옛 콜 백필 검토)",
+    "lineSha256": "12d80e6611bffa21319bf3bbff12d2bf3abc96a48f3351b2e124ab1450c45471"
+  },
+  "eu-lvmh-20250414:10": {
+    "include": false,
+    "reason": "디올 회고전 한국 개최 — 패션 행사라 화장품 맥락 아님",
+    "lineSha256": "6cfa2e94b14bdcbc1e309d36850fe7f852b94adaec22ba37a13869890501b9c9"
+  },
+  "eu-lvmh-20251014:37": {
+    "include": false,
+    "reason": "루이비통 체험형 매장 다음 도시(서울) — 일반 매장 출점이라 제외",
+    "lineSha256": "ac7f2461d6276f08cd9da5374b8cd8afaec7e118e9e3d34091b4ac38e704014a"
+  },
+  "eu-lvmh-20251014:43": {
+    "include": false,
+    "reason": "애널리스트 질문의 일본 내 관광객(중국·한국인) 소비 — 패션·럭셔리 전반이라 제외",
+    "lineSha256": "45acd828ec0311cbaa387e84bb9b13ad7add26a3e3bd8ac3ccf9ac9ccd340524"
+  },
+  "eu-lvmh-20260413:10": {
+    "include": false,
+    "reason": "루이비통 서울 플래그십 개점 — 일반 매장 출점이라 제외",
+    "lineSha256": "9c72a57defd3220282bb1f976acf0c237ec06391a0aa1c2d1b4ca577a666640c"
+  },
+  "eu-lvmh-20260413:23": {
+    "include": false,
+    "reason": "그룹 전체 고객 국적별 흐름(한국인 플러스) — 패션·럭셔리 전반이라 제외",
+    "lineSha256": "94afc132f584b06b0dc80ad973f5b468510f7f36602afb606c596a9027acd9f8"
+  },
+  "eu-lvmh-20260413:34": {
+    "include": false,
+    "reason": "루이비통 서울 매장 효과 — 패션 매장이라 제외",
+    "lineSha256": "d63eb93436cf91c5bb60b194b10e52a1a564f481db7f938f805bdd9827a8c102"
+  },
+  "eu-lvmh-20260413:53": {
+    "include": false,
+    "reason": "루이비통 매장 효과(한국 고객) — 패션 매장이라 제외",
+    "lineSha256": "b04f594e61091307d13c0556eb8019e61d9892fb1a7c0747f5f7df913698416f"
+  },
+  "eu-puig-20240906:18": {
+    "include": true,
+    "reason": "화장품·뷰티 맥락의 한국 관련 발언(2026-12-15 유럽 옛 콜 백필 검토)",
+    "lineSha256": "46821b2d6f59074be675917f9f08d43b6109285173f89074f633fcfc79df147b"
+  },
+  "eu-puig-20241029:11": {
+    "include": true,
+    "reason": "화장품·뷰티 맥락의 한국 관련 발언(2026-12-15 유럽 옛 콜 백필 검토)",
+    "lineSha256": "dcb22b981ce8cceabea95c6d00c48220660fcd8d25e90daae41e149ee2ae1e95"
+  },
+  "eu-puig-20250428:6": {
+    "include": true,
+    "reason": "화장품·뷰티 맥락의 한국 관련 발언(2026-12-15 유럽 옛 콜 백필 검토)",
+    "lineSha256": "fd0e7bb63f1402042dd666522e68c4ec65042608ebf823db859e216369f8906c"
+  },
+  "eu-puig-20260428:45": {
+    "include": true,
+    "reason": "화장품·뷰티 맥락의 한국 관련 발언(2026-12-15 유럽 옛 콜 백필 검토)",
+    "lineSha256": "074c0b0425f58b9461f95d550fbd2b5631ba9f8174cad62129d04f8f5fce5d62"
+  },
+  "eu-puig-20260428:54": {
+    "include": true,
+    "reason": "화장품·뷰티 맥락의 한국 관련 발언(2026-12-15 유럽 옛 콜 백필 검토)",
+    "lineSha256": "56434ed93407252c03fb8fa9fdad973dcac0df5b13d933b960b26309a221673d"
   }
 }

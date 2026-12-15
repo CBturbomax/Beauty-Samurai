@@ -12235,6 +12235,1789 @@
       "moments": [],
       "wordCount": 19612,
       "sha256": "2fab4ce3b1d4c1e46a58355f31568edfaea3d6bfd8bfc79b5271271f6dcc0694"
+    },
+    {
+      "id": "eu-beiersdorf-20240229",
+      "company": "Beiersdorf (NIVEA)",
+      "date": "2024-02-29",
+      "title": "Q4 2023 실적 컨퍼런스콜",
+      "type": "earnings",
+      "source": "공개 전사본 · StockAnalysis",
+      "url": "https://stockanalysis.com/quote/etr/BEI/transcripts/126345-q4-2023/",
+      "dateSource": "https://stockanalysis.com/quote/etr/BEI/transcripts/126345-q4-2023/",
+      "status": "complete",
+      "reason": "전체 원문 미확보·미집계",
+      "counts": {
+        "direct": 3,
+        "brands": 0,
+        "general": 13
+      },
+      "terms": [
+        {
+          "term": "한국 관련",
+          "category": "direct",
+          "count": 3,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 3
+        },
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 3,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 3
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 9,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 9
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 1,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 1
+        }
+      ],
+      "moments": [
+        {
+          "term": "한국 관련",
+          "category": "direct",
+          "count": 3,
+          "section": "unknown",
+          "seconds": null,
+          "line": 11
+        }
+      ],
+      "wordCount": 7370,
+      "sha256": "2fab32db4b2f658afe17e87bf2f0549d5bab79609b47b708bf49a96a94cb51ac",
+      "coverage": "전체 원문"
+    },
+    {
+      "id": "eu-beiersdorf-20240416",
+      "company": "Beiersdorf (NIVEA)",
+      "date": "2024-04-16",
+      "title": "Q1 2024 실적 컨퍼런스콜",
+      "type": "earnings",
+      "source": "공개 전사본 · StockAnalysis",
+      "url": "https://stockanalysis.com/quote/etr/BEI/transcripts/126348-q1-2024/",
+      "dateSource": "https://stockanalysis.com/quote/etr/BEI/transcripts/126348-q1-2024/",
+      "status": "complete",
+      "reason": "전체 원문 미확보·미집계",
+      "counts": {
+        "direct": 4,
+        "brands": 0,
+        "general": 13
+      },
+      "terms": [
+        {
+          "term": "한국 관련",
+          "category": "direct",
+          "count": 4,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 4
+        },
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 4,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 4
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 7,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 7
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 2,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 2
+        }
+      ],
+      "moments": [
+        {
+          "term": "한국 관련",
+          "category": "direct",
+          "count": 1,
+          "section": "unknown",
+          "seconds": null,
+          "line": 65
+        },
+        {
+          "term": "한국 관련",
+          "category": "direct",
+          "count": 2,
+          "section": "unknown",
+          "seconds": null,
+          "line": 83
+        },
+        {
+          "term": "한국 관련",
+          "category": "direct",
+          "count": 1,
+          "section": "unknown",
+          "seconds": null,
+          "line": 97
+        }
+      ],
+      "wordCount": 7183,
+      "sha256": "5c5dcf8261dfeaeeca5dbccc2650055dc14402840b4718eb3b6f31c8d479ae9d",
+      "coverage": "전체 원문"
+    },
+    {
+      "id": "eu-beiersdorf-20240807",
+      "company": "Beiersdorf (NIVEA)",
+      "date": "2024-08-07",
+      "title": "Q2 2024 실적 컨퍼런스콜",
+      "type": "earnings",
+      "source": "공개 전사본 · StockAnalysis",
+      "url": "https://stockanalysis.com/quote/etr/BEI/transcripts/166305-q2-2024/",
+      "dateSource": "https://stockanalysis.com/quote/etr/BEI/transcripts/166305-q2-2024/",
+      "status": "complete",
+      "reason": "전체 원문 미확보·미집계",
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 25
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 2,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 2
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 23,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 23
+        }
+      ],
+      "moments": [],
+      "wordCount": 12203,
+      "sha256": "02c470773f511475d38b688f3941ef1e57e63b67fc48044302834a486a9d402e",
+      "coverage": "전체 원문"
+    },
+    {
+      "id": "eu-beiersdorf-20241024",
+      "company": "Beiersdorf (NIVEA)",
+      "date": "2024-10-24",
+      "title": "Q3 2024 실적 컨퍼런스콜",
+      "type": "earnings",
+      "source": "공개 전사본 · StockAnalysis",
+      "url": "https://stockanalysis.com/quote/etr/BEI/transcripts/188956-q3-2024/",
+      "dateSource": "https://stockanalysis.com/quote/etr/BEI/transcripts/188956-q3-2024/",
+      "status": "complete",
+      "reason": "전체 원문 미확보·미집계",
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 9
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 3,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 3
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 5,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 5
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 1,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 1
+        }
+      ],
+      "moments": [],
+      "wordCount": 8227,
+      "sha256": "23903c71cdef51b15a75c034d91dce3babb957fd9fc8115cc16b1b53cfe0b4d2",
+      "coverage": "전체 원문"
+    },
+    {
+      "id": "eu-beiersdorf-20250227",
+      "company": "Beiersdorf (NIVEA)",
+      "date": "2025-02-27",
+      "title": "Q4 2024 실적 컨퍼런스콜",
+      "type": "earnings",
+      "source": "공개 전사본 · StockAnalysis",
+      "url": "https://stockanalysis.com/quote/etr/BEI/transcripts/249622-q4-2024/",
+      "dateSource": "https://stockanalysis.com/quote/etr/BEI/transcripts/249622-q4-2024/",
+      "status": "complete",
+      "reason": "전체 원문 미확보·미집계",
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 25
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 3,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 3
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 21,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 21
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 1,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 1
+        }
+      ],
+      "moments": [],
+      "wordCount": 12223,
+      "sha256": "06280ffbd1daac1035e6198393d945c8843f76347995bb7475c7fa5b0470d3e6",
+      "coverage": "전체 원문"
+    },
+    {
+      "id": "eu-beiersdorf-20250415",
+      "company": "Beiersdorf (NIVEA)",
+      "date": "2025-04-15",
+      "title": "Q1 2025 실적 컨퍼런스콜",
+      "type": "earnings",
+      "source": "공개 전사본 · StockAnalysis",
+      "url": "https://stockanalysis.com/quote/etr/BEI/transcripts/260025-q1-2025/",
+      "dateSource": "https://stockanalysis.com/quote/etr/BEI/transcripts/260025-q1-2025/",
+      "status": "complete",
+      "reason": "전체 원문 미확보·미집계",
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 13
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 2,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 2
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 10,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 10
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 1,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 1
+        }
+      ],
+      "moments": [],
+      "wordCount": 9375,
+      "sha256": "5041d978862847a8b983af73066bf8085fc4a4a3a1e06bcfc504ff82ebd15b30",
+      "coverage": "전체 원문"
+    },
+    {
+      "id": "eu-beiersdorf-20250806",
+      "company": "Beiersdorf (NIVEA)",
+      "date": "2025-08-06",
+      "title": "Q2 2025 실적 컨퍼런스콜",
+      "type": "earnings",
+      "source": "공개 전사본 · StockAnalysis",
+      "url": "https://stockanalysis.com/quote/etr/BEI/transcripts/314129-q2-2025/",
+      "dateSource": "https://stockanalysis.com/quote/etr/BEI/transcripts/314129-q2-2025/",
+      "status": "complete",
+      "reason": "전체 원문 미확보·미집계",
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 22
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 1,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 1
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 21,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 21
+        }
+      ],
+      "moments": [],
+      "wordCount": 11734,
+      "sha256": "1715561f5aeedded4192db8c74526c33d83df95aeeb6b9d4fe0bf62871358993",
+      "coverage": "전체 원문"
+    },
+    {
+      "id": "eu-douglas-20240529",
+      "company": "Douglas",
+      "date": "2024-05-29",
+      "title": "Q2 2024 실적 컨퍼런스콜",
+      "type": "earnings",
+      "source": "공개 전사본 · StockAnalysis",
+      "url": "https://stockanalysis.com/quote/etr/DOU/transcripts/179978-q2-2024/",
+      "dateSource": "https://stockanalysis.com/quote/etr/DOU/transcripts/179978-q2-2024/",
+      "status": "complete",
+      "reason": "전체 원문 미확보·미집계",
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 16
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 13,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 13
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 1,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 1
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 2,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 2
+        }
+      ],
+      "moments": [],
+      "wordCount": 5671,
+      "sha256": "a228b29b0dd0b0c1983cc85f766ea5e33adcf8bbc013bd647094468469bb2381",
+      "coverage": "전체 원문"
+    },
+    {
+      "id": "eu-douglas-20240814",
+      "company": "Douglas",
+      "date": "2024-08-14",
+      "title": "Q3 2024 실적 컨퍼런스콜",
+      "type": "earnings",
+      "source": "공개 전사본 · StockAnalysis",
+      "url": "https://stockanalysis.com/quote/etr/DOU/transcripts/198666-q3-2024/",
+      "dateSource": "https://stockanalysis.com/quote/etr/DOU/transcripts/198666-q3-2024/",
+      "status": "complete",
+      "reason": "전체 원문 미확보·미집계",
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 29
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 28,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 28
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 1,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 1
+        }
+      ],
+      "moments": [],
+      "wordCount": 10059,
+      "sha256": "d36a30ed7236b29efb7153131b1f26695fe6403805fa186dc6d89027653bc61b",
+      "coverage": "전체 원문"
+    },
+    {
+      "id": "eu-douglas-20241219",
+      "company": "Douglas",
+      "date": "2024-12-19",
+      "title": "Q4 2024 실적 컨퍼런스콜",
+      "type": "earnings",
+      "source": "공개 전사본 · StockAnalysis",
+      "url": "https://stockanalysis.com/quote/etr/DOU/transcripts/205252-q4-2024/",
+      "dateSource": "https://stockanalysis.com/quote/etr/DOU/transcripts/205252-q4-2024/",
+      "status": "complete",
+      "reason": "전체 원문 미확보·미집계",
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 48
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 41,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 41
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 5,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 5
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 2,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 2
+        }
+      ],
+      "moments": [],
+      "wordCount": 11228,
+      "sha256": "fd0c928559a8796e670020cd7be6b4f9396129552bb1dc701c11da85cc69095b",
+      "coverage": "전체 원문"
+    },
+    {
+      "id": "eu-douglas-20250213",
+      "company": "Douglas",
+      "date": "2025-02-13",
+      "title": "Q1 2025 실적 컨퍼런스콜",
+      "type": "earnings",
+      "source": "공개 전사본 · StockAnalysis",
+      "url": "https://stockanalysis.com/quote/etr/DOU/transcripts/298085-q1-2025/",
+      "dateSource": "https://stockanalysis.com/quote/etr/DOU/transcripts/298085-q1-2025/",
+      "status": "complete",
+      "reason": "전체 원문 미확보·미집계",
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 17
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 16,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 16
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 1,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 1
+        }
+      ],
+      "moments": [],
+      "wordCount": 7917,
+      "sha256": "e664799a469d6b88f59bcbf679e65f6832f47d185bd58a98dbd0984b1982940f",
+      "coverage": "전체 원문"
+    },
+    {
+      "id": "eu-douglas-20250515",
+      "company": "Douglas",
+      "date": "2025-05-15",
+      "title": "Q2 2025 실적 컨퍼런스콜",
+      "type": "earnings",
+      "source": "공개 전사본 · StockAnalysis",
+      "url": "https://stockanalysis.com/quote/etr/DOU/transcripts/315419-q2-2025/",
+      "dateSource": "https://stockanalysis.com/quote/etr/DOU/transcripts/315419-q2-2025/",
+      "status": "complete",
+      "reason": "전체 원문 미확보·미집계",
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 26
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 24,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 24
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 2,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 2
+        }
+      ],
+      "moments": [],
+      "wordCount": 11120,
+      "sha256": "3f4fedd3560f8cf7fa470f0074129b02025bb8d2690277b1dd79c4e137e5869c",
+      "coverage": "전체 원문"
+    },
+    {
+      "id": "eu-douglas-20250814",
+      "company": "Douglas",
+      "date": "2025-08-14",
+      "title": "Q3 2025 실적 컨퍼런스콜",
+      "type": "earnings",
+      "source": "공개 전사본 · StockAnalysis",
+      "url": "https://stockanalysis.com/quote/etr/DOU/transcripts/346825-q3-2025/",
+      "dateSource": "https://stockanalysis.com/quote/etr/DOU/transcripts/346825-q3-2025/",
+      "status": "complete",
+      "reason": "전체 원문 미확보·미집계",
+      "counts": {
+        "direct": 0,
+        "brands": 1,
+        "general": 17
+      },
+      "terms": [
+        {
+          "term": "Erborian",
+          "category": "brands",
+          "count": 1,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 1
+        },
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 13,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 13
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 4,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 4
+        }
+      ],
+      "moments": [
+        {
+          "term": "Erborian",
+          "category": "brands",
+          "count": 1,
+          "section": "unknown",
+          "seconds": null,
+          "line": 25
+        }
+      ],
+      "wordCount": 9149,
+      "sha256": "9c87068a323c2cbd8d87e670508e045d6efe8fe1e12041c3e5a765d694fb79f0",
+      "coverage": "전체 원문"
+    },
+    {
+      "id": "eu-douglas-20251218",
+      "company": "Douglas",
+      "date": "2025-12-18",
+      "title": "Q4 2025 실적 컨퍼런스콜",
+      "type": "earnings",
+      "source": "공개 전사본 · StockAnalysis",
+      "url": "https://stockanalysis.com/quote/etr/DOU/transcripts/369908-q4-2025/",
+      "dateSource": "https://stockanalysis.com/quote/etr/DOU/transcripts/369908-q4-2025/",
+      "status": "complete",
+      "reason": "전체 원문 미확보·미집계",
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 30
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 28,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 28
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 2,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 2
+        }
+      ],
+      "moments": [],
+      "wordCount": 13239,
+      "sha256": "2ebc927542658b05ef5034be8f2ba73f6deeca7da0dedd844d39e072569bbeca",
+      "coverage": "전체 원문"
+    },
+    {
+      "id": "eu-douglas-20261210",
+      "company": "Douglas",
+      "date": "2026-12-10",
+      "title": "Q4 2026 실적 컨퍼런스콜",
+      "type": "earnings",
+      "source": "공개 전사본 · StockAnalysis",
+      "url": "https://stockanalysis.com/quote/etr/DOU/transcripts/692345-q4-2026/",
+      "dateSource": "https://stockanalysis.com/quote/etr/DOU/transcripts/692345-q4-2026/",
+      "status": "complete",
+      "reason": "전체 원문 미확보·미집계",
+      "counts": {
+        "direct": 2,
+        "brands": 0,
+        "general": 25
+      },
+      "terms": [
+        {
+          "term": "K-beauty",
+          "category": "direct",
+          "count": 2,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 2
+        },
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 23,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 23
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 2,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 2
+        }
+      ],
+      "moments": [
+        {
+          "term": "K-beauty",
+          "category": "direct",
+          "count": 1,
+          "section": "unknown",
+          "seconds": null,
+          "line": 28
+        },
+        {
+          "term": "K-beauty",
+          "category": "direct",
+          "count": 1,
+          "section": "unknown",
+          "seconds": null,
+          "line": 62
+        }
+      ],
+      "wordCount": 7410,
+      "sha256": "146f62624cfe99dbbeefc658acbe327ae0ba4432ec2da0ec79520fa915cfc6d8",
+      "coverage": "전체 원문"
+    },
+    {
+      "id": "eu-loreal-20240731",
+      "company": "L'Oréal",
+      "date": "2024-07-31",
+      "title": "H1 2024 실적 컨퍼런스콜",
+      "type": "earnings",
+      "source": "공개 전사본 · StockAnalysis",
+      "url": "https://stockanalysis.com/quote/epa/OR/transcripts/186007-h1-2024/",
+      "dateSource": "https://stockanalysis.com/quote/epa/OR/transcripts/186007-h1-2024/",
+      "status": "complete",
+      "reason": "전체 원문 미확보·미집계",
+      "counts": {
+        "direct": 3,
+        "brands": 0,
+        "general": 47
+      },
+      "terms": [
+        {
+          "term": "한국 관련",
+          "category": "direct",
+          "count": 3,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 3
+        },
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 40,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 40
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 7,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 7
+        }
+      ],
+      "moments": [
+        {
+          "term": "한국 관련",
+          "category": "direct",
+          "count": 1,
+          "section": "unknown",
+          "seconds": null,
+          "line": 97
+        },
+        {
+          "term": "한국 관련",
+          "category": "direct",
+          "count": 1,
+          "section": "unknown",
+          "seconds": null,
+          "line": 145
+        },
+        {
+          "term": "한국 관련",
+          "category": "direct",
+          "count": 1,
+          "section": "unknown",
+          "seconds": null,
+          "line": 151
+        }
+      ],
+      "wordCount": 12277,
+      "sha256": "6f759cbd190b8501a66d9c4d5ecbeb4020f09a7845c59790f9bc936384a63a64",
+      "coverage": "전체 원문"
+    },
+    {
+      "id": "eu-loreal-20241022",
+      "company": "L'Oréal",
+      "date": "2024-10-22",
+      "title": "Q3 2024 실적 컨퍼런스콜",
+      "type": "earnings",
+      "source": "공개 전사본 · StockAnalysis",
+      "url": "https://stockanalysis.com/quote/epa/OR/transcripts/244675-q3-2024/",
+      "dateSource": "https://stockanalysis.com/quote/epa/OR/transcripts/244675-q3-2024/",
+      "status": "complete",
+      "reason": "전체 원문 미확보·미집계",
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 25
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 20,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 20
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 4,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 4
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 1,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 1
+        }
+      ],
+      "moments": [],
+      "wordCount": 7687,
+      "sha256": "8b2b863df6f0ed84323f23684945ae72b0c90517f2e31ac63b4024ef9bad41a4",
+      "coverage": "전체 원문"
+    },
+    {
+      "id": "eu-loreal-20250417",
+      "company": "L'Oréal",
+      "date": "2025-04-17",
+      "title": "Q1 2025 실적 컨퍼런스콜",
+      "type": "earnings",
+      "source": "공개 전사본 · StockAnalysis",
+      "url": "https://stockanalysis.com/quote/epa/OR/transcripts/314196-q1-2025/",
+      "dateSource": "https://stockanalysis.com/quote/epa/OR/transcripts/314196-q1-2025/",
+      "status": "complete",
+      "reason": "전체 원문 미확보·미집계",
+      "counts": {
+        "direct": 1,
+        "brands": 0,
+        "general": 23
+      },
+      "terms": [
+        {
+          "term": "한국 관련",
+          "category": "direct",
+          "count": 1,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 1
+        },
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 18,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 18
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 5,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 5
+        }
+      ],
+      "moments": [
+        {
+          "term": "한국 관련",
+          "category": "direct",
+          "count": 1,
+          "section": "unknown",
+          "seconds": null,
+          "line": 62
+        }
+      ],
+      "wordCount": 6812,
+      "sha256": "41a80bbfc66a409e7c67e2990b766de5ca7fc7feb8b116cb60276faf869e1ce7",
+      "coverage": "전체 원문"
+    },
+    {
+      "id": "eu-loreal-20250730",
+      "company": "L'Oréal",
+      "date": "2025-07-30",
+      "title": "H1 2025 실적 컨퍼런스콜",
+      "type": "earnings",
+      "source": "공개 전사본 · StockAnalysis",
+      "url": "https://stockanalysis.com/quote/epa/OR/transcripts/316337-h1-2025/",
+      "dateSource": "https://stockanalysis.com/quote/epa/OR/transcripts/316337-h1-2025/",
+      "status": "complete",
+      "reason": "전체 원문 미확보·미집계",
+      "counts": {
+        "direct": 1,
+        "brands": 3,
+        "general": 65
+      },
+      "terms": [
+        {
+          "term": "한국 관련",
+          "category": "direct",
+          "count": 1,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 1
+        },
+        {
+          "term": "Dr.G",
+          "category": "brands",
+          "count": 3,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 3
+        },
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 35,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 35
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 29,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 29
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 1,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 1
+        }
+      ],
+      "moments": [
+        {
+          "term": "한국 관련",
+          "category": "direct",
+          "count": 1,
+          "section": "unknown",
+          "seconds": null,
+          "line": 105
+        },
+        {
+          "term": "Dr.G",
+          "category": "brands",
+          "count": 1,
+          "section": "unknown",
+          "seconds": null,
+          "line": 10
+        },
+        {
+          "term": "Dr.G",
+          "category": "brands",
+          "count": 2,
+          "section": "unknown",
+          "seconds": null,
+          "line": 62
+        }
+      ],
+      "wordCount": 12493,
+      "sha256": "1aa90fe5078dba63b95cb22728d1defc679ca8dce793cf98b8ed588ec178ce32",
+      "coverage": "전체 원문"
+    },
+    {
+      "id": "eu-lvmh-20240125",
+      "company": "LVMH (Sephora)",
+      "date": "2024-01-25",
+      "title": "Q4 2023 실적 컨퍼런스콜",
+      "type": "earnings",
+      "source": "공개 전사본 · StockAnalysis",
+      "url": "https://stockanalysis.com/quote/epa/MC/transcripts/121508-q4-2023/",
+      "dateSource": "https://stockanalysis.com/quote/epa/MC/transcripts/121508-q4-2023/",
+      "status": "complete",
+      "reason": "전체 원문 미확보·미집계",
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 3
+      },
+      "terms": [
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 3,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 3
+        }
+      ],
+      "moments": [],
+      "wordCount": 6623,
+      "sha256": "2a600385afcd8a81cece6d9847ad50b572fdd3e4328c9735687f6b1b6d83be70",
+      "coverage": "전체 원문"
+    },
+    {
+      "id": "eu-lvmh-20240723",
+      "company": "LVMH (Sephora)",
+      "date": "2024-07-23",
+      "title": "Q2 2024 실적 컨퍼런스콜",
+      "type": "earnings",
+      "source": "공개 전사본 · StockAnalysis",
+      "url": "https://stockanalysis.com/quote/epa/MC/transcripts/185075-q2-2024/",
+      "dateSource": "https://stockanalysis.com/quote/epa/MC/transcripts/185075-q2-2024/",
+      "status": "complete",
+      "reason": "전체 원문 미확보·미집계",
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 8
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 3,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 3
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 2,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 2
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 3,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 3
+        }
+      ],
+      "moments": [],
+      "wordCount": 13508,
+      "sha256": "02cf38ef893f4aaf7fc2defdd132b6d485f84a64012f2c82579526c5dae7d912",
+      "coverage": "전체 원문"
+    },
+    {
+      "id": "eu-lvmh-20241015",
+      "company": "LVMH (Sephora)",
+      "date": "2024-10-15",
+      "title": "Q3 2024 실적 컨퍼런스콜",
+      "type": "earnings",
+      "source": "공개 전사본 · StockAnalysis",
+      "url": "https://stockanalysis.com/quote/epa/MC/transcripts/233283-q3-2024/",
+      "dateSource": "https://stockanalysis.com/quote/epa/MC/transcripts/233283-q3-2024/",
+      "status": "complete",
+      "reason": "전체 원문 미확보·미집계",
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 9
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 2,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 2
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 1,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 1
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 6,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 6
+        }
+      ],
+      "moments": [],
+      "wordCount": 10023,
+      "sha256": "ae657a7dc0f3c6b57119ca4264ec1e5eb59d005b665ba61f0bc8a2d42b00f199",
+      "coverage": "전체 원문"
+    },
+    {
+      "id": "eu-lvmh-20250128",
+      "company": "LVMH (Sephora)",
+      "date": "2025-01-28",
+      "title": "Q4 2024 실적 컨퍼런스콜",
+      "type": "earnings",
+      "source": "공개 전사본 · StockAnalysis",
+      "url": "https://stockanalysis.com/quote/epa/MC/transcripts/222237-q4-2024/",
+      "dateSource": "https://stockanalysis.com/quote/epa/MC/transcripts/222237-q4-2024/",
+      "status": "complete",
+      "reason": "전체 원문 미확보·미집계",
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 6
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 2,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 2
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 4,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 4
+        }
+      ],
+      "moments": [],
+      "wordCount": 7275,
+      "sha256": "ee4b8682a2bf5c0ae8dff37dea33fd8495ea1db414e2bd938dfed7165cc39184",
+      "coverage": "전체 원문"
+    },
+    {
+      "id": "eu-lvmh-20250414",
+      "company": "LVMH (Sephora)",
+      "date": "2025-04-14",
+      "title": "Q1 2025 실적 컨퍼런스콜",
+      "type": "earnings",
+      "source": "공개 전사본 · StockAnalysis",
+      "url": "https://stockanalysis.com/quote/epa/MC/transcripts/310845-q1-2025/",
+      "dateSource": "https://stockanalysis.com/quote/epa/MC/transcripts/310845-q1-2025/",
+      "status": "complete",
+      "reason": "전체 원문 미확보·미집계",
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 12
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 8,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 8
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 1,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 1
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 3,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 3
+        }
+      ],
+      "moments": [],
+      "wordCount": 8233,
+      "sha256": "404e68e82cb8bf24a5df05304b0e219e867394da1d953b6831188354092aaa54",
+      "coverage": "전체 원문"
+    },
+    {
+      "id": "eu-lvmh-20250724",
+      "company": "LVMH (Sephora)",
+      "date": "2025-07-24",
+      "title": "Q2 2025 실적 컨퍼런스콜",
+      "type": "earnings",
+      "source": "공개 전사본 · StockAnalysis",
+      "url": "https://stockanalysis.com/quote/epa/MC/transcripts/336057-q2-2025/",
+      "dateSource": "https://stockanalysis.com/quote/epa/MC/transcripts/336057-q2-2025/",
+      "status": "complete",
+      "reason": "전체 원문 미확보·미집계",
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 13
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 4,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 4
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 1,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 1
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 8,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 8
+        }
+      ],
+      "moments": [],
+      "wordCount": 10598,
+      "sha256": "913ce7f22309a14dcb9bbcc47b6652d89603e0b714040cd58657e4dd57cf674e",
+      "coverage": "전체 원문"
+    },
+    {
+      "id": "eu-lvmh-20251014",
+      "company": "LVMH (Sephora)",
+      "date": "2025-10-14",
+      "title": "Q3 2025 실적 컨퍼런스콜",
+      "type": "earnings",
+      "source": "공개 전사본 · StockAnalysis",
+      "url": "https://stockanalysis.com/quote/epa/MC/transcripts/366901-q3-2025/",
+      "dateSource": "https://stockanalysis.com/quote/epa/MC/transcripts/366901-q3-2025/",
+      "status": "complete",
+      "reason": "전체 원문 미확보·미집계",
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 13
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 5,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 5
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 3,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 3
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 5,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 5
+        }
+      ],
+      "moments": [],
+      "wordCount": 8648,
+      "sha256": "efb64af32dd9ea53878c73ad227b1043535ee203653b4127a1629d76491d0472",
+      "coverage": "전체 원문"
+    },
+    {
+      "id": "eu-lvmh-20260127",
+      "company": "LVMH (Sephora)",
+      "date": "2026-01-27",
+      "title": "Q4 2025 실적 컨퍼런스콜",
+      "type": "earnings",
+      "source": "공개 전사본 · StockAnalysis",
+      "url": "https://stockanalysis.com/quote/epa/MC/transcripts/398254-q4-2025/",
+      "dateSource": "https://stockanalysis.com/quote/epa/MC/transcripts/398254-q4-2025/",
+      "status": "complete",
+      "reason": "전체 원문 미확보·미집계",
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 6
+      },
+      "terms": [
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 6,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 6
+        }
+      ],
+      "moments": [],
+      "wordCount": 7644,
+      "sha256": "58a9595a90be2f7cc9aa71de37e9c6f013f504e7dab3efdf12b072ae4d19966f",
+      "coverage": "전체 원문"
+    },
+    {
+      "id": "eu-lvmh-20260413",
+      "company": "LVMH (Sephora)",
+      "date": "2026-04-13",
+      "title": "Q1 2026 실적 컨퍼런스콜",
+      "type": "earnings",
+      "source": "공개 전사본 · StockAnalysis",
+      "url": "https://stockanalysis.com/quote/epa/MC/transcripts/547220-q1-2026/",
+      "dateSource": "https://stockanalysis.com/quote/epa/MC/transcripts/547220-q1-2026/",
+      "status": "complete",
+      "reason": "전체 원문 미확보·미집계",
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 12
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 7,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 7
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 1,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 1
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 4,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 4
+        }
+      ],
+      "moments": [],
+      "wordCount": 7960,
+      "sha256": "07ab6dbaa7585063570cc69f53fd3207b72b6977eb347be9ccebcf17281ea269",
+      "coverage": "전체 원문"
+    },
+    {
+      "id": "eu-puig-20240906",
+      "company": "Puig",
+      "date": "2024-09-06",
+      "title": "H1 2024 실적 컨퍼런스콜",
+      "type": "earnings",
+      "source": "공개 전사본 · StockAnalysis",
+      "url": "https://stockanalysis.com/quote/bme/PUIG/transcripts/183380-h1-2024/",
+      "dateSource": "https://stockanalysis.com/quote/bme/PUIG/transcripts/183380-h1-2024/",
+      "status": "complete",
+      "reason": "전체 원문 미확보·미집계",
+      "counts": {
+        "direct": 1,
+        "brands": 0,
+        "general": 25
+      },
+      "terms": [
+        {
+          "term": "한국 관련",
+          "category": "direct",
+          "count": 1,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 1
+        },
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 9,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 9
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 16,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 16
+        }
+      ],
+      "moments": [
+        {
+          "term": "한국 관련",
+          "category": "direct",
+          "count": 1,
+          "section": "unknown",
+          "seconds": null,
+          "line": 18
+        }
+      ],
+      "wordCount": 7353,
+      "sha256": "1016212f5d611f2827bacf46013621ec6284b0cbbde783c32b2bddb12f18094c",
+      "coverage": "전체 원문"
+    },
+    {
+      "id": "eu-puig-20241029",
+      "company": "Puig",
+      "date": "2024-10-29",
+      "title": "Q3 2024 실적 컨퍼런스콜",
+      "type": "earnings",
+      "source": "공개 전사본 · StockAnalysis",
+      "url": "https://stockanalysis.com/quote/bme/PUIG/transcripts/248623-q3-2024-tu/",
+      "dateSource": "https://stockanalysis.com/quote/bme/PUIG/transcripts/248623-q3-2024-tu/",
+      "status": "complete",
+      "reason": "전체 원문 미확보·미집계",
+      "counts": {
+        "direct": 1,
+        "brands": 0,
+        "general": 11
+      },
+      "terms": [
+        {
+          "term": "한국 관련",
+          "category": "direct",
+          "count": 1,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 1
+        },
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 5,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 5
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 6,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 6
+        }
+      ],
+      "moments": [
+        {
+          "term": "한국 관련",
+          "category": "direct",
+          "count": 1,
+          "section": "unknown",
+          "seconds": null,
+          "line": 11
+        }
+      ],
+      "wordCount": 3945,
+      "sha256": "ddba74d48ede002d2c02846fe91ec5f990f32d15918dce75af79366e88358549",
+      "coverage": "전체 원문"
+    },
+    {
+      "id": "eu-puig-20250227",
+      "company": "Puig",
+      "date": "2025-02-27",
+      "title": "H2 2024 실적 컨퍼런스콜",
+      "type": "earnings",
+      "source": "공개 전사본 · StockAnalysis",
+      "url": "https://stockanalysis.com/quote/bme/PUIG/transcripts/228068-h2-2024/",
+      "dateSource": "https://stockanalysis.com/quote/bme/PUIG/transcripts/228068-h2-2024/",
+      "status": "complete",
+      "reason": "전체 원문 미확보·미집계",
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 11
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 5,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 5
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 6,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 6
+        }
+      ],
+      "moments": [],
+      "wordCount": 6039,
+      "sha256": "89587a403b8bd681cdc098d7e5649c08adf23d5d8c4b43ddda0e99080c688f5b",
+      "coverage": "전체 원문"
+    },
+    {
+      "id": "eu-puig-20250428",
+      "company": "Puig",
+      "date": "2025-04-28",
+      "title": "Q1 2025 실적 컨퍼런스콜",
+      "type": "earnings",
+      "source": "공개 전사본 · StockAnalysis",
+      "url": "https://stockanalysis.com/quote/bme/PUIG/transcripts/321886-q1-2025-tu/",
+      "dateSource": "https://stockanalysis.com/quote/bme/PUIG/transcripts/321886-q1-2025-tu/",
+      "status": "complete",
+      "reason": "전체 원문 미확보·미집계",
+      "counts": {
+        "direct": 1,
+        "brands": 0,
+        "general": 9
+      },
+      "terms": [
+        {
+          "term": "한국 관련",
+          "category": "direct",
+          "count": 1,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 1
+        },
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 2,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 2
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 7,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 7
+        }
+      ],
+      "moments": [
+        {
+          "term": "한국 관련",
+          "category": "direct",
+          "count": 1,
+          "section": "unknown",
+          "seconds": null,
+          "line": 6
+        }
+      ],
+      "wordCount": 3232,
+      "sha256": "7c4f272f5e0e702c5f238c44c51ef30621670f55e5a4cf4eb9d18e4aa1c64a33",
+      "coverage": "전체 원문"
+    },
+    {
+      "id": "eu-puig-20250909",
+      "company": "Puig",
+      "date": "2025-09-09",
+      "title": "H1 2025 실적 컨퍼런스콜",
+      "type": "earnings",
+      "source": "공개 전사본 · StockAnalysis",
+      "url": "https://stockanalysis.com/quote/bme/PUIG/transcripts/326705-h1-2025/",
+      "dateSource": "https://stockanalysis.com/quote/bme/PUIG/transcripts/326705-h1-2025/",
+      "status": "complete",
+      "reason": "전체 원문 미확보·미집계",
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 13
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 4,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 4
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 9,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 9
+        }
+      ],
+      "moments": [],
+      "wordCount": 3720,
+      "sha256": "1759b858292a617be373f824b3049343af6b5bdad2753bc7147ded7dc5c0594b",
+      "coverage": "전체 원문"
+    },
+    {
+      "id": "eu-puig-20251030",
+      "company": "Puig",
+      "date": "2025-10-30",
+      "title": "Q3 2025 실적 컨퍼런스콜",
+      "type": "earnings",
+      "source": "공개 전사본 · StockAnalysis",
+      "url": "https://stockanalysis.com/quote/bme/PUIG/transcripts/364833-q3-2025-tu/",
+      "dateSource": "https://stockanalysis.com/quote/bme/PUIG/transcripts/364833-q3-2025-tu/",
+      "status": "complete",
+      "reason": "전체 원문 미확보·미집계",
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 7
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 2,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 2
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 5,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 5
+        }
+      ],
+      "moments": [],
+      "wordCount": 5266,
+      "sha256": "4c40056ab7c7b2249569baa8d04a995dc44c5011fb745cc3952ddc3ceaf789b5",
+      "coverage": "전체 원문"
+    },
+    {
+      "id": "eu-puig-20260218",
+      "company": "Puig",
+      "date": "2026-02-18",
+      "title": "H2 2025 실적 컨퍼런스콜",
+      "type": "earnings",
+      "source": "공개 전사본 · StockAnalysis",
+      "url": "https://stockanalysis.com/quote/bme/PUIG/transcripts/408542-h2-2025/",
+      "dateSource": "https://stockanalysis.com/quote/bme/PUIG/transcripts/408542-h2-2025/",
+      "status": "complete",
+      "reason": "전체 원문 미확보·미집계",
+      "counts": {
+        "direct": 0,
+        "brands": 0,
+        "general": 20
+      },
+      "terms": [
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 10,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 10
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 9,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 9
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 1,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 1
+        }
+      ],
+      "moments": [],
+      "wordCount": 7623,
+      "sha256": "dc0b864e10da69077cad8c491d13b618f5f86975944548b33f5d2f2175c15428",
+      "coverage": "전체 원문"
+    },
+    {
+      "id": "eu-puig-20260428",
+      "company": "Puig",
+      "date": "2026-04-28",
+      "title": "Q1 2026 실적 컨퍼런스콜",
+      "type": "earnings",
+      "source": "공개 전사본 · StockAnalysis",
+      "url": "https://stockanalysis.com/quote/bme/PUIG/transcripts/652358-q1-2026-tu/",
+      "dateSource": "https://stockanalysis.com/quote/bme/PUIG/transcripts/652358-q1-2026-tu/",
+      "status": "complete",
+      "reason": "전체 원문 미확보·미집계",
+      "counts": {
+        "direct": 2,
+        "brands": 0,
+        "general": 15
+      },
+      "terms": [
+        {
+          "term": "한국 관련",
+          "category": "direct",
+          "count": 2,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 2
+        },
+        {
+          "term": "beauty",
+          "category": "general",
+          "count": 10,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 10
+        },
+        {
+          "term": "skincare",
+          "category": "general",
+          "count": 4,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 4
+        },
+        {
+          "term": "cosmetics",
+          "category": "general",
+          "count": 1,
+          "prepared": 0,
+          "qna": 0,
+          "unknown": 1
+        }
+      ],
+      "moments": [
+        {
+          "term": "한국 관련",
+          "category": "direct",
+          "count": 1,
+          "section": "unknown",
+          "seconds": null,
+          "line": 45
+        },
+        {
+          "term": "한국 관련",
+          "category": "direct",
+          "count": 1,
+          "section": "unknown",
+          "seconds": null,
+          "line": 54
+        }
+      ],
+      "wordCount": 5429,
+      "sha256": "92940b53670feddcaeede2ac714c172416b12b017575daaa1eb626b99e681aaa",
+      "coverage": "전체 원문"
     }
   ]
 }
