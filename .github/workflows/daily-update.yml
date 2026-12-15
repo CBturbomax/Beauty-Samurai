@@ -1,0 +1,67 @@
+name: 뷰티사무라이 매일 갱신
+
+on:
+  schedule:
+    - cron: '30 22 * * *'   # 매일 07:30 KST — 관세청 수출입(새 달·정정치), ODM 별도 손익
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'run = 갱신 · check = 바뀔 것만 보기 · probe = 응답 모양만 보기'
+        type: choice
+        options: [run, check, probe]
+        default: run
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: tracker-build-main
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 관세청 수출입 (tradedata.go.kr)
+        id: trade
+        continue-on-error: true
+        run: |
+          flag=""; [ "${{ inputs.mode }}" = "check" ] && flag="--check"; [ "${{ inputs.mode }}" = "probe" ] && flag="--probe"
+          python3 scripts/update_trade_customs.py $flag
+      - name: ODM 별도 손익
+        id: fin
+        if: hashFiles('scripts/update_financials.py') != ''
+        continue-on-error: true
+        run: |
+          flag=""; [ "${{ inputs.mode }}" = "check" ] && flag="--check"; [ "${{ inputs.mode }}" = "probe" ] && flag="--probe"
+          python3 scripts/update_financials.py $flag
+      - name: 검사
+        if: inputs.mode == '' || inputs.mode == 'run'
+        run: |
+          python3 scripts/validate-update.py
+          node scripts/test-trade-series.mjs
+      - name: 올리고 사이트 다시 만들기
+        if: inputs.mode == '' || inputs.mode == 'run'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain -- data)" ]; then echo "바뀐 것 없음"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git commit -m "뷰티사무라이 매일 갱신 $(date -u -d '+9 hours' +%F)"
+          git push
+          gh workflow run build-tracker.yml --ref main
+      - name: 실패 알림
+        if: steps.trade.outcome == 'failure' || steps.fin.outcome == 'failure'
+        run: |
+          echo "::error::갱신 일부 실패 — trade=${{ steps.trade.outcome }} fin=${{ steps.fin.outcome }}"
+          exit 1
