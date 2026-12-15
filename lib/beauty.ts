@@ -23,7 +23,9 @@ export function regionSeries(field='exp',mode='8권역'){const r:Record<string,S
 export function rangeSlice<T>(a:T[],range:string,perYear:number){return range==='전체'?a:a.slice(-(range==='24개월'?2:Number(range[0]))*perYear);}
 /* Source switches: 2024-10 legacy customs -> Samsung/TRASS, 2026-11 Samsung -> customs ledger. YoY across a switch uses only same-source pairs. */
 export const yoyBases:string[]=[trade.meta.regionalBasisStart,customsYoy.basisStart];
-export function legacyYoySeries(group:'regional'|'categories'):Record<string,Series>{const archives:any[]=[legacyYoy,customsYoy];const keys=Array.from(new Set(archives.flatMap(a=>Object.keys(a[group]??{}))));return Object.fromEntries(keys.map(k=>[k,months.map(m=>{for(const a of archives){const v=a[group]?.[k]?.[a.months.indexOf(m)];if(v!=null)return v;}return null;})]));}
+/* From the customs switch on, the live trade.json series is itself the customs ledger, so the current month comes straight from it and only the prior-year month comes from the archive: a new month gets its YoY with no archive edit. */
+function liveCustoms(group:'regional'|'categories',k:string,i:number):number|null{if(k==='전체')return trade.national.exp?.[i]??null;return (group==='regional'?trade.regional?.exp?.[k]?.[i]:trade.national.cat?.[k]?.[i])??null;}
+export function legacyYoySeries(group:'regional'|'categories'):Record<string,Series>{const archives:any[]=[legacyYoy,customsYoy];const keys=Array.from(new Set(archives.flatMap(a=>Object.keys(a[group]??{}))));return Object.fromEntries(keys.map(k=>[k,months.map((m,i)=>{for(const a of archives){const v=a[group]?.[k]?.[a.months.indexOf(m)];if(v!=null)return v;}return m>=customsYoy.basisStart?liveCustoms(group,k,i):null;})]));}
 export function toRows(series:Record<string,(number|null)[]>,period='월',range='전체',growth=false,basisStart?:string|string[],comparisonArchive?:Record<string,Series>):Row[]{
  const keys=Object.keys(series);let rows:Row[];
  if(period==='분기'){

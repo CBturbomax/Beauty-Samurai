@@ -45,7 +45,13 @@ assert.equal(toRows(regional,'월').at(-1).x,'26년 11월');
 // Source switch at 2026-11: only same-ledger pairs (customs 2025-11 vs 2026-11); no customs-vs-Samsung YoY.
 const bases=exports.yoyBases;assert.equal(JSON.stringify(bases),'["202410","202611"]');
 const bridged=toRows({...regional,전체:total},'월','전체',true,bases,exports.legacyYoySeries('regional'));
-assert.equal(Math.round(bridged.at(-1).전체*10)/10,52.9);assert.equal(bridged.at(-1).북미,null);
+assert.equal(Math.round(bridged.at(-1).전체*10)/10,52.9);
+// 2025-11 regions re-summed from the customs ledger with the same country map, so every November region has a same-ledger YoY.
+for(const r of trade.meta.regions)assert.notEqual(bridged.at(-1)[r],null,r);
+assert.equal(Math.round(bridged.at(-1).북미*10)/10,94.1);assert.equal(Math.round(bridged.at(-1).유럽*10)/10,99.5);
+// The archive's 2026-11 regions must equal the live ledger values (same sums), so later months can read the current month live.
+const cy=read('trade-yoy-customs');for(const r of trade.meta.regions)assert.equal(cy.regional[r][cy.months.indexOf('202611')],trade.regional.exp[r][nov],r);
+for(const m of ['202510','202511','202512','202601','202602','202603','202604','202605','202606','202607','202608','202609','202610'])for(const r of [...trade.meta.regions,'전체'])assert.notEqual(cy.regional[r][cy.months.indexOf(m)],undefined,`${r} ${m}`);
 assert.notEqual(bridged.find(r=>r.x==='26년 10월').북미,null);
 const catBridged=toRows({...trade.national.cat,전체:total},'월','전체',true,bases,exports.legacyYoySeries('categories'));
 for(const k of ['기초','색조','기타'])assert.notEqual(catBridged.at(-1)[k],null);
