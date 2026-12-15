@@ -1,6 +1,6 @@
 import legacyYoy from '@/data/trade-yoy-legacy.json';
 import customsYoy from '@/data/trade-yoy-customs.json'
-import customsEurope from '@/data/trade-customs-europe.json';
+import customsCountries from '@/data/trade-customs-countries.json';
 import tradeData from '@/data/trade.json';
 import financialData from '@/data/financials.json';
 import callData from '@/data/calls.json';
@@ -48,18 +48,14 @@ export function quarter(date:string){return `${Math.ceil(Number(date.slice(5,7))
 
 /* European majors on one source only: trade.json is the customs ledger up to 2024-09 and from 2026-11, the archive holds the customs
    ledger for the Samsung months in between. YoY is then a plain same-source comparison. Top 8 by the latest 12 months, top 5 shown. */
-export function europeMajors(){const eu:any=customsEurope
-const series:Record<string,Series>={}
-const sizes:[string,number][]=[]
-for(const code of Object.keys(eu.countries)){const c=trade.countries.find((c:any)=>c.code===code)
-if(!c)continue
-const s=months.map((m,i)=>{const j=eu.months.indexOf(m)
-if(j>=0)return eu.countries[code][j]
-return m<eu.months[0]||m>=customsYoy.basisStart?c.exp[i]??null:null})
-series[c.ko]=s
-const end=latestIndex(s)+1
-sizes.push([c.ko,completeSum(s.slice(end-12,end))??0])}
-sizes.sort((a,b)=>b[1]-a[1])
-const ordered=Object.fromEntries(sizes.map(([k])=>[k,series[k]]))
-return {series:ordered,hidden:sizes.slice(5).map(([k])=>k)}
+/* A country's export from the customs ledger only: trade.json holds Samsung provisional country values for 2024-10~2026-10,
+   so those months come from data/trade-customs-countries.json (null where the ledger file has no such country). Everything else in trade.json is already customs. */
+export function customsCountry(code:string):Series{const cc:any=customsCountries;const c=trade.countries.find((c:any)=>c.code===code);const v=cc.countries[code];return months.map((m,i)=>{const j=cc.months.indexOf(m);if(j>=0)return v?.[j]??null;return m<cc.months[0]||m>=customsYoy.basisStart?c?.exp[i]??null:null;});}
+/* Customs-only "rest of the region" (region total − the named countries), for YoY across the Samsung months: region totals 2025-10~ come from the customs YoY archive. */
+export function customsRest(region:string,codes:string[]):Series{const ar:any=customsYoy;const tops=months.map((_,i)=>completeSum(codes.map(c=>customsCountry(c)[i])));const live=regionSeries('exp')[region]??[];return months.map((m,i)=>{const j=ar.months.indexOf(m);const total=j>=0?ar.regional?.[region]?.[j]??null:m<trade.meta.regionalBasisStart||m>=ar.basisStart?live[i]??null:null;const t=tops[i];return total==null||t==null||total-t<0?null:total-t;});}
+const EUROPE=['GB','RU','NL','PL','FR','DE','TR','EE'];
+export function europeMajors(){const series:Record<string,Series>={};const sizes:[string,number][]=[];
+for(const code of EUROPE){const c=trade.countries.find((c:any)=>c.code===code);if(!c)continue;const s=customsCountry(code);series[c.ko]=s;const end=latestIndex(s)+1;sizes.push([c.ko,completeSum(s.slice(end-12,end))??0]);}
+sizes.sort((a,b)=>b[1]-a[1]);
+return {series:Object.fromEntries(sizes.map(([k])=>[k,series[k]])),hidden:sizes.slice(5).map(([k])=>k)};
 }
