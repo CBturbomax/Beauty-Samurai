@@ -19,7 +19,7 @@ function niceTicks(lo:number,hi:number){if(lo===hi){hi=lo+1;}const raw=(hi-lo)/4
 function allKey(x:string):number|null{let r=/^(\d+)년 (\d+)월$/.exec(x);if(r)return +r[1]*12+(+r[2]-1);r=/^(\d)Q(\d+)$/.exec(x);if(r)return +r[2]*12+(+r[1]*3-1);return null;}
 
 export type Link={win:[string,string]|null;set:(w:[string,string]|null)=>void;hist:[string,string][];hidden?:string[];setHidden?:Dispatch<SetStateAction<string[]>>};
-type Props={rows:Row[];keys:string[];kind?:string;unit?:string;stack?:boolean;labels?:boolean;initialHidden?:string[];initialCount?:number;link?:Link;legend?:boolean;table?:string};
+type Props={rows:Row[];keys:string[];kind?:string;unit?:string;stack?:boolean;labels?:boolean;initialHidden?:string[];initialCount?:number;link?:Link;legend?:boolean;legendKeys?:string[];table?:string};
 
 /* Tables are not drawn under their charts: each chart hands its table to the nearest TableDock, which lists them all
    below the charts, in page order, so an amount chart and its YoY chart sit right next to each other. */
@@ -32,7 +32,7 @@ export function TableDock({children}:{children:ReactNode}){
   return <DockCtx.Provider value={reg}>{children}{items.length>0&&<div className="dock"><div className="section-line dock-head"><h2>시계열 표</h2></div>{items.map(([id,d])=><SeriesTable key={id} {...d}/>)}</div>}</DockCtx.Provider>;
 }
 
-export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialHidden=[],initialCount,link,legend=true,table}:Props){
+export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialHidden=[],initialCount,link,legend=true,legendKeys,table}:Props){
   /* A newest period with no value for any series of this chart is not drawn. */
   let shown=allRows.length;while(shown>1&&keys.every(k=>allRows[shown-1][k]==null))shown--;
   const rows=shown===allRows.length?allRows:allRows.slice(0,shown);
@@ -61,7 +61,7 @@ export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialH
   /* every period gets its own label; when they don't fit side by side they stand upright and the chart grows downward */
   const step0=PW/Math.max(view.length,1);
   const horiz=view.every(r=>textW(r.x,AX)+8<=step0);
-  const xFs=horiz?AX:Math.max(9,Math.min(AX,step0*.92));
+  const xFs=horiz?AX:Math.max(9,Math.min(AX,step0*.96));
   const B=horiz?44:Math.ceil(Math.max(0,...view.map(r=>textW(r.x,xFs))))+20,H=T+PH+B,BASE=H-B;
 
   const dock=useContext(DockCtx),panelTitle=useContext(PanelTitle),tableTitle=table??panelTitle,id=useId();
@@ -139,7 +139,7 @@ export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialH
       </svg>
       {hv!=null&&<div className="es-tip" style={tipRight?{left:`${(cx(hv)+step/2+8)/VW*100}%`}:{right:`${(VW-cx(hv)+step/2+8)/VW*100}%`}}><div className="es-tip-x">{view[hv].x}</div>{visible.filter(k=>view[hv][k]!=null).sort((a,b)=>view[hv][b]-view[hv][a]).map(k=><div key={k} className="es-tip-r"><span><i style={{background:color(k,keys.indexOf(k))}}/>{k}</span><b>{f(view[hv][k])}</b></div>)}{stacked&&stacks[hv].total!=null&&<div className="es-tip-r es-tip-t"><span>합계</span><b>{f(stacks[hv].total)}</b></div>}</div>}
     </div>
-    {legend&&<div className="legend" aria-label="차트 항목 표시">{keys.map((k,i)=><button key={k} aria-pressed={!hidden.includes(k)} onClick={()=>toggle(k)}><i style={{background:color(k,i)}}/>{k}</button>)}</div>}
+    {legend&&<div className="legend" aria-label="차트 항목 표시">{(legendKeys??keys).map((k,i)=><button key={k} aria-pressed={!hidden.includes(k)} onClick={()=>toggle(k)}><i style={{background:color(k,i)}}/>{k}</button>)}</div>}
   </>;
 }
 
