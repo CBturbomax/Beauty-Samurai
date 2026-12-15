@@ -1,5 +1,6 @@
 import legacyYoy from '@/data/trade-yoy-legacy.json';
-import customsYoy from '@/data/trade-yoy-customs.json';
+import customsYoy from '@/data/trade-yoy-customs.json'
+import customsEurope from '@/data/trade-customs-europe.json';
 import tradeData from '@/data/trade.json';
 import financialData from '@/data/financials.json';
 import callData from '@/data/calls.json';
@@ -44,3 +45,21 @@ export function toRows(series:Record<string,(number|null)[]>,period='월',range=
 }
 export function rolling(a:Series,window:number):Series{return a.map((_,i)=>i<window-1?null:completeSum(a.slice(i-window+1,i+1)));}
 export function quarter(date:string){return `${Math.ceil(Number(date.slice(5,7))/3)}Q${date.slice(2,4)}`;}
+
+/* European majors on one source only: trade.json is the customs ledger up to 2024-09 and from 2026-11, the archive holds the customs
+   ledger for the Samsung months in between. YoY is then a plain same-source comparison. Top 8 by the latest 12 months, top 5 shown. */
+export function europeMajors(){const eu:any=customsEurope
+const series:Record<string,Series>={}
+const sizes:[string,number][]=[]
+for(const code of Object.keys(eu.countries)){const c=trade.countries.find((c:any)=>c.code===code)
+if(!c)continue
+const s=months.map((m,i)=>{const j=eu.months.indexOf(m)
+if(j>=0)return eu.countries[code][j]
+return m<eu.months[0]||m>=customsYoy.basisStart?c.exp[i]??null:null})
+series[c.ko]=s
+const end=latestIndex(s)+1
+sizes.push([c.ko,completeSum(s.slice(end-12,end))??0])}
+sizes.sort((a,b)=>b[1]-a[1])
+const ordered=Object.fromEntries(sizes.map(([k])=>[k,series[k]]))
+return {series:ordered,hidden:sizes.slice(5).map(([k])=>k)}
+}
