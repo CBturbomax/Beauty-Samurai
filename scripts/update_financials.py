@@ -35,7 +35,10 @@ def cells(tr):
 def quarter_table(page):
     """'divSonikQ' 블록(분기 손익계산서)의 머리글 분기와 매출액·영업이익 줄 → {분기: {항목: 억원}}"""
     m = re.search(r'id="divSonikQ".*?<table.*?</table>', page, re.S)
-    if not m: raise RuntimeError("분기 손익 표 없음")
+    if not m:
+        ids = re.findall(r'id="(div[A-Za-z]+)"', page)[:20]
+        title = re.search(r"<title>(.*?)</title>", page, re.S)
+        raise RuntimeError("분기 손익 표 없음 — 쪽 길이 %d, 제목 %r, div %s, 앞부분 %r" % (len(page), title and title.group(1).strip()[:80], ids, page[:300]))
     t = m.group(0)
     trs = re.findall(r"<tr[^>]*>.*?</tr>", t, re.S)
     head = cells(trs[0])
