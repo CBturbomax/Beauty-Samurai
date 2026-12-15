@@ -240,3 +240,4 @@ body{min-width:1060px}
 .es-vn.es-bare{stroke:none}
 .panel-block{min-width:0}.panel-block.full{grid-column:1/-1}
 .panel-outside{justify-content:flex-end;margin:0 0 8px}
+.charts>.panel-block:first-child>.panel{border-top-color:#FFCB05}
