@@ -22,7 +22,7 @@ function niceTicks(lo:number,hi:number){if(lo===hi){hi=lo+1;}const raw=(hi-lo)/4
 function allKey(x:string):number|null{let r=/^(\d+)년 (\d+)월$/.exec(x);if(r)return +r[1]*12+(+r[2]-1);r=/^(\d)Q(\d+)$/.exec(x);if(r)return +r[2]*12+(+r[1]*3-1);return null;}
 
 export type Link={win:[string,string]|null;set:(w:[string,string]|null)=>void;hist:[string,string][];hidden?:string[];setHidden?:Dispatch<SetStateAction<string[]>>};
-type Props={rows:Row[];keys:string[];kind?:string;unit?:string;stack?:boolean;labels?:boolean;initialHidden?:string[];initialCount?:number;link?:Link;legend?:boolean;legendKeys?:string[];table?:string;plotH?:number;clip?:[number,number];fill?:boolean};
+type Props={rows:Row[];keys:string[];kind?:string;unit?:string;stack?:boolean;labels?:boolean;initialHidden?:string[];initialCount?:number;link?:Link;legend?:boolean;legendKeys?:string[];table?:string;plotH?:number;clip?:[number,number];fill?:boolean;slider?:boolean};
 
 /* Tables are not drawn under their charts: each chart hands its table to the nearest TableDock, which lists them all
    below the charts, in page order, so an amount chart and its YoY chart sit right next to each other. */
@@ -35,7 +35,7 @@ export function TableDock({children}:{children:ReactNode}){
   return <DockCtx.Provider value={reg}>{children}{items.length>0&&<div className="dock"><div className="section-line dock-head"><h2>시계열 표</h2></div>{items.map(([id,d])=><SeriesTable key={id} {...d}/>)}</div>}</DockCtx.Provider>;
 }
 
-export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialHidden=[],initialCount,link,legend=true,legendKeys,table,plotH,clip,fill=false}:Props){
+export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialHidden=[],initialCount,link,legend=true,legendKeys,table,plotH,clip,fill=false,slider=false}:Props){
   /* clip: lines only — a point outside the band sits on the band's edge, its number still shows the real value */
   const cl=(v:number)=>clip&&kind==='선'?Math.max(clip[0],Math.min(clip[1],v)):v;
   const PH=plotH??PH0;
@@ -51,6 +51,7 @@ export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialH
   const [hover,setHover]=useState<number|null>(null);
   const [drag,setDrag]=useState<[number,number]|null>(null);
   const svgRef=useRef<SVGSVGElement>(null);
+  const slideRef=useRef<{mode:'lo'|'hi'|'pan';x0:number;a:number;b:number}|null>(null);
   useEffect(()=>{setHover(null);},[n,rows[0]?.x,rows.at(-1)?.x]);
   const winLab=link?link.win:own;
   /* label window -> indices; a start before this chart's first row clamps to the start */
@@ -68,7 +69,7 @@ export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialH
   const step0=PW/Math.max(view.length,1);
   const horiz=view.every(r=>textW(r.x,AX)+8<=step0);
   const xFs=horiz?AX:Math.max(9,Math.min(12,step0*.85));
-  const B=horiz?40:Math.ceil(Math.max(0,...view.map(r=>textW(r.x,xFs))))+14,H=T+PH+B,BASE=H-B;
+  const B=horiz?40:Math.ceil(Math.max(0,...view.map(r=>textW(r.x,xFs))))+14,SL=slider&&n>1?46:0,H=T+PH+B+SL,BASE=T+PH;
 
   const dock=useContext(DockCtx),panelTitle=useContext(PanelTitle),tableTitle=table??panelTitle,id=useId();
   useEffect(()=>()=>dock?.(id,null),[dock,id]);
@@ -92,14 +93,14 @@ export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialH
   const monthly=/년 \d+월$/.test(view[0]?.x??'');
   const newYear=(x:string)=>monthly?/ 1월$/.test(x):/^1Q/.test(x);
 
-  const barW=fill&&stacked?Math.min(44,step*.94):Math.min(34,step*(stacked||visible.length<2?.72:.84));
+  const barW=fill&&stacked?Math.min(44,step*.92):Math.min(34,step*(stacked||visible.length<2?.72:.84));
   /* every point's number where it fits: newest period first, then back in time; above the point, else below, else skipped */
   const placed:[number,number,number][]=[];
   const hit=(x:number,yy:number,w:number)=>placed.some(q=>Math.abs(q[0]-x)<(q[2]+w)/2+2&&Math.abs(q[1]-yy)<FS+1);
   const labs:{x:number;y:number;t:string;c:string}[]=[];
   const put=(x:number,yy:number,v:number,c:string,downFirst=false,upOnly=false)=>{const t=f(v),w=textW(t,FS);const o=upOnly?[-FS*.85,-FS*1.95,-FS*3.05]:[-FS*.85,FS*1.35,-FS*1.95,FS*2.45];const cand=(downFirst&&!upOnly?[o[1],o[0],o[3],o[2]]:o).map(d=>yy+d).filter(t=>t>T-8&&t<BASE-4);const ty=cand.find(t=>!hit(x,t,w));if(ty==null||x-w/2<L-6)return;placed.push([x,ty,w]);labs.push({x,y:ty,t,c});};
   for(let i=last;i>=0;i--){
-    if(stacked){const s=stacks[i];if(s.total!=null)put(cx(i),y(s.up)-2,s.total,'#FFFFFF',false,true);continue;}
+    if(stacked){const s=stacks[i];if(s.total!=null){if(fill){const t=f(s.total);labs.push({x:cx(i),y:y(s.up)-FS*.85,t,c:'#FFFFFF',fit:Math.min(textW(t,FS),step-2)} as any);}else put(cx(i),y(s.up)-2,s.total,'#FFFFFF',false,true);}continue;}
     const col=visible.filter(k=>view[i][k]!=null).sort((a,b)=>view[i][b]-view[i][a]);
     col.forEach((k,j)=>{const v=view[i][k],c=color(k,keys.indexOf(k));if(kind==='선')put(cx(i),y(cl(v)),v,c,j===col.length-1&&col.length>1);else{const jj=visible.indexOf(k),w=barW/visible.length;put(cx(i)-barW/2+jj*w+w/2,y(Math.max(0,v)),v,c);}});
   }
@@ -131,7 +132,7 @@ export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialH
     <div className="es-chart" onMouseLeave={()=>setHover(null)}>
       <svg ref={svgRef} viewBox={`0 0 ${VW} ${H}`} role="img" aria-label={`${keys.join(', ')} 차트`}>
         {ticks.map(t=><g key={t}><line x1={L} x2={W-R} y1={y(t)} y2={y(t)} stroke={t===0?'#59636e':'#232d38'} strokeWidth={t===0?1.4:1}/><text x={L-9} y={y(t)+5} textAnchor="end" className="es-ytick">{number(t)}{pctUnit?'%':''}</text></g>)}
-        {view.map((r,i)=>i>0&&newYear(r.x)?<line key={'s'+i} x1={cx(i)-step/2} x2={cx(i)-step/2} y1={BASE+3} y2={H-2} stroke="rgba(255,255,255,.2)"/>:null)}
+        {view.map((r,i)=>i>0&&newYear(r.x)?<line key={'s'+i} x1={cx(i)-step/2} x2={cx(i)-step/2} y1={BASE+3} y2={BASE+B-2} stroke="rgba(255,255,255,.2)"/>:null)}
         {hv!=null&&<rect x={cx(hv)-step/2} y={T} width={step} height={PH} fill="rgba(255,203,5,.12)"/>}
         {drag&&drag[1]!==drag[0]&&<rect x={cx(Math.min(...drag))-step/2} y={T} width={step*(Math.abs(drag[1]-drag[0])+1)} height={PH} fill={drag[1]>drag[0]?'rgba(255,203,5,.16)':'rgba(91,155,213,.14)'}/>}
         {view.map((r,i)=>horiz?<text key={i} x={cx(i)} y={BASE+25} textAnchor="middle" className={i===last?'es-xlast':'es-xtick'} style={hv===i?{fill:'#FFCB05'}:undefined}>{r.x}</text>:<text key={i} x={cx(i)} y={BASE+9} dy=".35em" transform={`rotate(-90 ${cx(i).toFixed(1)} ${BASE+9})`} textAnchor="end" className={i===last?'es-xlast':'es-xtick'} style={{fontSize:xFs,fontWeight:i===last?800:500,...(hv===i?{fill:'#FFCB05'}:{})}}>{r.x}</text>)}
@@ -140,15 +141,28 @@ export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialH
             /* number inside each stacked piece: across if it fits, else upright, else none (Earning Samurai style) */
             const t=f(v),h=y(a)-y(b),mid=(y(a)+y(b))/2,st={fontWeight:700,fill:segInk(c),pointerEvents:'none',fontVariantNumeric:'tabular-nums'} as const;let fs=12,lab=null;
             /* fill: one upright size for the whole chart, shrinking only a piece that is too short, so every piece that can hold a number gets one */
-            if(fill){const t=textW(f(v),11)>w-1?f(v).replace(/,/g,''):f(v);let fz=13;while(fz>6.5&&(textW(t,fz)>w-1||h<fz+1))fz-=.5;return <g key={i}>{rect}{textW(t,fz)<=w-1&&h>=fz+1?<text x={cx(i)} y={mid+fz*.36} textAnchor="middle" style={{...st,fontSize:fz,fontWeight:800}}>{t}</text>:null}</g>;}
+            if(fill){const t=f(v),room=w-1.5;let fz=Math.min(13,h-2);while(fz>7&&textW(t,fz)*.58>room)fz-=.5;const nat=textW(t,fz),ok=fz>=7&&nat*.58<=room;return <g key={i}>{rect}{ok?<text x={cx(i)} y={mid+fz*.36} textAnchor="middle" {...(nat>room?{textLength:room,lengthAdjust:'spacingAndGlyphs'}:{})} style={{...st,fontSize:fz,fontWeight:800}}>{t}</text>:null}</g>;}
             while(fs>11&&(textW(t,fs)>w-1||h<fs+2))fs--;
             if(textW(t,fs)<=w-1&&h>=fs+2)lab=<text x={cx(i)} y={mid+fs*.36} textAnchor="middle" style={{...st,fontSize:fs}}>{t}</text>;
             else{let fv=Math.min(13,Math.floor(w-1));while(fv>9&&textW(t,fv)>h-3)fv--;if(fv>=9&&textW(t,fv)<=h-3)lab=<text transform={`translate(${(cx(i)+fv*.36).toFixed(1)} ${mid.toFixed(1)}) rotate(-90)`} textAnchor="middle" style={{...st,fontSize:fv}}>{t}</text>;}
             return <g key={i}>{rect}{lab}</g>})}</g>})}
         {kind==='선'&&visible.map(k=>{const c=color(k,keys.indexOf(k)),bold=['전체','3사 합산'].includes(k);return <g key={k}><path d={linePath(k)} fill="none" stroke={c} strokeWidth={bold?3.2:2.6} strokeLinejoin="round"/>{view.map((r,i)=>r[k]==null?null:<circle key={i} cx={cx(i)} cy={y(cl(r[k]))} r={hv===i?6:m<=40?3.6:2.4} fill={c}/>)}</g>})}
-        {labs.map((l,i)=><text key={i} x={l.x} y={l.y+FS*.36} textAnchor="middle" fill={l.c} className={stacked?'es-vn es-bare':'es-vn'}>{l.t}</text>)}
+        {labs.map((l:any,i)=><text key={i} x={l.x} y={l.y+FS*.36} textAnchor="middle" fill={l.c} className={stacked?'es-vn es-bare':'es-vn'} {...(l.fit&&l.fit<textW(l.t,FS)?{textLength:l.fit,lengthAdjust:'spacingAndGlyphs'}:{})}>{l.t}</text>)}
         {ends.map(e=><text key={e.k} x={W-R+8} y={e.y-(e.lines.length-1)*8.5+5} fill={e.c} className="es-end">{e.lines.map((s,i)=><tspan key={i} x={W-R+8} dy={i?17:0}>{s}</tspan>)}</text>)}
         {view.map((_,i)=><rect key={i} x={cx(i)-step/2} y={T} width={step} height={PH} fill="transparent" onMouseEnter={()=>setHover(i)} onPointerDown={()=>setHover(i)}/>)}
+        {SL>0&&(()=>{const N=n,tx=(i:number)=>L+(N<=1?0:i/(N-1))*PW,ty=BASE+B+18;const a=lo,b=hi;
+          const idx=(cx_:number)=>{const r=svgRef.current!.getBoundingClientRect();const x=(cx_-r.left)/r.width*VW;return Math.max(0,Math.min(N-1,Math.round((x-L)/PW*(N-1))));};
+          const start=(mode:'lo'|'hi'|'pan')=>(e:React.PointerEvent)=>{e.stopPropagation();e.preventDefault();(e.target as Element).setPointerCapture?.(e.pointerId);slideRef.current={mode,x0:idx(e.clientX),a,b};};
+          const move=(e:React.PointerEvent)=>{const d=slideRef.current;if(!d)return;const i=idx(e.clientX);let na=d.a,nb=d.b;if(d.mode==='lo')na=Math.min(i,d.b-1);else if(d.mode==='hi')nb=Math.max(i,d.a+1);else{const k=i-d.x0;na=Math.max(0,Math.min(N-1-(d.b-d.a),d.a+k));nb=na+(d.b-d.a);}na=Math.max(0,na);nb=Math.min(N-1,nb);setWin([rows[na].x,rows[nb].x]);};
+          const end=()=>{slideRef.current=null;};
+          const years=rows.map((r,i)=>[r.x,i] as [string,number]).filter(([x])=>/ 1월$|^1Q/.test(x));
+          return <g style={{touchAction:'none'}} onPointerMove={move} onPointerUp={end} onPointerCancel={end}>
+            <rect x={L} y={ty-4} width={PW} height={8} fill="#232d38"/>
+            {years.map(([x,i])=><g key={x}><line x1={tx(i)} x2={tx(i)} y1={ty-8} y2={ty+8} stroke="#3a4654"/><text x={tx(i)+3} y={ty+22} className="es-slide-yr">{(/^1Q/.test(x)?x.slice(2):x.slice(0,2))+'년'}</text></g>)}
+            <rect x={tx(a)} y={ty-6} width={Math.max(2,tx(b)-tx(a))} height={12} fill="rgba(255,203,5,.35)" style={{cursor:'grab'}} onPointerDown={start('pan')}/>
+            <rect className="es-handle" x={tx(a)-6} y={ty-12} width={12} height={24} fill="#FFCB05" style={{cursor:'ew-resize'}} onPointerDown={start('lo')}/>
+            <rect className="es-handle" x={tx(b)-6} y={ty-12} width={12} height={24} fill="#FFCB05" style={{cursor:'ew-resize'}} onPointerDown={start('hi')}/>
+          </g>;})()}
         {m>1&&<rect x={L} y={BASE} width={PW} height={B} fill="transparent" style={{cursor:'ew-resize',touchAction:'pan-y'}} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={()=>setDrag(null)} onDoubleClick={onDbl}/>}
       </svg>
       {hv!=null&&<div className="es-tip" style={tipRight?{left:`${(cx(hv)+step/2+8)/VW*100}%`}:{right:`${(VW-cx(hv)+step/2+8)/VW*100}%`}}><div className="es-tip-x">{view[hv].x}</div>{visible.filter(k=>view[hv][k]!=null).sort((a,b)=>view[hv][b]-view[hv][a]).map(k=><div key={k} className="es-tip-r"><span><i style={{background:color(k,keys.indexOf(k))}}/>{k}</span><b>{f(view[hv][k])}</b></div>)}{stacked&&stacks[hv].total!=null&&<div className="es-tip-r es-tip-t"><span>합계</span><b>{f(stacks[hv].total)}</b></div>}</div>}

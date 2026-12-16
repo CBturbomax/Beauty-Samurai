@@ -241,3 +241,6 @@ body{min-width:1060px}
 .panel-block{min-width:0}.panel-block.full{grid-column:1/-1}
 .panel-outside{justify-content:flex-end;margin:0 0 8px}
 .charts>.panel-block:first-child>.panel{border-top-color:#FFCB05}
+
+.es-slide-yr{font-size:13px;font-weight:700;fill:#8b98a5}
+.es-chart svg{user-select:none;-webkit-user-select:none}
