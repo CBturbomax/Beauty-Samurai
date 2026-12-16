@@ -19,6 +19,8 @@ const FS=14,AX=15;
 const lum=(c:string)=>{const m=/^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i.exec(c);if(!m)return .5;const [r,g,b]=[m[1],m[2],m[3]].map(h=>parseInt(h,16)/255);return .2126*r+.7152*g+.0722*b;};
 const segInk=(c:string)=>lum(c)>.45?'#0b0f14':'#ffffff';
 /* the piece's own colour, taken deep and dark: same hue as the bar, strong contrast on it */
+/* the piece's colour lifted a little toward white, so the number reads as that colour on top of it (with a dark outline, like the line labels) */
+const tint=(c:string,k=.3)=>{const m=/^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i.exec(c);if(!m)return '#ffffff';return '#'+[m[1],m[2],m[3]].map(h=>{const v=parseInt(h,16);return Math.round(v+(255-v)*k).toString(16).padStart(2,'0');}).join('');};
 const shade=(c:string,k=.3)=>{const m=/^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i.exec(c);if(!m)return '#0b0f14';return '#'+[m[1],m[2],m[3]].map(h=>Math.round(parseInt(h,16)*k).toString(16).padStart(2,'0')).join('');};
 const textW=(s:string,px:number)=>Array.from(s).reduce((w,c)=>w+(/[가-힣]/.test(c)?px:/[0-9]/.test(c)?px*.6:c===','||c==='.'?px*.3:px*.62),0);
 function niceTicks(lo:number,hi:number){if(lo===hi){hi=lo+1;}const raw=(hi-lo)/4,p=Math.pow(10,Math.floor(Math.log10(raw))),m=raw/p,step=(m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*p;const a=Math.floor(lo/step)*step,b=Math.ceil(hi/step)*step;const t:number[]=[];for(let v=a;v<=b+step/2;v+=step)t.push(Math.round(v*1e6)/1e6);return t;}
@@ -165,7 +167,7 @@ export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialH
             /* number inside each stacked piece: across if it fits, else upright, else none (Earning Samurai style) */
             const t=f(v),h=y(a)-y(b),mid=(y(a)+y(b))/2,st={fontWeight:700,fill:segInk(c),pointerEvents:'none',fontVariantNumeric:'tabular-nums'} as const;let fs=12,lab=null;
             /* fill: one upright size for the whole chart, shrinking only a piece that is too short, so every piece that can hold a number gets one */
-            if(fill){const t=f(v),ok=mw(t,segFz)<=w-3&&h>=segFz+1.5;return <g key={i}>{rect}{ok?<text x={cx(i)} y={mid+segFz*.36} textAnchor="middle" className="es-seg" style={{fontSize:segFz,fill:shade(c,.2)}}>{t}</text>:null}</g>;}
+            if(fill){const t=f(v);let fz=14.5;while(fz>9&&mw(t,fz)+3>w-1)fz-=.5;const ok=mw(t,fz)+3<=w-1&&h>=Math.min(fz,12)+2;return <g key={i}>{rect}{ok?<text x={(x+w/2).toFixed(2)} y={(mid+fz*.35).toFixed(2)} textAnchor="middle" className="es-seg" style={{fontSize:fz,fill:tint(c)}}>{t}</text>:null}</g>;}
             while(fs>11&&(textW(t,fs)>w-1||h<fs+2))fs--;
             if(textW(t,fs)<=w-1&&h>=fs+2)lab=<text x={cx(i)} y={mid+fs*.36} textAnchor="middle" style={{...st,fontSize:fs}}>{t}</text>;
             else{let fv=Math.min(13,Math.floor(w-1));while(fv>9&&textW(t,fv)>h-3)fv--;if(fv>=9&&textW(t,fv)<=h-3)lab=<text transform={`translate(${(cx(i)+fv*.36).toFixed(1)} ${mid.toFixed(1)}) rotate(-90)`} textAnchor="middle" style={{...st,fontSize:fv}}>{t}</text>;}
