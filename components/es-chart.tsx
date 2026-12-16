@@ -92,7 +92,7 @@ export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialH
   const monthly=/년 \d+월$/.test(view[0]?.x??'');
   const newYear=(x:string)=>monthly?/ 1월$/.test(x):/^1Q/.test(x);
 
-  const barW=fill&&stacked?Math.min(44,step*.9):Math.min(34,step*(stacked||visible.length<2?.72:.84));
+  const barW=fill&&stacked?Math.min(44,step*.94):Math.min(34,step*(stacked||visible.length<2?.72:.84));
   /* every point's number where it fits: newest period first, then back in time; above the point, else below, else skipped */
   const placed:[number,number,number][]=[];
   const hit=(x:number,yy:number,w:number)=>placed.some(q=>Math.abs(q[0]-x)<(q[2]+w)/2+2&&Math.abs(q[1]-yy)<FS+1);
@@ -140,7 +140,7 @@ export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialH
             /* number inside each stacked piece: across if it fits, else upright, else none (Earning Samurai style) */
             const t=f(v),h=y(a)-y(b),mid=(y(a)+y(b))/2,st={fontWeight:700,fill:segInk(c),pointerEvents:'none',fontVariantNumeric:'tabular-nums'} as const;let fs=12,lab=null;
             /* fill: one upright size for the whole chart, shrinking only a piece that is too short, so every piece that can hold a number gets one */
-            if(fill){const t=textW(f(v),11)>w-2?f(v).replace(/,/g,''):f(v);let fz=13;while(fz>8&&(textW(t,fz)>w-2||h<fz+1))fz--;return <g key={i}>{rect}{textW(t,fz)<=w-2&&h>=fz+1?<text x={cx(i)} y={mid+fz*.36} textAnchor="middle" style={{...st,fontSize:fz,fontWeight:800}}>{t}</text>:null}</g>;}
+            if(fill){const t=textW(f(v),11)>w-1?f(v).replace(/,/g,''):f(v);let fz=13;while(fz>6.5&&(textW(t,fz)>w-1||h<fz+1))fz-=.5;return <g key={i}>{rect}{textW(t,fz)<=w-1&&h>=fz+1?<text x={cx(i)} y={mid+fz*.36} textAnchor="middle" style={{...st,fontSize:fz,fontWeight:800}}>{t}</text>:null}</g>;}
             while(fs>11&&(textW(t,fs)>w-1||h<fs+2))fs--;
             if(textW(t,fs)<=w-1&&h>=fs+2)lab=<text x={cx(i)} y={mid+fs*.36} textAnchor="middle" style={{...st,fontSize:fs}}>{t}</text>;
             else{let fv=Math.min(13,Math.floor(w-1));while(fv>9&&textW(t,fv)>h-3)fv--;if(fv>=9&&textW(t,fv)<=h-3)lab=<text transform={`translate(${(cx(i)+fv*.36).toFixed(1)} ${mid.toFixed(1)}) rotate(-90)`} textAnchor="middle" style={{...st,fontSize:fv}}>{t}</text>;}
