@@ -7,7 +7,7 @@ import {number,Row} from '@/lib/beauty';
    An amount chart and its YoY chart can share one period through `link` (labels, so the YoY's later start still lines up). */
 
 export const palette=['#FFCB05','#5B9BD5','#ED7D31','#62B786','#B995D2','#4DC4B9','#D3AC55','#E78A87'];
-const named:Record<string,string>={'성형외과':'#5B9BD5','피부과':'#FFCB05','약국':'#ED7D31','중화권':'#FFCB05','아시아':'#ED7D31','북미':'#5B9BD5','유럽':'#62B786','기타 지역':'#8996A5','코스맥스':'#FFCB05','한국콜마':'#5B9BD5','한국콜마(이노엔 제외)':'#5B9BD5','코스메카코리아':'#ED7D31','3사 합산':'#FFFFFF','전체':'#FFFFFF','기초':'#FFCB05','색조':'#5B9BD5','기타':'#ED7D31','미국':'#5B9BD5','일본':'#B995D2','동남아시아':'#ED7D31','중화권외':'#5B9BD5','생산능력':'#5B9BD5','생산실적':'#ED7D31','가동률':'#FFCB05','영국':'#5B9BD5','러시아':'#ED7D31','네덜란드':'#FFCB05','폴란드':'#62B786','프랑스':'#B995D2','독일':'#4DC4B9','튀르키예':'#D3AC55','에스토니아':'#E78A87'};
+const named:Record<string,string>={'성형외과':'#5B9BD5','피부과':'#FFCB05','약국':'#ED7D31','중국':'#ED7D31','대만':'#62B786','싱가포르':'#4DC4B9','홍콩':'#D3AC55','태국':'#E78A87','중화권':'#FFCB05','아시아':'#ED7D31','북미':'#5B9BD5','유럽':'#62B786','기타 지역':'#8996A5','코스맥스':'#FFCB05','한국콜마':'#5B9BD5','한국콜마(이노엔 제외)':'#5B9BD5','코스메카코리아':'#ED7D31','3사 합산':'#FFFFFF','전체':'#FFFFFF','기초':'#FFCB05','색조':'#5B9BD5','기타':'#ED7D31','미국':'#5B9BD5','일본':'#B995D2','동남아시아':'#ED7D31','중화권외':'#5B9BD5','생산능력':'#5B9BD5','생산실적':'#ED7D31','가동률':'#FFCB05','영국':'#5B9BD5','러시아':'#ED7D31','네덜란드':'#FFCB05','폴란드':'#62B786','프랑스':'#B995D2','독일':'#4DC4B9','튀르키예':'#D3AC55','에스토니아':'#E78A87'};
 export const color=(k:string,i:number)=>named[k]||(k.startsWith('기타 ')?'#8996A5':palette[i%palette.length]);
 
 const W=880,L=62,R=14,EX=112,T=22,PH0=250;
@@ -22,7 +22,7 @@ function niceTicks(lo:number,hi:number){if(lo===hi){hi=lo+1;}const raw=(hi-lo)/4
 function allKey(x:string):number|null{let r=/^(\d+)년 (\d+)월$/.exec(x);if(r)return +r[1]*12+(+r[2]-1);r=/^(\d)Q(\d+)$/.exec(x);if(r)return +r[2]*12+(+r[1]*3-1);return null;}
 
 export type Link={win:[string,string]|null;set:(w:[string,string]|null)=>void;hist:[string,string][];hidden?:string[];setHidden?:Dispatch<SetStateAction<string[]>>};
-type Props={rows:Row[];keys:string[];kind?:string;unit?:string;stack?:boolean;labels?:boolean;initialHidden?:string[];initialCount?:number;link?:Link;legend?:boolean;legendKeys?:string[];table?:string;plotH?:number};
+type Props={rows:Row[];keys:string[];kind?:string;unit?:string;stack?:boolean;labels?:boolean;initialHidden?:string[];initialCount?:number;link?:Link;legend?:boolean;legendKeys?:string[];table?:string;plotH?:number;clip?:[number,number]};
 
 /* Tables are not drawn under their charts: each chart hands its table to the nearest TableDock, which lists them all
    below the charts, in page order, so an amount chart and its YoY chart sit right next to each other. */
@@ -35,7 +35,9 @@ export function TableDock({children}:{children:ReactNode}){
   return <DockCtx.Provider value={reg}>{children}{items.length>0&&<div className="dock"><div className="section-line dock-head"><h2>시계열 표</h2></div>{items.map(([id,d])=><SeriesTable key={id} {...d}/>)}</div>}</DockCtx.Provider>;
 }
 
-export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialHidden=[],initialCount,link,legend=true,legendKeys,table,plotH}:Props){
+export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialHidden=[],initialCount,link,legend=true,legendKeys,table,plotH,clip}:Props){
+  /* clip: lines only — a point outside the band sits on the band's edge, its number still shows the real value */
+  const cl=(v:number)=>clip&&kind==='선'?Math.max(clip[0],Math.min(clip[1],v)):v;
   const PH=plotH??PH0;
   /* A newest period with no value for any series of this chart is not drawn. */
   let shown=allRows.length;while(shown>1&&keys.every(k=>allRows[shown-1][k]==null))shown--;
@@ -76,13 +78,13 @@ export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialH
     const m=view.length,step=PW/Math.max(m,1),cx=(i:number)=>L+step*(i+.5);
     const stacks=view.map(r=>{let up=0,down=0;const seg:Record<string,[number,number]>={};for(const k of visible){const v=r[k];if(v==null)continue;if(v>=0){seg[k]=[up,up+v];up+=v}else{seg[k]=[down+v,down];down+=v}}return {seg,up,down,total:visible.some(k=>r[k]!=null)?visible.reduce((t,k)=>t+(r[k]??0),0):null};});
     let vals:number[]=[];
-    if(stacked)stacks.forEach(s=>{vals.push(s.up,s.down)});else view.forEach(r=>visible.forEach(k=>{if(r[k]!=null)vals.push(r[k])}));
+    if(stacked)stacks.forEach(s=>{vals.push(s.up,s.down)});else view.forEach(r=>visible.forEach(k=>{if(r[k]!=null)vals.push(cl(r[k]))}));
     if(!vals.length)vals=[0,1];
     let y0=Math.min(0,...vals),y1=Math.max(...vals);
     const ticks=niceTicks(y0,y1+(y1-y0)*.06);y0=ticks[0];y1=ticks.at(-1)!;
     const y=(v:number)=>T+(1-(v-y0)/(y1-y0||1))*PH;
     return {m,step,cx,stacks,ticks,y};
-  },[view,visible.join('|'),stacked]);
+  },[view,visible.join('|'),stacked,clip?.join()]);
   const {m,step,cx,stacks,ticks,y}=g;
   const last=m-1;
 
@@ -99,17 +101,17 @@ export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialH
   for(let i=last;i>=0;i--){
     if(stacked){const s=stacks[i];if(s.total!=null)put(cx(i),y(s.up)-2,s.total,'#FFFFFF',false,true);continue;}
     const col=visible.filter(k=>view[i][k]!=null).sort((a,b)=>view[i][b]-view[i][a]);
-    col.forEach((k,j)=>{const v=view[i][k],c=color(k,keys.indexOf(k));if(kind==='선')put(cx(i),y(v),v,c,j===col.length-1&&col.length>1);else{const jj=visible.indexOf(k),w=barW/visible.length;put(cx(i)-barW/2+jj*w+w/2,y(Math.max(0,v)),v,c);}});
+    col.forEach((k,j)=>{const v=view[i][k],c=color(k,keys.indexOf(k));if(kind==='선')put(cx(i),y(cl(v)),v,c,j===col.length-1&&col.length>1);else{const jj=visible.indexOf(k),w=barW/visible.length;put(cx(i)-barW/2+jj*w+w/2,y(Math.max(0,v)),v,c);}});
   }
   /* series names at the right end of each line (name only — the number is already on the last point) */
   const split=(k:string)=>textW(k,15)<=EX-8?[k]:k.includes('(')?[k.slice(0,k.indexOf('(')),k.slice(k.indexOf('('))]:k.includes(' ')?[k.slice(0,k.lastIndexOf(' ')),k.slice(k.lastIndexOf(' ')+1)]:[k];
-  const ends=(kind==='선'||stacked)?visible.map(k=>{let i=last;while(i>=0&&view[i]?.[k]==null)i--;if(i<0||i<last-2)return null;const s=stacks[i]?.seg[k];const yy=stacked&&s?y((s[0]+s[1])/2):y(view[i][k]);return {k,y:yy,c:color(k,keys.indexOf(k)),lines:split(k)};}).filter(Boolean) as {k:string;y:number;c:string;lines:string[]}[]:[];
+  const ends=(kind==='선'||stacked)?visible.map(k=>{let i=last;while(i>=0&&view[i]?.[k]==null)i--;if(i<0||i<last-2)return null;const s=stacks[i]?.seg[k];const yy=stacked&&s?y((s[0]+s[1])/2):y(cl(view[i][k]));return {k,y:yy,c:color(k,keys.indexOf(k)),lines:split(k)};}).filter(Boolean) as {k:string;y:number;c:string;lines:string[]}[]:[];
   ends.sort((a,b)=>a.y-b.y);
   const gap=(a:{lines:string[]},b:{lines:string[]})=>(a.lines.length+b.lines.length)*8.5+3;
   for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<gap(ends[i-1],ends[i]))ends[i].y=ends[i-1].y+gap(ends[i-1],ends[i]);
   if(ends.length){const e=ends.at(-1)!,over=e.y+e.lines.length*8.5-(BASE-2);if(over>0){e.y-=over;for(let i=ends.length-2;i>=0;i--)if(ends[i+1].y-ends[i].y<gap(ends[i],ends[i+1]))ends[i].y=ends[i+1].y-gap(ends[i],ends[i+1]);}}
 
-  const linePath=(k:string)=>{let d='',pen=false;view.forEach((r,i)=>{const v=r[k];if(v==null){pen=false;return}d+=`${pen?'L':'M'}${cx(i).toFixed(1)} ${y(v).toFixed(1)} `;pen=true;});return d;};
+  const linePath=(k:string)=>{let d='',pen=false;view.forEach((r,i)=>{const v=r[k];if(v==null){pen=false;return}d+=`${pen?'L':'M'}${cx(i).toFixed(1)} ${y(cl(v)).toFixed(1)} `;pen=true;});return d;};
   const areaPath=(k:string)=>{const pts=view.map((r,i)=>stacks[i].seg[k]?[i,stacks[i].seg[k]]:null).filter(Boolean) as [number,[number,number]][];if(!pts.length)return '';return 'M'+pts.map(([i,s])=>`${cx(i).toFixed(1)} ${y(s[1]).toFixed(1)}`).join(' L')+' L'+pts.slice().reverse().map(([i,s])=>`${cx(i).toFixed(1)} ${y(s[0]).toFixed(1)}`).join(' L')+' Z';};
 
   const hv=hover!=null&&hover<m?hover:null;
@@ -141,7 +143,7 @@ export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialH
             if(textW(t,fs)<=w-1&&h>=fs+2)lab=<text x={cx(i)} y={mid+fs*.36} textAnchor="middle" style={{...st,fontSize:fs}}>{t}</text>;
             else{let fv=Math.min(13,Math.floor(w-1));while(fv>9&&textW(t,fv)>h-3)fv--;if(fv>=9&&textW(t,fv)<=h-3)lab=<text transform={`translate(${(cx(i)+fv*.36).toFixed(1)} ${mid.toFixed(1)}) rotate(-90)`} textAnchor="middle" style={{...st,fontSize:fv}}>{t}</text>;}
             return <g key={i}>{rect}{lab}</g>})}</g>})}
-        {kind==='선'&&visible.map(k=>{const c=color(k,keys.indexOf(k)),bold=['전체','3사 합산'].includes(k);return <g key={k}><path d={linePath(k)} fill="none" stroke={c} strokeWidth={bold?3.2:2.6} strokeLinejoin="round"/>{view.map((r,i)=>r[k]==null?null:<circle key={i} cx={cx(i)} cy={y(r[k])} r={hv===i?6:m<=40?3.6:2.4} fill={c}/>)}</g>})}
+        {kind==='선'&&visible.map(k=>{const c=color(k,keys.indexOf(k)),bold=['전체','3사 합산'].includes(k);return <g key={k}><path d={linePath(k)} fill="none" stroke={c} strokeWidth={bold?3.2:2.6} strokeLinejoin="round"/>{view.map((r,i)=>r[k]==null?null:<circle key={i} cx={cx(i)} cy={y(cl(r[k]))} r={hv===i?6:m<=40?3.6:2.4} fill={c}/>)}</g>})}
         {labs.map((l,i)=><text key={i} x={l.x} y={l.y+FS*.36} textAnchor="middle" fill={l.c} className={stacked?'es-vn es-bare':'es-vn'}>{l.t}</text>)}
         {ends.map(e=><text key={e.k} x={W-R+8} y={e.y-(e.lines.length-1)*8.5+5} fill={e.c} className="es-end">{e.lines.map((s,i)=><tspan key={i} x={W-R+8} dy={i?17:0}>{s}</tspan>)}</text>)}
         {view.map((_,i)=><rect key={i} x={cx(i)-step/2} y={T} width={step} height={PH} fill="transparent" onMouseEnter={()=>setHover(i)} onPointerDown={()=>setHover(i)}/>)}
