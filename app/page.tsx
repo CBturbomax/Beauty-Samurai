@@ -85,7 +85,9 @@ function MedNations({period,range}:{period:string;range:string}){
  <Panel title="국가별 순위" unit="억원" full><div className="table-wrap" style={{maxHeight:"none"}}><Table><TableHeader><TableRow>{['국가',monthLabel(ms[L]),'YoY','최근 12개월','YoY','비중','피부과','성형외과','약국'].map((h,i)=><TableHead key={i}>{h}</TableHead>)}</TableRow></TableHeader><TableBody>{table.map((r,i)=><TableRow key={r.name}><TableCell><span className="rank">{r.name==='기타 국가'?'':i+1}</span><span className="country">{r.name}</span></TableCell><TableCell>{number(r.last)}</TableCell><TableCell className={(r.lastY??0)>=0?'up':'down'}>{pct(r.lastY)}</TableCell><TableCell className="bar-cell">{number(r.t12)}<div className="mini-bar"><span style={{width:`${r.t12/maxT*100}%`}}/></div></TableCell><TableCell className={(r.y12??0)>=0?'up':'down'}>{pct(r.y12)}</TableCell><TableCell>{number(r.share)}%</TableCell><TableCell>{number(r.skin)}%</TableCell><TableCell>{number(r.plas)}%</TableCell><TableCell>{number(r.ph)}%</TableCell></TableRow>)}</TableBody></Table></div><div className="panel-foot">최근 12개월 = {monthLabel(ms[L-11])} ~ {monthLabel(ms[L])} · 피부과·성형외과·약국은 그 나라 결제액 중 비중 · YoY 차트는 -50~300% 구간만 그리고 벗어난 달은 끝에 붙여 실제 값 표기</div></Panel>
  </>;
 }
-function MedicalView({range,setRange}:{range:string;setRange:(s:string)=>void}){
+function MedicalView(_p:{range:string;setRange:(s:string)=>void}){
+ /* 막대 안 숫자를 가로로 다 넣으려고 이 탭은 기본 24개월 */
+ const [range,setRange]=useState('24개월');
  const [period,setPeriod]=useState('월');const [win,setWin]=useState<[string,string]|null>(null);const hist=useRef<[string,string][]>([]);const [hidden,setHidden]=useState<string[]>([]);
  useEffect(()=>{setWin(null);hist.current.length=0;},[period]);const link:Link={win,set:setWin,hist:hist.current,hidden,setHidden};
  const lag=period==='분기'?4:12;
