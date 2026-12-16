@@ -22,7 +22,7 @@ function niceTicks(lo:number,hi:number){if(lo===hi){hi=lo+1;}const raw=(hi-lo)/4
 function allKey(x:string):number|null{let r=/^(\d+)년 (\d+)월$/.exec(x);if(r)return +r[1]*12+(+r[2]-1);r=/^(\d)Q(\d+)$/.exec(x);if(r)return +r[2]*12+(+r[1]*3-1);return null;}
 
 export type Link={win:[string,string]|null;set:(w:[string,string]|null)=>void;hist:[string,string][];hidden?:string[];setHidden?:Dispatch<SetStateAction<string[]>>};
-type Props={rows:Row[];keys:string[];kind?:string;unit?:string;stack?:boolean;labels?:boolean;initialHidden?:string[];initialCount?:number;link?:Link;legend?:boolean;legendKeys?:string[];table?:string;plotH?:number;clip?:[number,number];fill?:boolean;slider?:boolean};
+type Props={rows:Row[];keys:string[];kind?:string;unit?:string;stack?:boolean;labels?:boolean;initialHidden?:string[];initialCount?:number;link?:Link;legend?:boolean;legendKeys?:string[];table?:string;plotH?:number;clip?:[number,number];fill?:boolean;slider?:boolean;tiers?:boolean};
 
 /* Tables are not drawn under their charts: each chart hands its table to the nearest TableDock, which lists them all
    below the charts, in page order, so an amount chart and its YoY chart sit right next to each other. */
@@ -35,7 +35,7 @@ export function TableDock({children}:{children:ReactNode}){
   return <DockCtx.Provider value={reg}>{children}{items.length>0&&<div className="dock"><div className="section-line dock-head"><h2>시계열 표</h2></div>{items.map(([id,d])=><SeriesTable key={id} {...d}/>)}</div>}</DockCtx.Provider>;
 }
 
-export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialHidden=[],initialCount,link,legend=true,legendKeys,table,plotH,clip,fill=false,slider=false}:Props){
+export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialHidden=[],initialCount,link,legend=true,legendKeys,table,plotH,clip,fill=false,slider=false,tiers=false}:Props){
   /* clip: lines only — a point outside the band sits on the band's edge, its number still shows the real value */
   const cl=(v:number)=>clip&&kind==='선'?Math.max(clip[0],Math.min(clip[1],v)):v;
   const PH=plotH??PH0;
@@ -69,7 +69,8 @@ export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialH
   const step0=PW/Math.max(view.length,1);
   const horiz=view.every(r=>textW(r.x,AX)+8<=step0);
   const xFs=horiz?AX:Math.max(9,Math.min(12,step0*.85));
-  const B=horiz?40:Math.ceil(Math.max(0,...view.map(r=>textW(r.x,xFs))))+14,SL=slider&&n>1?46:0,H=T+PH+B+SL,BASE=T+PH;
+  const tierInfo=tiers?view.map(r=>{let m=/^(\d+)년 (\d+)월$/.exec(r.x);if(m)return {top:String(+m[2]),yr:'20'+m[1]};m=/^(\d)Q(\d+)$/.exec(r.x);return m?{top:m[1]+'Q',yr:'20'+m[2]}:{top:r.x,yr:''};}):null;
+  const B=tiers?52:horiz?40:Math.ceil(Math.max(0,...view.map(r=>textW(r.x,xFs))))+14,SL=slider&&n>1?46:0,H=T+PH+B+SL,BASE=T+PH;
 
   const dock=useContext(DockCtx),panelTitle=useContext(PanelTitle),tableTitle=table??panelTitle,id=useId();
   useEffect(()=>()=>dock?.(id,null),[dock,id]);
@@ -93,14 +94,14 @@ export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialH
   const monthly=/년 \d+월$/.test(view[0]?.x??'');
   const newYear=(x:string)=>monthly?/ 1월$/.test(x):/^1Q/.test(x);
 
-  const barW=fill&&stacked?Math.min(44,step*.92):Math.min(34,step*(stacked||visible.length<2?.72:.84));
+  const barW=fill&&stacked?Math.min(40,step*.8):Math.min(34,step*(stacked||visible.length<2?.72:.84));
   /* every point's number where it fits: newest period first, then back in time; above the point, else below, else skipped */
   const placed:[number,number,number][]=[];
   const hit=(x:number,yy:number,w:number)=>placed.some(q=>Math.abs(q[0]-x)<(q[2]+w)/2+2&&Math.abs(q[1]-yy)<FS+1);
   const labs:{x:number;y:number;t:string;c:string}[]=[];
   const put=(x:number,yy:number,v:number,c:string,downFirst=false,upOnly=false)=>{const t=f(v),w=textW(t,FS);const o=upOnly?[-FS*.85,-FS*1.95,-FS*3.05]:[-FS*.85,FS*1.35,-FS*1.95,FS*2.45];const cand=(downFirst&&!upOnly?[o[1],o[0],o[3],o[2]]:o).map(d=>yy+d).filter(t=>t>T-8&&t<BASE-4);const ty=cand.find(t=>!hit(x,t,w));if(ty==null||x-w/2<L-6)return;placed.push([x,ty,w]);labs.push({x,y:ty,t,c});};
   for(let i=last;i>=0;i--){
-    if(stacked){const s=stacks[i];if(s.total!=null){if(fill){const t=f(s.total);labs.push({x:cx(i),y:y(s.up)-FS*.85,t,c:'#FFFFFF',fit:Math.min(textW(t,FS),step-2)} as any);}else put(cx(i),y(s.up)-2,s.total,'#FFFFFF',false,true);}continue;}
+    if(stacked){const s=stacks[i];if(s.total!=null){if(fill){const t=f(s.total),k=Math.ceil((textW(t,FS)+4)/step);if(k<=1)labs.push({x:cx(i),y:y(s.up)-FS*.85,t,c:'#FFFFFF'} as any);else if(k<=3)labs.push({x:cx(i),y:y(s.up)-FS*.85-((last-i)%k)*FS*1.15,t,c:'#FFFFFF'} as any);else if((last-i)%k===0)labs.push({x:cx(i),y:y(s.up)-FS*.85,t,c:'#FFFFFF'} as any);}else put(cx(i),y(s.up)-2,s.total,'#FFFFFF',false,true);}continue;}
     const col=visible.filter(k=>view[i][k]!=null).sort((a,b)=>view[i][b]-view[i][a]);
     col.forEach((k,j)=>{const v=view[i][k],c=color(k,keys.indexOf(k));if(kind==='선')put(cx(i),y(cl(v)),v,c,j===col.length-1&&col.length>1);else{const jj=visible.indexOf(k),w=barW/visible.length;put(cx(i)-barW/2+jj*w+w/2,y(Math.max(0,v)),v,c);}});
   }
@@ -132,16 +133,19 @@ export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialH
     <div className="es-chart" onMouseLeave={()=>setHover(null)}>
       <svg ref={svgRef} viewBox={`0 0 ${VW} ${H}`} role="img" aria-label={`${keys.join(', ')} 차트`}>
         {ticks.map(t=><g key={t}><line x1={L} x2={W-R} y1={y(t)} y2={y(t)} stroke={t===0?'#59636e':'#232d38'} strokeWidth={t===0?1.4:1}/><text x={L-9} y={y(t)+5} textAnchor="end" className="es-ytick">{number(t)}{pctUnit?'%':''}</text></g>)}
-        {view.map((r,i)=>i>0&&newYear(r.x)?<line key={'s'+i} x1={cx(i)-step/2} x2={cx(i)-step/2} y1={BASE+3} y2={BASE+B-2} stroke="rgba(255,255,255,.2)"/>:null)}
+        {!tierInfo&&view.map((r,i)=>i>0&&newYear(r.x)?<line key={'s'+i} x1={cx(i)-step/2} x2={cx(i)-step/2} y1={BASE+3} y2={BASE+B-2} stroke="rgba(255,255,255,.2)"/>:null)}
         {hv!=null&&<rect x={cx(hv)-step/2} y={T} width={step} height={PH} fill="rgba(255,203,5,.12)"/>}
         {drag&&drag[1]!==drag[0]&&<rect x={cx(Math.min(...drag))-step/2} y={T} width={step*(Math.abs(drag[1]-drag[0])+1)} height={PH} fill={drag[1]>drag[0]?'rgba(255,203,5,.16)':'rgba(91,155,213,.14)'}/>}
-        {view.map((r,i)=>horiz?<text key={i} x={cx(i)} y={BASE+25} textAnchor="middle" className={i===last?'es-xlast':'es-xtick'} style={hv===i?{fill:'#FFCB05'}:undefined}>{r.x}</text>:<text key={i} x={cx(i)} y={BASE+9} dy=".35em" transform={`rotate(-90 ${cx(i).toFixed(1)} ${BASE+9})`} textAnchor="end" className={i===last?'es-xlast':'es-xtick'} style={{fontSize:xFs,fontWeight:i===last?800:500,...(hv===i?{fill:'#FFCB05'}:{})}}>{r.x}</text>)}
+        {tierInfo&&(()=>{const every=step0>=17?1:step0>=9?3:12;const groups:{yr:string;a:number;b:number}[]=[];tierInfo.forEach((t,i)=>{const g=groups.at(-1);if(g&&g.yr===t.yr)g.b=i;else groups.push({yr:t.yr,a:i,b:i});});
+          return <g>{tierInfo.map((t,i)=>{const mo=+t.top||0;const show=hv===i||i===last||every===1||((mo&&(mo-1)%every===0)||(!mo&&every<12))&&last-i>=Math.min(every,3);return show?<text key={'m'+i} x={cx(i)} y={BASE+20} textAnchor="middle" className="es-tick-m" style={hv===i||i===last?{fill:hv===i?'#FFCB05':'#FFFFFF',fontWeight:800}:undefined}>{t.top}</text>:null;})}
+            {groups.map(g=>{const x1=cx(g.a)-step/2,x2=cx(g.b)+step/2,w=x2-x1;return <g key={g.yr+g.a}>{g.a>0&&<line x1={x1} x2={x1} y1={BASE+2} y2={BASE+B-4} stroke="rgba(255,255,255,.22)"/>}{w>=20&&<text x={(x1+x2)/2} y={BASE+44} textAnchor="middle" className="es-tick-y">{w>=46?g.yr:g.yr.slice(2)}</text>}</g>;})}</g>;})()}
+        {!tierInfo&&view.map((r,i)=>horiz?<text key={i} x={cx(i)} y={BASE+25} textAnchor="middle" className={i===last?'es-xlast':'es-xtick'} style={hv===i?{fill:'#FFCB05'}:undefined}>{r.x}</text>:<text key={i} x={cx(i)} y={BASE+9} dy=".35em" transform={`rotate(-90 ${cx(i).toFixed(1)} ${BASE+9})`} textAnchor="end" className={i===last?'es-xlast':'es-xtick'} style={{fontSize:xFs,fontWeight:i===last?800:500,...(hv===i?{fill:'#FFCB05'}:{})}}>{r.x}</text>)}
         {kind!=='선'&&visible.map(k=>{const c=color(k,keys.indexOf(k));if(kind==='면적'&&stacked)return <path key={k} d={areaPath(k)} fill={c} fillOpacity={.55} stroke={c} strokeWidth={1.6}/>;
-          return <g key={k}>{view.map((r,i)=>{const v=r[k];if(v==null)return null;let a:number,b:number,x:number,w=barW;if(stacked){[a,b]=stacks[i].seg[k];x=cx(i)-w/2}else{const j=visible.indexOf(k);w=barW/visible.length;x=cx(i)-barW/2+j*w;a=Math.min(0,v);b=Math.max(0,v)}const rect=<rect key={i} x={x} width={Math.max(w-.6,1)} y={y(b)} height={Math.max(y(a)-y(b),.5)} fill={c} fillOpacity={hv===i?1:.9} stroke="#161d25" strokeWidth={stacked?.8:0}/>;if(!stacked||kind!=='막대')return rect;
+          return <g key={k}>{view.map((r,i)=>{const v=r[k];if(v==null)return null;let a:number,b:number,x:number,w=barW;if(stacked){[a,b]=stacks[i].seg[k];x=cx(i)-w/2}else{const j=visible.indexOf(k);w=barW/visible.length;x=cx(i)-barW/2+j*w;a=Math.min(0,v);b=Math.max(0,v)}const rect=<rect key={i} x={x} width={Math.max(w-.6,1)} y={y(b)} height={Math.max(y(a)-y(b),.5)} fill={c} fillOpacity={hv===i?1:.9} stroke="#161d25" strokeWidth={stacked?(fill?1.6:.8):0}/>;if(!stacked||kind!=='막대')return rect;
             /* number inside each stacked piece: across if it fits, else upright, else none (Earning Samurai style) */
             const t=f(v),h=y(a)-y(b),mid=(y(a)+y(b))/2,st={fontWeight:700,fill:segInk(c),pointerEvents:'none',fontVariantNumeric:'tabular-nums'} as const;let fs=12,lab=null;
             /* fill: one upright size for the whole chart, shrinking only a piece that is too short, so every piece that can hold a number gets one */
-            if(fill){const t=f(v),room=w-1.5;let fz=Math.min(13,h-2);while(fz>7&&textW(t,fz)*.58>room)fz-=.5;const nat=textW(t,fz),ok=fz>=7&&nat*.58<=room;return <g key={i}>{rect}{ok?<text x={cx(i)} y={mid+fz*.36} textAnchor="middle" {...(nat>room?{textLength:room,lengthAdjust:'spacingAndGlyphs'}:{})} style={{...st,fontSize:fz,fontWeight:800}}>{t}</text>:null}</g>;}
+            if(fill){const room=w-4,fz=12.5;let t=f(v);if(textW(t,fz)>room)t=t.replace(/,/g,'');const ok=textW(t,fz)<=room&&h>=fz+4;return <g key={i}>{rect}{ok?<text x={cx(i)} y={mid+fz*.36} textAnchor="middle" className="es-seg" style={{fill:segInk(c),fontSize:fz}}>{t}</text>:null}</g>;}
             while(fs>11&&(textW(t,fs)>w-1||h<fs+2))fs--;
             if(textW(t,fs)<=w-1&&h>=fs+2)lab=<text x={cx(i)} y={mid+fs*.36} textAnchor="middle" style={{...st,fontSize:fs}}>{t}</text>;
             else{let fv=Math.min(13,Math.floor(w-1));while(fv>9&&textW(t,fv)>h-3)fv--;if(fv>=9&&textW(t,fv)<=h-3)lab=<text transform={`translate(${(cx(i)+fv*.36).toFixed(1)} ${mid.toFixed(1)}) rotate(-90)`} textAnchor="middle" style={{...st,fontSize:fv}}>{t}</text>;}
