@@ -21,6 +21,7 @@ Node.js 22 이상. npm ci, python scripts/validate-update.py, npm run build. Git
 - data/call-frequency.json: 확보 문서별 관련 표현의 실제 횟수. 자료 미확보와 언급 0회 구분.
 - data/call-evidence.json: 모든 집계 횟수와 연결된 위치·출처·짧은 영어 발췌·한글 번역·맥락 요약.
 - data/call-relevance-review.json: 구간별 화장품 관련성 검토 및 원문 해시.
+- data/medical.json: 백만원, 한국관광데이터랩 의료관광 진료과목별 외국인 카드 결제액(2019.01~). scripts/update_medical.py 가 매일 07:30 KST daily-update 에서 새 달·정정치 확인.
 - data/update-status.json: 실제 수집 확인 상태. 실패시 기존 검증값을 유지.
 
 신규 원문은 저장소 밖에 두고 scripts/count-call-mentions.py와 build-call-evidence.py의 --incremental 옵션으로 기존 문서를 보존하며 병합한다. 검토되지 않은 새 구간은 집계를 중단한다. 전문·비밀키는 커밋하지 않는다.
