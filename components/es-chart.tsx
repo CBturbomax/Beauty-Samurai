@@ -28,7 +28,7 @@ function niceTicks(lo:number,hi:number){if(lo===hi){hi=lo+1;}const raw=(hi-lo)/4
 function allKey(x:string):number|null{let r=/^(\d+)년 (\d+)월$/.exec(x);if(r)return +r[1]*12+(+r[2]-1);r=/^(\d)Q(\d+)$/.exec(x);if(r)return +r[2]*12+(+r[1]*3-1);return null;}
 
 export type Link={win:[string,string]|null;set:(w:[string,string]|null)=>void;hist:[string,string][];hidden?:string[];setHidden?:Dispatch<SetStateAction<string[]>>;hov?:string|null;setHov?:(x:string|null)=>void};
-type Props={rows:Row[];keys:string[];kind?:string;unit?:string;stack?:boolean;labels?:boolean;initialHidden?:string[];initialCount?:number;link?:Link;legend?:boolean;legendKeys?:string[];table?:string;plotH?:number;clip?:[number,number];fill?:boolean;slider?:boolean;tiers?:boolean;gesture?:boolean;compact?:boolean};
+type Props={rows:Row[];keys:string[];kind?:string;unit?:string;stack?:boolean;labels?:boolean;initialHidden?:string[];initialCount?:number;link?:Link;legend?:boolean;legendKeys?:string[];table?:string;plotH?:number;clip?:[number,number];fill?:boolean;slider?:boolean;tiers?:boolean;gesture?:boolean;compact?:boolean;pal?:Record<string,string>};
 
 /* Tables are not drawn under their charts: each chart hands its table to the nearest TableDock, which lists them all
    below the charts, in page order, so an amount chart and its YoY chart sit right next to each other. */
@@ -41,7 +41,8 @@ export function TableDock({children}:{children:ReactNode}){
   return <DockCtx.Provider value={reg}>{children}{items.length>0&&<div className="dock"><div className="section-line dock-head"><h2>시계열 표</h2></div>{items.map(([id,d])=><SeriesTable key={id} {...d}/>)}</div>}</DockCtx.Provider>;
 }
 
-export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialHidden=[],initialCount,link,legend=true,legendKeys,table,plotH,clip,fill=false,slider=false,tiers=false,gesture=false,compact=false}:Props){
+export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialHidden=[],initialCount,link,legend=true,legendKeys,table,plotH,clip,fill=false,slider=false,tiers=false,gesture=false,compact=false,pal}:Props){
+  const pcol=(k:string,i:number)=>pal?.[k]??color(k,i);
   /* compact: no names at the right end (legend below has them) — the bars get the width and the whole chart draws larger */
   const L=compact?50:L0,EX=compact?0:EX0,PW=W-L-R,VW=W+EX;
   const [,setFontTick]=useState(0);useEffect(()=>{(document as any).fonts?.ready?.then(()=>setFontTick(t=>t+1));},[]);
@@ -105,7 +106,7 @@ export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialH
   const monthly=/년 \d+월$/.test(view[0]?.x??'');
   const newYear=(x:string)=>monthly?/ 1월$/.test(x):/^1Q/.test(x);
 
-  const barW=fill&&stacked?Math.min(52,step*.96):Math.min(34,step*(stacked||visible.length<2?.72:.84));
+  const barW=fill&&stacked?Math.min(48,step*.8):Math.min(34,step*(stacked||visible.length<2?.72:.84));
   /* every point's number where it fits: newest period first, then back in time; above the point, else below, else skipped */
   /* one number size for every piece of the chart: the largest (14→11) at which every piece tall enough holds its number with room to spare */
   let segFz=14;if(fill&&stacked){const items:string[]=[];view.forEach((r,i)=>visible.forEach(k=>{const v=r[k],sg=stacks[i].seg[k];if(v==null||!sg)return;if(y(sg[0])-y(sg[1])>=17)items.push(f(v));}));while(segFz>11&&items.some(t=>mw(t,segFz)>barW-3&&mw(t,11)<=barW-3))segFz-=.5;}
@@ -114,13 +115,17 @@ export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialH
   const labs:{x:number;y:number;t:string;c:string}[]=[];
   const put=(x:number,yy:number,v:number,c:string,downFirst=false,upOnly=false)=>{const t=f(v),w=textW(t,FS);const o=upOnly?[-FS*.85,-FS*1.95,-FS*3.05]:[-FS*.85,FS*1.35,-FS*1.95,FS*2.45];const cand=(downFirst&&!upOnly?[o[1],o[0],o[3],o[2]]:o).map(d=>yy+d).filter(t=>t>T-8&&t<BASE-4);const ty=cand.find(t=>!hit(x,t,w));if(ty==null||x-w/2<L-6)return;placed.push([x,ty,w]);labs.push({x,y:ty,t,c});};
   for(let i=last;i>=0;i--){
-    if(stacked){const s=stacks[i];if(s.total!=null){put(cx(i),y(s.up)-2,s.total,'#FFFFFF',false,true);}continue;}
+    if(stacked){if(fill)continue;const s=stacks[i];if(s.total!=null)put(cx(i),y(s.up)-2,s.total,'#FFFFFF',false,true);continue;}
     const col=visible.filter(k=>view[i][k]!=null).sort((a,b)=>view[i][b]-view[i][a]);
-    col.forEach((k,j)=>{const v=view[i][k],c=color(k,keys.indexOf(k));if(kind==='선')put(cx(i),y(cl(v)),v,c,j===col.length-1&&col.length>1);else{const jj=visible.indexOf(k),w=barW/visible.length;put(cx(i)-barW/2+jj*w+w/2,y(Math.max(0,v)),v,c);}});
+    col.forEach((k,j)=>{const v=view[i][k],c=pcol(k,keys.indexOf(k));if(kind==='선')put(cx(i),y(cl(v)),v,c,j===col.length-1&&col.length>1);else{const jj=visible.indexOf(k),w=barW/visible.length;put(cx(i)-barW/2+jj*w+w/2,y(Math.max(0,v)),v,c);}});
   }
+  /* Earning Samurai totals: same size everywhere (longest fits two slots), white, no outline; a total that would sit on one already written goes up a line */
+  const totLabs:{x:number;y:number;t:string;fs:number}[]=[];
+  if(fill&&stacked){const tots=view.map((_,i)=>stacks[i].total!=null&&stacks[i].up>0?f(stacks[i].up):'');const ml=Math.max(1,...tots.map(t=>t.length));const TF=Math.max(11,Math.min(15,Math.floor(step*1.8/(ml*.6))));const boxes:[number,number,number][]=[];
+    tots.forEach((t,i)=>{if(!t)return;const w=mw(t,TF),x=cx(i);let yy=y(stacks[i].up)-6;for(let k=0;k<6&&boxes.some(q=>Math.abs(q[0]-x)<(q[2]+w)/2+2&&Math.abs(q[1]-yy)<TF+1);k++)yy-=TF+1;boxes.push([x,yy,w]);totLabs.push({x,y:yy,t,fs:TF});});}
   /* series names at the right end of each line (name only — the number is already on the last point) */
   const split=(k:string)=>textW(k,15)<=EX-8?[k]:k.includes('(')?[k.slice(0,k.indexOf('(')),k.slice(k.indexOf('('))]:k.includes(' ')?[k.slice(0,k.lastIndexOf(' ')),k.slice(k.lastIndexOf(' ')+1)]:[k];
-  const ends=EX>0&&(kind==='선'||stacked)?visible.map(k=>{let i=last;while(i>=0&&view[i]?.[k]==null)i--;if(i<0||i<last-2)return null;const s=stacks[i]?.seg[k];const yy=stacked&&s?y((s[0]+s[1])/2):y(cl(view[i][k]));return {k,y:yy,c:color(k,keys.indexOf(k)),lines:split(k)};}).filter(Boolean) as {k:string;y:number;c:string;lines:string[]}[]:[];
+  const ends=EX>0&&(kind==='선'||stacked)?visible.map(k=>{let i=last;while(i>=0&&view[i]?.[k]==null)i--;if(i<0||i<last-2)return null;const s=stacks[i]?.seg[k];const yy=stacked&&s?y((s[0]+s[1])/2):y(cl(view[i][k]));return {k,y:yy,c:pcol(k,keys.indexOf(k)),lines:split(k)};}).filter(Boolean) as {k:string;y:number;c:string;lines:string[]}[]:[];
   ends.sort((a,b)=>a.y-b.y);
   const gap=(a:{lines:string[]},b:{lines:string[]})=>(a.lines.length+b.lines.length)*8.5+3;
   for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<gap(ends[i-1],ends[i]))ends[i].y=ends[i-1].y+gap(ends[i-1],ends[i]);
@@ -162,30 +167,31 @@ export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialH
           return <g>{tierInfo.map((t,i)=>{const mo=+t.top||0;const show=hv===i||i===last||every===1||((mo&&(mo-1)%every===0)||(!mo&&every<12))&&last-i>=Math.min(every,3);return show?<text key={'m'+i} x={cx(i)} y={BASE+20} textAnchor="middle" className="es-tick-m" style={hv===i||i===last?{fill:hv===i?'#FFCB05':'#FFFFFF',fontWeight:800}:undefined}>{t.top}</text>:null;})}
             {groups.map(g=>{const x1=cx(g.a)-step/2,x2=cx(g.b)+step/2,w=x2-x1;return <g key={g.yr+g.a}>{g.a>0&&<line x1={x1} x2={x1} y1={BASE+2} y2={BASE+B-4} stroke="rgba(255,255,255,.22)"/>}{w>=20&&<text x={(x1+x2)/2} y={BASE+44} textAnchor="middle" className="es-tick-y">{w>=46?g.yr:g.yr.slice(2)}</text>}</g>;})}</g>;})()}
         {!tierInfo&&view.map((r,i)=>horiz?<text key={i} x={cx(i)} y={BASE+25} textAnchor="middle" className={i===last?'es-xlast':'es-xtick'} style={hv===i?{fill:'#FFCB05'}:undefined}>{r.x}</text>:<text key={i} x={cx(i)} y={BASE+9} dy=".35em" transform={`rotate(-90 ${cx(i).toFixed(1)} ${BASE+9})`} textAnchor="end" className={i===last?'es-xlast':'es-xtick'} style={{fontSize:xFs,fontWeight:i===last?800:500,...(hv===i?{fill:'#FFCB05'}:{})}}>{r.x}</text>)}
-        {kind!=='선'&&visible.map(k=>{const c=color(k,keys.indexOf(k));if(kind==='면적'&&stacked)return <path key={k} d={areaPath(k)} fill={c} fillOpacity={.55} stroke={c} strokeWidth={1.6}/>;
-          return <g key={k}>{view.map((r,i)=>{const v=r[k];if(v==null)return null;let a:number,b:number,x:number,w=barW;if(stacked){[a,b]=stacks[i].seg[k];x=cx(i)-w/2}else{const j=visible.indexOf(k);w=barW/visible.length;x=cx(i)-barW/2+j*w;a=Math.min(0,v);b=Math.max(0,v)}const rect=<rect key={i} x={x} width={Math.max(w-.6,1)} y={y(b)} height={Math.max(y(a)-y(b),.5)} fill={c} fillOpacity={hv===i?1:.9} stroke="#161d25" strokeWidth={stacked?(fill?1.4:.8):0}/>;if(!stacked||kind!=='막대')return rect;
+        {kind!=='선'&&visible.map(k=>{const c=pcol(k,keys.indexOf(k));if(kind==='면적'&&stacked)return <path key={k} d={areaPath(k)} fill={c} fillOpacity={.55} stroke={c} strokeWidth={1.6}/>;
+          return <g key={k}>{view.map((r,i)=>{const v=r[k];if(v==null)return null;let a:number,b:number,x:number,w=barW;if(stacked){[a,b]=stacks[i].seg[k];x=cx(i)-w/2}else{const j=visible.indexOf(k);w=barW/visible.length;x=cx(i)-barW/2+j*w;a=Math.min(0,v);b=Math.max(0,v)}const rect=<rect key={i} x={x} width={Math.max(w-.6,1)} y={y(b)} height={Math.max(y(a)-y(b),.5)} fill={c} fillOpacity={fill?1:hv===i?1:.9} rx={fill?1.5:0} stroke={fill?'#0b0f14':'#161d25'} strokeWidth={stacked?(fill?1:.8):0}/>;if(!stacked||kind!=='막대')return rect;
             /* number inside each stacked piece: across if it fits, else upright, else none (Earning Samurai style) */
             const t=f(v),h=y(a)-y(b),mid=(y(a)+y(b))/2,st={fontWeight:700,fill:segInk(c),pointerEvents:'none',fontVariantNumeric:'tabular-nums'} as const;let fs=12,lab=null;
             /* fill: one upright size for the whole chart, shrinking only a piece that is too short, so every piece that can hold a number gets one */
-            if(fill){const t=f(v),cxs=(x+w/2).toFixed(2),st={fill:tint(c)};let fz=14;while(fz>12.5&&mw(t,fz,700)+3>w-1)fz-=.5;
-            /* fits across at a normal size → across; a long number (1,408) that would have to shrink → upright at full size, if the piece is tall enough */
-            if(mw(t,fz,700)+3<=w-1&&h>=fz+2)return <g key={i}>{rect}<text x={cxs} y={(mid+fz*.35).toFixed(2)} textAnchor="middle" className="es-seg" style={{...st,fontSize:fz}}>{t}</text></g>;
-            const vz=13.5;if(mw(t,vz,700)+8<=h&&w>=vz+3)return <g key={i}>{rect}<text transform={`translate(${(x+w/2+vz*.35).toFixed(2)} ${mid.toFixed(2)}) rotate(-90)`} textAnchor="middle" className="es-seg" style={{...st,fontSize:vz}}>{t}</text></g>;
-            let hz=fz;while(hz>9&&(mw(t,hz,700)+3>w-1||h<hz+2))hz-=.5;return <g key={i}>{rect}{mw(t,hz,700)+3<=w-1&&h>=hz+2?<text x={cxs} y={(mid+hz*.35).toFixed(2)} textAnchor="middle" className="es-seg" style={{...st,fontSize:hz}}>{t}</text>:null}</g>;}
+            if(fill){/* Earning Samurai: plain bold number, black on light pieces / white on dark, no outline; shrink to fit (down to 9), else upright, else none */
+            const t=f(v),ink=segInk(c),st={fill:ink,fontWeight:800} as const;let fz=14;while(fz>9&&(mw(t,fz)>w+1||h<fz+2))fz--;
+            if(mw(t,fz)<=w+1&&h>=fz+2)return <g key={i}>{rect}<text x={(x+w/2).toFixed(1)} y={(mid+fz*.36).toFixed(1)} textAnchor="middle" className="es-seg" style={{...st,fontSize:fz}}>{t}</text></g>;
+            let fv=Math.min(14,Math.floor(w-2));while(fv>9&&mw(t,fv)>h-3)fv--;
+            return <g key={i}>{rect}{fv>=9&&mw(t,fv)<=h-3?<text transform={`translate(${(x+w/2+fv*.36).toFixed(1)} ${mid.toFixed(1)}) rotate(-90)`} textAnchor="middle" className="es-seg" style={{...st,fontSize:fv}}>{t}</text>:null}</g>;}
             while(fs>11&&(textW(t,fs)>w-1||h<fs+2))fs--;
             if(textW(t,fs)<=w-1&&h>=fs+2)lab=<text x={cx(i)} y={mid+fs*.36} textAnchor="middle" style={{...st,fontSize:fs}}>{t}</text>;
             else{let fv=Math.min(13,Math.floor(w-1));while(fv>9&&textW(t,fv)>h-3)fv--;if(fv>=9&&textW(t,fv)<=h-3)lab=<text transform={`translate(${(cx(i)+fv*.36).toFixed(1)} ${mid.toFixed(1)}) rotate(-90)`} textAnchor="middle" style={{...st,fontSize:fv}}>{t}</text>;}
             return <g key={i}>{rect}{lab}</g>})}</g>})}
-        {kind==='선'&&visible.map(k=>{const c=color(k,keys.indexOf(k)),bold=['전체','3사 합산'].includes(k);return <g key={k}><path d={linePath(k)} fill="none" stroke={c} strokeWidth={bold?3.2:2.6} strokeLinejoin="round"/>{view.map((r,i)=>r[k]==null?null:<circle key={i} cx={cx(i)} cy={y(cl(r[k]))} r={hv===i?6:m<=40?3.6:2.4} fill={c}/>)}</g>})}
+        {kind==='선'&&visible.map(k=>{const c=pcol(k,keys.indexOf(k)),bold=['전체','3사 합산'].includes(k);return <g key={k}><path d={linePath(k)} fill="none" stroke={c} strokeWidth={bold?3.2:2.6} strokeLinejoin="round"/>{view.map((r,i)=>r[k]==null?null:<circle key={i} cx={cx(i)} cy={y(cl(r[k]))} r={hv===i?6:m<=40?3.6:2.4} fill={c}/>)}</g>})}
+        {totLabs.map((l,i)=><text key={'t'+i} x={l.x} y={l.y} textAnchor="middle" style={{fontSize:l.fs,fontWeight:800,fill:'#ffffff'}}>{l.t}</text>)}
         {labs.map((l:any,i)=><text key={i} x={l.x} y={l.y+FS*.36} textAnchor="middle" fill={l.c} className={stacked?'es-vn es-bare':'es-vn'} {...(l.fit&&l.fit<textW(l.t,FS)?{textLength:l.fit,lengthAdjust:'spacingAndGlyphs'}:{})}>{l.t}</text>)}
         {ends.map(e=><text key={e.k} x={W-R+8} y={e.y-(e.lines.length-1)*8.5+5} fill={e.c} className="es-end">{e.lines.map((s,i)=><tspan key={i} x={W-R+8} dy={i?17:0}>{s}</tspan>)}</text>)}
         {view.map((_,i)=><rect key={i} x={cx(i)-step/2} y={T} width={step} height={PH} fill="transparent" style={gesture?{cursor:'grab',touchAction:'pan-y'}:undefined} onMouseEnter={()=>setHover(i)} onPointerDown={gesture?(e)=>{setHover(i);gStart('pan')(e);}:()=>setHover(i)} onPointerMove={gesture?gMove:undefined} onPointerUp={gesture?gEnd:undefined} onPointerCancel={gesture?gEnd:undefined}/>)}
         {m>1&&!gesture&&<rect x={L} y={BASE} width={PW} height={B} fill="transparent" style={{cursor:'ew-resize',touchAction:'pan-y'}} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={()=>setDrag(null)} onDoubleClick={onDbl}/>}
         {n>1&&gesture&&<rect x={L} y={BASE} width={PW} height={B} fill="transparent" style={{cursor:'ew-resize',touchAction:'none'}} onPointerDown={gStart('zoom')} onPointerMove={gMove} onPointerUp={gEnd} onPointerCancel={gEnd} onDoubleClick={onDbl}/>}
       </svg>
-      {hv!=null&&<div className="es-tip" style={tipRight?{left:`${(cx(hv)+step/2+8)/VW*100}%`}:{right:`${(VW-cx(hv)+step/2+8)/VW*100}%`}}><div className="es-tip-x">{view[hv].x}</div>{visible.filter(k=>view[hv][k]!=null).sort((a,b)=>view[hv][b]-view[hv][a]).map(k=><div key={k} className="es-tip-r"><span><i style={{background:color(k,keys.indexOf(k))}}/>{k}</span><b>{f(view[hv][k])}</b></div>)}{stacked&&stacks[hv].total!=null&&<div className="es-tip-r es-tip-t"><span>합계</span><b>{f(stacks[hv].total)}</b></div>}</div>}
+      {hv!=null&&<div className="es-tip" style={tipRight?{left:`${(cx(hv)+step/2+8)/VW*100}%`}:{right:`${(VW-cx(hv)+step/2+8)/VW*100}%`}}><div className="es-tip-x">{view[hv].x}</div>{visible.filter(k=>view[hv][k]!=null).sort((a,b)=>view[hv][b]-view[hv][a]).map(k=><div key={k} className="es-tip-r"><span><i style={{background:pcol(k,keys.indexOf(k))}}/>{k}</span><b>{f(view[hv][k])}</b></div>)}{stacked&&stacks[hv].total!=null&&<div className="es-tip-r es-tip-t"><span>합계</span><b>{f(stacks[hv].total)}</b></div>}</div>}
     </div>
-    {legend&&<div className="legend" aria-label="차트 항목 표시">{(legendKeys??keys).map((k,i)=><button key={k} aria-pressed={!hidden.includes(k)} onClick={()=>toggle(k)}><i style={{background:color(k,i)}}/>{k}</button>)}</div>}
+    {legend&&<div className="legend" aria-label="차트 항목 표시">{(legendKeys??keys).map((k,i)=><button key={k} aria-pressed={!hidden.includes(k)} onClick={()=>toggle(k)}><i style={{background:pcol(k,i)}}/>{k}</button>)}</div>}
   </>;
 }
 

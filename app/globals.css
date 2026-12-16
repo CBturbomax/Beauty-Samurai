@@ -244,5 +244,5 @@ body{min-width:1060px}
 
 .es-slide-yr{font-size:13px;font-weight:700;fill:#8b98a5}
 .es-chart svg{user-select:none;-webkit-user-select:none}
-.es-tick-m{font-size:14px;font-weight:600;fill:#9aa6b2;font-variant-numeric:tabular-nums}.es-tick-y{font-size:15px;font-weight:800;fill:#FFFFFF}.es-seg{font-weight:700;stroke:#0b0f14;stroke-width:2.6px;stroke-linejoin:round;paint-order:stroke fill;text-rendering:geometricPrecision;pointer-events:none}
+.es-tick-m{font-size:14px;font-weight:600;fill:#9aa6b2;font-variant-numeric:tabular-nums}.es-tick-y{font-size:15px;font-weight:800;fill:#FFFFFF}.es-seg{pointer-events:none;stroke:none}
 .es-tip{pointer-events:none}
