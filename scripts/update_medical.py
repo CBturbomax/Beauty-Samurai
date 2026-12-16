@@ -14,6 +14,12 @@ URL = BASE + '/visualize/getTempleteData.do'
 PAGE = BASE + '/datalab/portal/theme/getMedicalTourSearch.do'
 QID = 'BY_TH_MEDIC_002_002_AMT'   # 진료과목별 의료소비액(원)
 CATS = ['성형외과', '피부과', '약국', '대학/종합병원', '치과', '안과', '한의학과', '한약방']
+MAIN = ['성형외과', '피부과', '약국']   # 국가별은 이 셋 + 기타(나머지 5개 진료과)로 저장
+NAT_QID = 'BY_TH_MEDIC_003_001_AMT'   # 국가별 진료과목 결제액(원)
+NATS = {'840': '미국', '156': '중국', '392': '일본', '158': '대만', '702': '싱가포르', '344': '홍콩', '036': '호주', '764': '태국',
+        '398': '카자흐스탄', '124': '캐나다', '360': '인도네시아', '496': '몽골', '826': '영국', '458': '말레이시아', '608': '필리핀',
+        '784': '아랍에미리트', '276': '독일', '250': '프랑스', '484': '멕시코', '704': '베트남', '792': '튀르키예', '682': '사우디아라비아',
+        '356': '인도', '643': '러시아', '999': '기타'}
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'data' / 'medical.json'
 STATUS = ROOT / 'data' / 'update-status.json'
@@ -21,10 +27,10 @@ KST = datetime.timezone(datetime.timedelta(hours=9))
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
 
 
-def fetch(nat='000'):
+def fetch(nat='000', qid=QID, tab='2'):
     now = datetime.datetime.now(KST)
     form = {'SGG_CD': '', 'SGG_NM': '', 'NAT_CD': nat, 'BASE_YM1': '201901', 'BASE_YM2': now.strftime('%Y%m'),
-            'srchAreaDate': '1', 'tabDiv': '2', 'qid': QID}
+            'srchAreaDate': '1', 'tabDiv': tab, 'qid': qid}
     body = urllib.parse.urlencode(form).encode()
     req = urllib.request.Request(URL, data=body, method='POST', headers={
         'User-Agent': UA, 'Accept': 'application/json, text/javascript, */*; q=0.01',
@@ -63,6 +69,29 @@ def build(raw):
         'months': months,
         'cats': {c: [by[m].get(c) for m in months] for c in CATS},
     }
+
+
+def build_nations(months, totals):
+    """나라마다 성형외과·피부과·약국·기타(백만원). 나라 합이 전체와 1% 넘게 어긋나는 달이 있으면 None(기존 값 유지)."""
+    out = {}
+    for code, name in NATS.items():
+        rows = fetch(code, NAT_QID, '3').get('list') or []
+        by = {}
+        for r in rows:
+            ym, cat, amt = str(r.get('BASE_YM')), r.get('KTO_CATE_SCLS_NM'), r.get('CARD_COMPT_AMT_SUM')
+            if amt is None or cat not in CATS:
+                continue
+            k = cat if cat in MAIN else '기타'
+            by.setdefault(ym, {}).setdefault(k, 0.0)
+            by[ym][k] += float(amt)
+        out[name] = {k: [round(by.get(m, {}).get(k, 0.0) / 1e6) for m in months] for k in MAIN + ['기타']}
+        time.sleep(0.3)
+    for i, m in enumerate(months):
+        s = sum(v[k][i] for v in out.values() for k in v)
+        if totals[i] and abs(s / totals[i] - 1) > 0.01:
+            print(f'국가 합계 불일치 {m}: {s} vs {totals[i]} — 국가별은 이번에 쓰지 않음')
+            return None
+    return out
 
 
 def check(new, old):
@@ -113,6 +142,15 @@ def main():
         return
     new = build(raw)
     notes = check(new, old)
+    totals = [sum(new['cats'][c][i] or 0 for c in CATS) for i in range(len(new['months']))]
+    try:
+        nations = build_nations(new['months'], totals)
+    except Exception as e:
+        print(f'국가별 조회 실패: {e} — 기존 국가별 값 유지')
+        nations = None
+    new['nations'] = nations if nations is not None else (old or {}).get('nations')
+    if new['nations'] is not None and old and old.get('nations') and len(next(iter(new['nations'].values()))['기타']) != len(new['months']):
+        new['nations'] = old['nations'] if len(next(iter(old['nations'].values()))['기타']) == len(new['months']) else None
     added = [m for m in new['months'] if not old or m not in old['months']]
     latest = new['meta']['latest']
     total = sum(new['cats'][c][-1] or 0 for c in CATS)
