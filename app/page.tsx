@@ -85,10 +85,8 @@ function MedicalView({range,setRange}:{range:string;setRange:(s:string)=>void}){
  const growth=useMemo(()=>rows.map((r,i)=>({x:r.x,...Object.fromEntries(['전체',...MED_MAIN].map(k=>[k,i<lag?null:yoy(r[k],rows[i-lag][k])]))})),[rows,lag]);
  const share=useMemo(()=>rows.map(r=>({x:r.x,...Object.fromEntries(MED_KEYS.map(k=>[k,r.전체?r[k]/r.전체*100:null]))})),[rows]);
  const count=rangeSlice(rows,range,lag).length;
- const mrows=useMemo(()=>medRows('월'),[]);const L=mrows.length-1,ms:string[]=med.months,latest=ms[L],mon=Number(latest.slice(4));
- const ytd=(k:string,end:number)=>mrows.slice(end-mon+1,end+1).reduce((t,r)=>t+r[k],0);
+ const ms:string[]=med.months,latest=ms[ms.length-1];
  return <><div className="section-line"><h2>외국인 의료소비</h2><span className="small muted">해외발급 카드 국내 결제 · 진료과목별 · 단위 억원</span></div>
- <div className="stats"><Stat title={`${monthLabel(latest)} 의료소비`} value={`${number(mrows[L].전체)}억`} change={yoy(mrows[L].전체,mrows[L-12].전체)} note="전년 동월"/><Stat title={`${monthLabel(latest)} 피부과`} value={`${number(mrows[L].피부과)}억`} change={yoy(mrows[L].피부과,mrows[L-12].피부과)} note={`비중 ${number(mrows[L].피부과/mrows[L].전체*100)}%`}/><Stat title={`${monthLabel(latest)} 약국`} value={`${number(mrows[L].약국)}억`} change={yoy(mrows[L].약국,mrows[L-12].약국)} note={`비중 ${number(mrows[L].약국/mrows[L].전체*100)}%`}/><Stat title={`${latest.slice(0,4)}년 누계 (1~${mon}월)`} value={`${number(ytd('전체',L))}억`} change={yoy(ytd('전체',L),ytd('전체',L-12))} note="전년 동기"/></div>
  <div className="toolbar"><Seg value={period} options={['분기','월']} onChange={setPeriod} label="집계"/><Range value={range} set={setRange}/></div>
  <TableDock><div className="charts">
  <Panel title="외국인 결제액" unit="억원" full><Chart rows={rows} keys={MED_KEYS} kind="막대" stack unit="억원" initialCount={count} link={link} legend={false} table="외국인 결제액 (진료과목별)"/><div className="yoy-head"><h4>증가율 (YoY)<span className="unit">%</span></h4></div><Chart rows={growth.slice(lag)} keys={['전체',...MED_MAIN]} kind="선" unit="%" labels plotH={185} initialCount={count} link={link} legendKeys={[...MED_KEYS,'전체']} table="외국인 결제액 YoY"/></Panel>
