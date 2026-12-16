@@ -106,7 +106,7 @@ export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialH
   const monthly=/년 \d+월$/.test(view[0]?.x??'');
   const newYear=(x:string)=>monthly?/ 1월$/.test(x):/^1Q/.test(x);
 
-  const barW=fill&&stacked?Math.min(48,step*.8):Math.min(34,step*(stacked||visible.length<2?.72:.84));
+  const barW=fill&&stacked?Math.min(52,step*.95):Math.min(34,step*(stacked||visible.length<2?.72:.84));
   /* every point's number where it fits: newest period first, then back in time; above the point, else below, else skipped */
   /* one number size for every piece of the chart: the largest (14→11) at which every piece tall enough holds its number with room to spare */
   let segFz=14;if(fill&&stacked){const items:string[]=[];view.forEach((r,i)=>visible.forEach(k=>{const v=r[k],sg=stacks[i].seg[k];if(v==null||!sg)return;if(y(sg[0])-y(sg[1])>=17)items.push(f(v));}));while(segFz>11&&items.some(t=>mw(t,segFz)>barW-3&&mw(t,11)<=barW-3))segFz-=.5;}
