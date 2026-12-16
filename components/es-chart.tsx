@@ -10,8 +10,10 @@ export const palette=['#FFCB05','#5B9BD5','#ED7D31','#62B786','#B995D2','#4DC4B9
 const named:Record<string,string>={'대학/종합병원':'#5B9BD5','치과':'#62B786','안과':'#B995D2','한의학과':'#D3AC55','한약방':'#8996A5','성형외과':'#5B9BD5','피부과':'#FFCB05','약국':'#ED7D31','중국':'#ED7D31','대만':'#62B786','싱가포르':'#4DC4B9','홍콩':'#D3AC55','태국':'#E78A87','인도네시아':'#C77DA0','호주':'#B5C46A','카자흐스탄':'#A8957C','캐나다':'#7FB3A8','몽골':'#9AA7D6','중화권':'#FFCB05','아시아':'#ED7D31','북미':'#5B9BD5','유럽':'#62B786','기타 지역':'#8996A5','코스맥스':'#FFCB05','한국콜마':'#5B9BD5','한국콜마(이노엔 제외)':'#5B9BD5','코스메카코리아':'#ED7D31','3사 합산':'#FFFFFF','전체':'#FFFFFF','기초':'#FFCB05','색조':'#5B9BD5','기타':'#ED7D31','미국':'#5B9BD5','일본':'#B995D2','동남아시아':'#ED7D31','중화권외':'#5B9BD5','생산능력':'#5B9BD5','생산실적':'#ED7D31','가동률':'#FFCB05','영국':'#5B9BD5','러시아':'#ED7D31','네덜란드':'#FFCB05','폴란드':'#62B786','프랑스':'#B995D2','독일':'#4DC4B9','튀르키예':'#D3AC55','에스토니아':'#E78A87'};
 export const color=(k:string,i:number)=>named[k]||(k.startsWith('기타 ')?'#8996A5':palette[i%palette.length]);
 
-const W=880,L=62,R=14,EX=112,T=22,PH0=250;
-const PW=W-L-R,VW=W+EX;
+const W=880,L0=62,R=14,EX0=112,T=22,PH0=250;
+/* real text width in the page's own font, so a number is centred and sized to its bar exactly */
+let mctx:CanvasRenderingContext2D|null=null;
+const mw=(t:string,px:number,wt=800)=>{if(typeof document==='undefined')return textW(t,px);mctx??=document.createElement('canvas').getContext('2d');if(!mctx)return textW(t,px);mctx.font=`${wt} ${px}px "42dot Sans", sans-serif`;return mctx.measureText(t).width;};
 const FS=14,AX=15;
 /* text on a coloured bar piece: dark ink on light colours, white on dark */
 const lum=(c:string)=>{const m=/^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i.exec(c);if(!m)return .5;const [r,g,b]=[m[1],m[2],m[3]].map(h=>parseInt(h,16)/255);return .2126*r+.7152*g+.0722*b;};
@@ -22,7 +24,7 @@ function niceTicks(lo:number,hi:number){if(lo===hi){hi=lo+1;}const raw=(hi-lo)/4
 function allKey(x:string):number|null{let r=/^(\d+)년 (\d+)월$/.exec(x);if(r)return +r[1]*12+(+r[2]-1);r=/^(\d)Q(\d+)$/.exec(x);if(r)return +r[2]*12+(+r[1]*3-1);return null;}
 
 export type Link={win:[string,string]|null;set:(w:[string,string]|null)=>void;hist:[string,string][];hidden?:string[];setHidden?:Dispatch<SetStateAction<string[]>>;hov?:string|null;setHov?:(x:string|null)=>void};
-type Props={rows:Row[];keys:string[];kind?:string;unit?:string;stack?:boolean;labels?:boolean;initialHidden?:string[];initialCount?:number;link?:Link;legend?:boolean;legendKeys?:string[];table?:string;plotH?:number;clip?:[number,number];fill?:boolean;slider?:boolean;tiers?:boolean;gesture?:boolean};
+type Props={rows:Row[];keys:string[];kind?:string;unit?:string;stack?:boolean;labels?:boolean;initialHidden?:string[];initialCount?:number;link?:Link;legend?:boolean;legendKeys?:string[];table?:string;plotH?:number;clip?:[number,number];fill?:boolean;slider?:boolean;tiers?:boolean;gesture?:boolean;compact?:boolean};
 
 /* Tables are not drawn under their charts: each chart hands its table to the nearest TableDock, which lists them all
    below the charts, in page order, so an amount chart and its YoY chart sit right next to each other. */
@@ -35,7 +37,10 @@ export function TableDock({children}:{children:ReactNode}){
   return <DockCtx.Provider value={reg}>{children}{items.length>0&&<div className="dock"><div className="section-line dock-head"><h2>시계열 표</h2></div>{items.map(([id,d])=><SeriesTable key={id} {...d}/>)}</div>}</DockCtx.Provider>;
 }
 
-export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialHidden=[],initialCount,link,legend=true,legendKeys,table,plotH,clip,fill=false,slider=false,tiers=false,gesture=false}:Props){
+export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialHidden=[],initialCount,link,legend=true,legendKeys,table,plotH,clip,fill=false,slider=false,tiers=false,gesture=false,compact=false}:Props){
+  /* compact: no names at the right end (legend below has them) — the bars get the width and the whole chart draws larger */
+  const L=compact?50:L0,EX=compact?0:EX0,PW=W-L-R,VW=W+EX;
+  const [,setFontTick]=useState(0);useEffect(()=>{(document as any).fonts?.ready?.then(()=>setFontTick(t=>t+1));},[]);
   /* clip: lines only — a point outside the band sits on the band's edge, its number still shows the real value */
   const cl=(v:number)=>clip&&kind==='선'?Math.max(clip[0],Math.min(clip[1],v)):v;
   const PH=plotH??PH0;
@@ -96,8 +101,10 @@ export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialH
   const monthly=/년 \d+월$/.test(view[0]?.x??'');
   const newYear=(x:string)=>monthly?/ 1월$/.test(x):/^1Q/.test(x);
 
-  const barW=fill&&stacked?Math.min(46,step*.94):Math.min(34,step*(stacked||visible.length<2?.72:.84));
+  const barW=fill&&stacked?Math.min(52,step*.96):Math.min(34,step*(stacked||visible.length<2?.72:.84));
   /* every point's number where it fits: newest period first, then back in time; above the point, else below, else skipped */
+  /* one number size for every piece of the chart: the largest (14→11) at which every piece tall enough holds its number with room to spare */
+  let segFz=14;if(fill&&stacked){const items:string[]=[];view.forEach((r,i)=>visible.forEach(k=>{const v=r[k],sg=stacks[i].seg[k];if(v==null||!sg)return;if(y(sg[0])-y(sg[1])>=17)items.push(f(v));}));while(segFz>11&&items.some(t=>mw(t,segFz)>barW-3&&mw(t,11)<=barW-3))segFz-=.5;}
   const placed:[number,number,number][]=[];
   const hit=(x:number,yy:number,w:number)=>placed.some(q=>Math.abs(q[0]-x)<(q[2]+w)/2+2&&Math.abs(q[1]-yy)<FS+1);
   const labs:{x:number;y:number;t:string;c:string}[]=[];
@@ -109,7 +116,7 @@ export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialH
   }
   /* series names at the right end of each line (name only — the number is already on the last point) */
   const split=(k:string)=>textW(k,15)<=EX-8?[k]:k.includes('(')?[k.slice(0,k.indexOf('(')),k.slice(k.indexOf('('))]:k.includes(' ')?[k.slice(0,k.lastIndexOf(' ')),k.slice(k.lastIndexOf(' ')+1)]:[k];
-  const ends=(kind==='선'||stacked)?visible.map(k=>{let i=last;while(i>=0&&view[i]?.[k]==null)i--;if(i<0||i<last-2)return null;const s=stacks[i]?.seg[k];const yy=stacked&&s?y((s[0]+s[1])/2):y(cl(view[i][k]));return {k,y:yy,c:color(k,keys.indexOf(k)),lines:split(k)};}).filter(Boolean) as {k:string;y:number;c:string;lines:string[]}[]:[];
+  const ends=EX>0&&(kind==='선'||stacked)?visible.map(k=>{let i=last;while(i>=0&&view[i]?.[k]==null)i--;if(i<0||i<last-2)return null;const s=stacks[i]?.seg[k];const yy=stacked&&s?y((s[0]+s[1])/2):y(cl(view[i][k]));return {k,y:yy,c:color(k,keys.indexOf(k)),lines:split(k)};}).filter(Boolean) as {k:string;y:number;c:string;lines:string[]}[]:[];
   ends.sort((a,b)=>a.y-b.y);
   const gap=(a:{lines:string[]},b:{lines:string[]})=>(a.lines.length+b.lines.length)*8.5+3;
   for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<gap(ends[i-1],ends[i]))ends[i].y=ends[i-1].y+gap(ends[i-1],ends[i]);
@@ -156,7 +163,7 @@ export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialH
             /* number inside each stacked piece: across if it fits, else upright, else none (Earning Samurai style) */
             const t=f(v),h=y(a)-y(b),mid=(y(a)+y(b))/2,st={fontWeight:700,fill:segInk(c),pointerEvents:'none',fontVariantNumeric:'tabular-nums'} as const;let fs=12,lab=null;
             /* fill: one upright size for the whole chart, shrinking only a piece that is too short, so every piece that can hold a number gets one */
-            if(fill){const room=w-2;let t=f(v);if(textW(t,12.5)>room)t=t.replace(/,/g,'');let fz=13;while(fz>9&&(textW(t,fz)>room||h<fz+2))fz-=.5;const ok=textW(t,fz)<=room&&h>=fz+2;return <g key={i}>{rect}{ok?<text x={cx(i)} y={mid+fz*.36} textAnchor="middle" className="es-seg" style={{fill:segInk(c),fontSize:fz,fontWeight:800}}>{t}</text>:null}</g>;}
+            if(fill){const t=f(v),ok=mw(t,segFz)<=w-3&&h>=segFz+1.5;return <g key={i}>{rect}{ok?<text x={cx(i)} y={mid+segFz*.36} textAnchor="middle" className="es-seg" style={{fill:segInk(c),fontSize:segFz,fontWeight:800}}>{t}</text>:null}</g>;}
             while(fs>11&&(textW(t,fs)>w-1||h<fs+2))fs--;
             if(textW(t,fs)<=w-1&&h>=fs+2)lab=<text x={cx(i)} y={mid+fs*.36} textAnchor="middle" style={{...st,fontSize:fs}}>{t}</text>;
             else{let fv=Math.min(13,Math.floor(w-1));while(fv>9&&textW(t,fv)>h-3)fv--;if(fv>=9&&textW(t,fv)<=h-3)lab=<text transform={`translate(${(cx(i)+fv*.36).toFixed(1)} ${mid.toFixed(1)}) rotate(-90)`} textAnchor="middle" style={{...st,fontSize:fv}}>{t}</text>;}
