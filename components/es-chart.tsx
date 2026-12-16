@@ -7,7 +7,7 @@ import {number,Row} from '@/lib/beauty';
    An amount chart and its YoY chart can share one period through `link` (labels, so the YoY's later start still lines up). */
 
 export const palette=['#FFCB05','#5B9BD5','#ED7D31','#62B786','#B995D2','#4DC4B9','#D3AC55','#E78A87'];
-const named:Record<string,string>={'대학/종합병원':'#5B9BD5','치과':'#62B786','안과':'#B995D2','한의학과':'#D3AC55','한약방':'#8996A5','성형외과':'#5B9BD5','피부과':'#FFCB05','약국':'#ED7D31','중국':'#ED7D31','대만':'#62B786','싱가포르':'#4DC4B9','홍콩':'#D3AC55','태국':'#E78A87','중화권':'#FFCB05','아시아':'#ED7D31','북미':'#5B9BD5','유럽':'#62B786','기타 지역':'#8996A5','코스맥스':'#FFCB05','한국콜마':'#5B9BD5','한국콜마(이노엔 제외)':'#5B9BD5','코스메카코리아':'#ED7D31','3사 합산':'#FFFFFF','전체':'#FFFFFF','기초':'#FFCB05','색조':'#5B9BD5','기타':'#ED7D31','미국':'#5B9BD5','일본':'#B995D2','동남아시아':'#ED7D31','중화권외':'#5B9BD5','생산능력':'#5B9BD5','생산실적':'#ED7D31','가동률':'#FFCB05','영국':'#5B9BD5','러시아':'#ED7D31','네덜란드':'#FFCB05','폴란드':'#62B786','프랑스':'#B995D2','독일':'#4DC4B9','튀르키예':'#D3AC55','에스토니아':'#E78A87'};
+const named:Record<string,string>={'대학/종합병원':'#5B9BD5','치과':'#62B786','안과':'#B995D2','한의학과':'#D3AC55','한약방':'#8996A5','성형외과':'#5B9BD5','피부과':'#FFCB05','약국':'#ED7D31','중국':'#ED7D31','대만':'#62B786','싱가포르':'#4DC4B9','홍콩':'#D3AC55','태국':'#E78A87','인도네시아':'#C77DA0','호주':'#B5C46A','카자흐스탄':'#A8957C','캐나다':'#7FB3A8','몽골':'#9AA7D6','중화권':'#FFCB05','아시아':'#ED7D31','북미':'#5B9BD5','유럽':'#62B786','기타 지역':'#8996A5','코스맥스':'#FFCB05','한국콜마':'#5B9BD5','한국콜마(이노엔 제외)':'#5B9BD5','코스메카코리아':'#ED7D31','3사 합산':'#FFFFFF','전체':'#FFFFFF','기초':'#FFCB05','색조':'#5B9BD5','기타':'#ED7D31','미국':'#5B9BD5','일본':'#B995D2','동남아시아':'#ED7D31','중화권외':'#5B9BD5','생산능력':'#5B9BD5','생산실적':'#ED7D31','가동률':'#FFCB05','영국':'#5B9BD5','러시아':'#ED7D31','네덜란드':'#FFCB05','폴란드':'#62B786','프랑스':'#B995D2','독일':'#4DC4B9','튀르키예':'#D3AC55','에스토니아':'#E78A87'};
 export const color=(k:string,i:number)=>named[k]||(k.startsWith('기타 ')?'#8996A5':palette[i%palette.length]);
 
 const W=880,L=62,R=14,EX=112,T=22,PH0=250;
@@ -22,7 +22,7 @@ function niceTicks(lo:number,hi:number){if(lo===hi){hi=lo+1;}const raw=(hi-lo)/4
 function allKey(x:string):number|null{let r=/^(\d+)년 (\d+)월$/.exec(x);if(r)return +r[1]*12+(+r[2]-1);r=/^(\d)Q(\d+)$/.exec(x);if(r)return +r[2]*12+(+r[1]*3-1);return null;}
 
 export type Link={win:[string,string]|null;set:(w:[string,string]|null)=>void;hist:[string,string][];hidden?:string[];setHidden?:Dispatch<SetStateAction<string[]>>};
-type Props={rows:Row[];keys:string[];kind?:string;unit?:string;stack?:boolean;labels?:boolean;initialHidden?:string[];initialCount?:number;link?:Link;legend?:boolean;legendKeys?:string[];table?:string;plotH?:number;clip?:[number,number];fill?:boolean;slider?:boolean;tiers?:boolean};
+type Props={rows:Row[];keys:string[];kind?:string;unit?:string;stack?:boolean;labels?:boolean;initialHidden?:string[];initialCount?:number;link?:Link;legend?:boolean;legendKeys?:string[];table?:string;plotH?:number;clip?:[number,number];fill?:boolean;slider?:boolean;tiers?:boolean;gesture?:boolean};
 
 /* Tables are not drawn under their charts: each chart hands its table to the nearest TableDock, which lists them all
    below the charts, in page order, so an amount chart and its YoY chart sit right next to each other. */
@@ -35,7 +35,7 @@ export function TableDock({children}:{children:ReactNode}){
   return <DockCtx.Provider value={reg}>{children}{items.length>0&&<div className="dock"><div className="section-line dock-head"><h2>시계열 표</h2></div>{items.map(([id,d])=><SeriesTable key={id} {...d}/>)}</div>}</DockCtx.Provider>;
 }
 
-export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialHidden=[],initialCount,link,legend=true,legendKeys,table,plotH,clip,fill=false,slider=false,tiers=false}:Props){
+export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialHidden=[],initialCount,link,legend=true,legendKeys,table,plotH,clip,fill=false,slider=false,tiers=false,gesture=false}:Props){
   /* clip: lines only — a point outside the band sits on the band's edge, its number still shows the real value */
   const cl=(v:number)=>clip&&kind==='선'?Math.max(clip[0],Math.min(clip[1],v)):v;
   const PH=plotH??PH0;
@@ -94,7 +94,7 @@ export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialH
   const monthly=/년 \d+월$/.test(view[0]?.x??'');
   const newYear=(x:string)=>monthly?/ 1월$/.test(x):/^1Q/.test(x);
 
-  const barW=fill&&stacked?Math.min(40,step*.8):Math.min(34,step*(stacked||visible.length<2?.72:.84));
+  const barW=fill&&stacked?Math.min(46,step*.94):Math.min(34,step*(stacked||visible.length<2?.72:.84));
   /* every point's number where it fits: newest period first, then back in time; above the point, else below, else skipped */
   const placed:[number,number,number][]=[];
   const hit=(x:number,yy:number,w:number)=>placed.some(q=>Math.abs(q[0]-x)<(q[2]+w)/2+2&&Math.abs(q[1]-yy)<FS+1);
@@ -149,11 +149,11 @@ export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialH
             {groups.map(g=>{const x1=cx(g.a)-step/2,x2=cx(g.b)+step/2,w=x2-x1;return <g key={g.yr+g.a}>{g.a>0&&<line x1={x1} x2={x1} y1={BASE+2} y2={BASE+B-4} stroke="rgba(255,255,255,.22)"/>}{w>=20&&<text x={(x1+x2)/2} y={BASE+44} textAnchor="middle" className="es-tick-y">{w>=46?g.yr:g.yr.slice(2)}</text>}</g>;})}</g>;})()}
         {!tierInfo&&view.map((r,i)=>horiz?<text key={i} x={cx(i)} y={BASE+25} textAnchor="middle" className={i===last?'es-xlast':'es-xtick'} style={hv===i?{fill:'#FFCB05'}:undefined}>{r.x}</text>:<text key={i} x={cx(i)} y={BASE+9} dy=".35em" transform={`rotate(-90 ${cx(i).toFixed(1)} ${BASE+9})`} textAnchor="end" className={i===last?'es-xlast':'es-xtick'} style={{fontSize:xFs,fontWeight:i===last?800:500,...(hv===i?{fill:'#FFCB05'}:{})}}>{r.x}</text>)}
         {kind!=='선'&&visible.map(k=>{const c=color(k,keys.indexOf(k));if(kind==='면적'&&stacked)return <path key={k} d={areaPath(k)} fill={c} fillOpacity={.55} stroke={c} strokeWidth={1.6}/>;
-          return <g key={k}>{view.map((r,i)=>{const v=r[k];if(v==null)return null;let a:number,b:number,x:number,w=barW;if(stacked){[a,b]=stacks[i].seg[k];x=cx(i)-w/2}else{const j=visible.indexOf(k);w=barW/visible.length;x=cx(i)-barW/2+j*w;a=Math.min(0,v);b=Math.max(0,v)}const rect=<rect key={i} x={x} width={Math.max(w-.6,1)} y={y(b)} height={Math.max(y(a)-y(b),.5)} fill={c} fillOpacity={hv===i?1:.9} stroke="#161d25" strokeWidth={stacked?(fill?1.6:.8):0}/>;if(!stacked||kind!=='막대')return rect;
+          return <g key={k}>{view.map((r,i)=>{const v=r[k];if(v==null)return null;let a:number,b:number,x:number,w=barW;if(stacked){[a,b]=stacks[i].seg[k];x=cx(i)-w/2}else{const j=visible.indexOf(k);w=barW/visible.length;x=cx(i)-barW/2+j*w;a=Math.min(0,v);b=Math.max(0,v)}const rect=<rect key={i} x={x} width={Math.max(w-.6,1)} y={y(b)} height={Math.max(y(a)-y(b),.5)} fill={c} fillOpacity={fill&&hv!=null?(hv===i?1:.4):hv===i?1:.9} stroke="#161d25" strokeWidth={stacked?(fill?1.4:.8):0}/>;if(!stacked||kind!=='막대')return rect;
             /* number inside each stacked piece: across if it fits, else upright, else none (Earning Samurai style) */
             const t=f(v),h=y(a)-y(b),mid=(y(a)+y(b))/2,st={fontWeight:700,fill:segInk(c),pointerEvents:'none',fontVariantNumeric:'tabular-nums'} as const;let fs=12,lab=null;
             /* fill: one upright size for the whole chart, shrinking only a piece that is too short, so every piece that can hold a number gets one */
-            if(fill){const room=w-4,fz=12.5;let t=f(v);if(textW(t,fz)>room)t=t.replace(/,/g,'');const ok=textW(t,fz)<=room&&h>=fz+4;return <g key={i}>{rect}{ok?<text x={cx(i)} y={mid+fz*.36} textAnchor="middle" className="es-seg" style={{fill:segInk(c),fontSize:fz}}>{t}</text>:null}</g>;}
+            if(fill){const room=w-2;let t=f(v);if(textW(t,9.5)>room)t=t.replace(/,/g,'');let fz=13.5;while(fz>9&&(textW(t,fz)>room||h<fz+2))fz-=.5;const ok=textW(t,fz)<=room&&h>=fz+2;return <g key={i}>{rect}{ok?<text x={cx(i)} y={mid+fz*.36} textAnchor="middle" className="es-seg" style={{fill:segInk(c),fontSize:fz,opacity:hv!=null&&hv!==i?.45:1}}>{t}</text>:null}</g>;}
             while(fs>11&&(textW(t,fs)>w-1||h<fs+2))fs--;
             if(textW(t,fs)<=w-1&&h>=fs+2)lab=<text x={cx(i)} y={mid+fs*.36} textAnchor="middle" style={{...st,fontSize:fs}}>{t}</text>;
             else{let fv=Math.min(13,Math.floor(w-1));while(fv>9&&textW(t,fv)>h-3)fv--;if(fv>=9&&textW(t,fv)<=h-3)lab=<text transform={`translate(${(cx(i)+fv*.36).toFixed(1)} ${mid.toFixed(1)}) rotate(-90)`} textAnchor="middle" style={{...st,fontSize:fv}}>{t}</text>;}
@@ -161,9 +161,9 @@ export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialH
         {kind==='선'&&visible.map(k=>{const c=color(k,keys.indexOf(k)),bold=['전체','3사 합산'].includes(k);return <g key={k}><path d={linePath(k)} fill="none" stroke={c} strokeWidth={bold?3.2:2.6} strokeLinejoin="round"/>{view.map((r,i)=>r[k]==null?null:<circle key={i} cx={cx(i)} cy={y(cl(r[k]))} r={hv===i?6:m<=40?3.6:2.4} fill={c}/>)}</g>})}
         {labs.map((l:any,i)=><text key={i} x={l.x} y={l.y+FS*.36} textAnchor="middle" fill={l.c} className={stacked?'es-vn es-bare':'es-vn'} {...(l.fit&&l.fit<textW(l.t,FS)?{textLength:l.fit,lengthAdjust:'spacingAndGlyphs'}:{})}>{l.t}</text>)}
         {ends.map(e=><text key={e.k} x={W-R+8} y={e.y-(e.lines.length-1)*8.5+5} fill={e.c} className="es-end">{e.lines.map((s,i)=><tspan key={i} x={W-R+8} dy={i?17:0}>{s}</tspan>)}</text>)}
-        {view.map((_,i)=><rect key={i} x={cx(i)-step/2} y={T} width={step} height={PH} fill="transparent" style={tiers?{cursor:slideRef.current?.mode==='pan'?'grabbing':'grab',touchAction:'pan-y'}:undefined} onMouseEnter={()=>setHover(i)} onPointerDown={tiers?(e)=>{setHover(i);gStart('pan')(e);}:()=>setHover(i)} onPointerMove={tiers?gMove:undefined} onPointerUp={tiers?gEnd:undefined} onPointerCancel={tiers?gEnd:undefined}/>)}
-        {m>1&&!tiers&&<rect x={L} y={BASE} width={PW} height={B} fill="transparent" style={{cursor:'ew-resize',touchAction:'pan-y'}} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={()=>setDrag(null)} onDoubleClick={onDbl}/>}
-        {n>1&&tiers&&<rect x={L} y={BASE} width={PW} height={B} fill="transparent" style={{cursor:'ew-resize',touchAction:'none'}} onPointerDown={gStart('zoom')} onPointerMove={gMove} onPointerUp={gEnd} onPointerCancel={gEnd} onDoubleClick={onDbl}/>}
+        {view.map((_,i)=><rect key={i} x={cx(i)-step/2} y={T} width={step} height={PH} fill="transparent" style={gesture?{cursor:'grab',touchAction:'pan-y'}:undefined} onMouseEnter={()=>setHover(i)} onPointerDown={gesture?(e)=>{setHover(i);gStart('pan')(e);}:()=>setHover(i)} onPointerMove={gesture?gMove:undefined} onPointerUp={gesture?gEnd:undefined} onPointerCancel={gesture?gEnd:undefined}/>)}
+        {m>1&&!gesture&&<rect x={L} y={BASE} width={PW} height={B} fill="transparent" style={{cursor:'ew-resize',touchAction:'pan-y'}} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={()=>setDrag(null)} onDoubleClick={onDbl}/>}
+        {n>1&&gesture&&<rect x={L} y={BASE} width={PW} height={B} fill="transparent" style={{cursor:'ew-resize',touchAction:'none'}} onPointerDown={gStart('zoom')} onPointerMove={gMove} onPointerUp={gEnd} onPointerCancel={gEnd} onDoubleClick={onDbl}/>}
       </svg>
       {hv!=null&&<div className="es-tip" style={tipRight?{left:`${(cx(hv)+step/2+8)/VW*100}%`}:{right:`${(VW-cx(hv)+step/2+8)/VW*100}%`}}><div className="es-tip-x">{view[hv].x}</div>{visible.filter(k=>view[hv][k]!=null).sort((a,b)=>view[hv][b]-view[hv][a]).map(k=><div key={k} className="es-tip-r"><span><i style={{background:color(k,keys.indexOf(k))}}/>{k}</span><b>{f(view[hv][k])}</b></div>)}{stacked&&stacks[hv].total!=null&&<div className="es-tip-r es-tip-t"><span>합계</span><b>{f(stacks[hv].total)}</b></div>}</div>}
     </div>
