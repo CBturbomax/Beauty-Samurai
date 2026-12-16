@@ -51,7 +51,7 @@ export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialH
   const [hover,setHover]=useState<number|null>(null);
   const [drag,setDrag]=useState<[number,number]|null>(null);
   const svgRef=useRef<SVGSVGElement>(null);
-  const slideRef=useRef<{mode:'lo'|'hi'|'pan';x0:number;a:number;b:number}|null>(null);
+  const slideRef=useRef<{mode:'zoom'|'pan';x0:number;a:number;b:number}|null>(null);
   useEffect(()=>{setHover(null);},[n,rows[0]?.x,rows.at(-1)?.x]);
   const winLab=link?link.win:own;
   /* label window -> indices; a start before this chart's first row clamps to the start */
@@ -70,7 +70,7 @@ export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialH
   const horiz=view.every(r=>textW(r.x,AX)+8<=step0);
   const xFs=horiz?AX:Math.max(9,Math.min(12,step0*.85));
   const tierInfo=tiers?view.map(r=>{let m=/^(\d+)년 (\d+)월$/.exec(r.x);if(m)return {top:String(+m[2]),yr:'20'+m[1]};m=/^(\d)Q(\d+)$/.exec(r.x);return m?{top:m[1]+'Q',yr:'20'+m[2]}:{top:r.x,yr:''};}):null;
-  const B=tiers?52:horiz?40:Math.ceil(Math.max(0,...view.map(r=>textW(r.x,xFs))))+14,SL=slider&&n>1?46:0,H=T+PH+B+SL,BASE=T+PH;
+  const B=tiers?52:horiz?40:Math.ceil(Math.max(0,...view.map(r=>textW(r.x,xFs))))+14,SL=0,H=T+PH+B+SL,BASE=T+PH;
 
   const dock=useContext(DockCtx),panelTitle=useContext(PanelTitle),tableTitle=table??panelTitle,id=useId();
   useEffect(()=>()=>dock?.(id,null),[dock,id]);
@@ -127,6 +127,14 @@ export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialH
   const onDown=(e:React.PointerEvent)=>{if(m<2)return;(e.target as Element).setPointerCapture?.(e.pointerId);const i=at(e.clientX);setDrag([i,i]);};
   const onMove=(e:React.PointerEvent)=>{if(drag)setDrag([drag[0],at(e.clientX)]);};
   const onUp=()=>{if(!drag)return;const [a,b]=drag;setDrag(null);if(b>a){hist.push([view[0].x,view[last].x]);setWin([view[a].x,view[b].x]);}else if(b<a)setWin(hist.pop()??null);};
+  /* tiers charts: no period bar — drag the date axis right to zoom in / left to zoom out (newest month stays put), drag inside the chart to move along time */
+  const vx=(clientX:number)=>{const r=svgRef.current!.getBoundingClientRect();return (clientX-r.left)/r.width*VW;};
+  const gStart=(mode:'zoom'|'pan')=>(e:React.PointerEvent)=>{(e.target as Element).setPointerCapture?.(e.pointerId);slideRef.current={mode:mode as any,x0:vx(e.clientX),a:lo,b:hi};};
+  const gMove=(e:React.PointerEvent)=>{const d=slideRef.current as any;if(!d)return;const dx=vx(e.clientX)-d.x0;let na=d.a,nb=d.b;const len=d.b-d.a+1;
+    if(d.mode==='zoom'){const nl=Math.max(6,Math.min(n,Math.round(len*Math.exp(-dx/420))));na=nb-nl+1;if(na<0){na=0;nb=Math.min(n-1,nl-1);}}
+    else{if(Math.abs(dx)<4)return;const k=Math.round(-dx/step);na=Math.max(0,Math.min(n-len,d.a+k));nb=na+len-1;setHover(null);}
+    if(na!==lo||nb!==hi)setWin([rows[na].x,rows[nb].x]);};
+  const gEnd=()=>{slideRef.current=null;};
   const onDbl=()=>{hist.length=0;setWin(null);};
 
   return <>
@@ -153,21 +161,9 @@ export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialH
         {kind==='선'&&visible.map(k=>{const c=color(k,keys.indexOf(k)),bold=['전체','3사 합산'].includes(k);return <g key={k}><path d={linePath(k)} fill="none" stroke={c} strokeWidth={bold?3.2:2.6} strokeLinejoin="round"/>{view.map((r,i)=>r[k]==null?null:<circle key={i} cx={cx(i)} cy={y(cl(r[k]))} r={hv===i?6:m<=40?3.6:2.4} fill={c}/>)}</g>})}
         {labs.map((l:any,i)=><text key={i} x={l.x} y={l.y+FS*.36} textAnchor="middle" fill={l.c} className={stacked?'es-vn es-bare':'es-vn'} {...(l.fit&&l.fit<textW(l.t,FS)?{textLength:l.fit,lengthAdjust:'spacingAndGlyphs'}:{})}>{l.t}</text>)}
         {ends.map(e=><text key={e.k} x={W-R+8} y={e.y-(e.lines.length-1)*8.5+5} fill={e.c} className="es-end">{e.lines.map((s,i)=><tspan key={i} x={W-R+8} dy={i?17:0}>{s}</tspan>)}</text>)}
-        {view.map((_,i)=><rect key={i} x={cx(i)-step/2} y={T} width={step} height={PH} fill="transparent" onMouseEnter={()=>setHover(i)} onPointerDown={()=>setHover(i)}/>)}
-        {SL>0&&(()=>{const N=n,tx=(i:number)=>L+(N<=1?0:i/(N-1))*PW,ty=BASE+B+18;const a=lo,b=hi;
-          const idx=(cx_:number)=>{const r=svgRef.current!.getBoundingClientRect();const x=(cx_-r.left)/r.width*VW;return Math.max(0,Math.min(N-1,Math.round((x-L)/PW*(N-1))));};
-          const start=(mode:'lo'|'hi'|'pan')=>(e:React.PointerEvent)=>{e.stopPropagation();e.preventDefault();(e.target as Element).setPointerCapture?.(e.pointerId);slideRef.current={mode,x0:idx(e.clientX),a,b};};
-          const move=(e:React.PointerEvent)=>{const d=slideRef.current;if(!d)return;const i=idx(e.clientX);let na=d.a,nb=d.b;if(d.mode==='lo')na=Math.min(i,d.b-1);else if(d.mode==='hi')nb=Math.max(i,d.a+1);else{const k=i-d.x0;na=Math.max(0,Math.min(N-1-(d.b-d.a),d.a+k));nb=na+(d.b-d.a);}na=Math.max(0,na);nb=Math.min(N-1,nb);setWin([rows[na].x,rows[nb].x]);};
-          const end=()=>{slideRef.current=null;};
-          const years=rows.map((r,i)=>[r.x,i] as [string,number]).filter(([x])=>/ 1월$|^1Q/.test(x));
-          return <g style={{touchAction:'none'}} onPointerMove={move} onPointerUp={end} onPointerCancel={end}>
-            <rect x={L} y={ty-4} width={PW} height={8} fill="#232d38"/>
-            {years.map(([x,i])=><g key={x}><line x1={tx(i)} x2={tx(i)} y1={ty-8} y2={ty+8} stroke="#3a4654"/><text x={tx(i)+3} y={ty+22} className="es-slide-yr">{(/^1Q/.test(x)?x.slice(2):x.slice(0,2))+'년'}</text></g>)}
-            <rect x={tx(a)} y={ty-6} width={Math.max(2,tx(b)-tx(a))} height={12} fill="rgba(255,203,5,.35)" style={{cursor:'grab'}} onPointerDown={start('pan')}/>
-            <rect className="es-handle" x={tx(a)-6} y={ty-12} width={12} height={24} fill="#FFCB05" style={{cursor:'ew-resize'}} onPointerDown={start('lo')}/>
-            <rect className="es-handle" x={tx(b)-6} y={ty-12} width={12} height={24} fill="#FFCB05" style={{cursor:'ew-resize'}} onPointerDown={start('hi')}/>
-          </g>;})()}
-        {m>1&&<rect x={L} y={BASE} width={PW} height={B} fill="transparent" style={{cursor:'ew-resize',touchAction:'pan-y'}} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={()=>setDrag(null)} onDoubleClick={onDbl}/>}
+        {view.map((_,i)=><rect key={i} x={cx(i)-step/2} y={T} width={step} height={PH} fill="transparent" style={tiers?{cursor:slideRef.current?.mode==='pan'?'grabbing':'grab',touchAction:'pan-y'}:undefined} onMouseEnter={()=>setHover(i)} onPointerDown={tiers?(e)=>{setHover(i);gStart('pan')(e);}:()=>setHover(i)} onPointerMove={tiers?gMove:undefined} onPointerUp={tiers?gEnd:undefined} onPointerCancel={tiers?gEnd:undefined}/>)}
+        {m>1&&!tiers&&<rect x={L} y={BASE} width={PW} height={B} fill="transparent" style={{cursor:'ew-resize',touchAction:'pan-y'}} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={()=>setDrag(null)} onDoubleClick={onDbl}/>}
+        {n>1&&tiers&&<rect x={L} y={BASE} width={PW} height={B} fill="transparent" style={{cursor:'ew-resize',touchAction:'none'}} onPointerDown={gStart('zoom')} onPointerMove={gMove} onPointerUp={gEnd} onPointerCancel={gEnd} onDoubleClick={onDbl}/>}
       </svg>
       {hv!=null&&<div className="es-tip" style={tipRight?{left:`${(cx(hv)+step/2+8)/VW*100}%`}:{right:`${(VW-cx(hv)+step/2+8)/VW*100}%`}}><div className="es-tip-x">{view[hv].x}</div>{visible.filter(k=>view[hv][k]!=null).sort((a,b)=>view[hv][b]-view[hv][a]).map(k=><div key={k} className="es-tip-r"><span><i style={{background:color(k,keys.indexOf(k))}}/>{k}</span><b>{f(view[hv][k])}</b></div>)}{stacked&&stacks[hv].total!=null&&<div className="es-tip-r es-tip-t"><span>합계</span><b>{f(stacks[hv].total)}</b></div>}</div>}
     </div>

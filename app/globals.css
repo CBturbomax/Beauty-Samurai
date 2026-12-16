@@ -245,3 +245,4 @@ body{min-width:1060px}
 .es-slide-yr{font-size:13px;font-weight:700;fill:#8b98a5}
 .es-chart svg{user-select:none;-webkit-user-select:none}
 .es-tick-m{font-size:14px;font-weight:600;fill:#9aa6b2;font-variant-numeric:tabular-nums}.es-tick-y{font-size:15px;font-weight:800;fill:#FFFFFF}.es-seg{font-weight:700;font-variant-numeric:tabular-nums;pointer-events:none}
+.es-tip{pointer-events:none}
