@@ -163,7 +163,7 @@ export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialH
             /* number inside each stacked piece: across if it fits, else upright, else none (Earning Samurai style) */
             const t=f(v),h=y(a)-y(b),mid=(y(a)+y(b))/2,st={fontWeight:700,fill:segInk(c),pointerEvents:'none',fontVariantNumeric:'tabular-nums'} as const;let fs=12,lab=null;
             /* fill: one upright size for the whole chart, shrinking only a piece that is too short, so every piece that can hold a number gets one */
-            if(fill){const t=f(v),ok=mw(t,segFz)<=w-3&&h>=segFz+1.5;return <g key={i}>{rect}{ok?<text x={cx(i)} y={mid+segFz*.36} textAnchor="middle" className="es-seg" style={{fill:segInk(c),fontSize:segFz,fontWeight:800}}>{t}</text>:null}</g>;}
+            if(fill){const t=f(v),ok=mw(t,segFz)<=w-3&&h>=segFz+1.5;return <g key={i}>{rect}{ok?<text x={cx(i)} y={mid+segFz*.36} textAnchor="middle" className="es-seg" style={{fontSize:segFz}}>{t}</text>:null}</g>;}
             while(fs>11&&(textW(t,fs)>w-1||h<fs+2))fs--;
             if(textW(t,fs)<=w-1&&h>=fs+2)lab=<text x={cx(i)} y={mid+fs*.36} textAnchor="middle" style={{...st,fontSize:fs}}>{t}</text>;
             else{let fv=Math.min(13,Math.floor(w-1));while(fv>9&&textW(t,fv)>h-3)fv--;if(fv>=9&&textW(t,fv)<=h-3)lab=<text transform={`translate(${(cx(i)+fv*.36).toFixed(1)} ${mid.toFixed(1)}) rotate(-90)`} textAnchor="middle" style={{...st,fontSize:fv}}>{t}</text>;}
