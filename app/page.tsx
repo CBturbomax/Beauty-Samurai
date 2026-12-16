@@ -93,15 +93,12 @@ function MedicalView({range,setRange}:{range:string;setRange:(s:string)=>void}){
  const growth=useMemo(()=>rows.map((r,i)=>({x:r.x,...Object.fromEntries(['전체',...MED_KEYS].map(k=>[k,i<lag?null:yoy(r[k],rows[i-lag][k])]))})),[rows,lag]);
  const share=useMemo(()=>rows.map(r=>({x:r.x,...Object.fromEntries(MED_KEYS.map(k=>[k,r.전체?r[k]/r.전체*100:null]))})),[rows]);
  const count=rangeSlice(rows,range,lag).length;
- const [sw,setSw]=useState<[string,string]|null>(null);const sh=useRef<[string,string][]>([]);const [shid,setShid]=useState<string[]>([]);useEffect(()=>{setSw(null);sh.current.length=0;},[period]);const subLink:Link={win:sw,set:setSw,hist:sh.current,hidden:shid,setHidden:setShid};
- const subRows=useMemo(()=>periodRows(Object.fromEntries(MED_SUB.map(k=>[k,med.cats[k]])),period),[period]);const subG=useMemo(()=>yoyRows(subRows,MED_SUB.slice(0,4),lag),[subRows,lag]);
  const ms:string[]=med.months,latest=ms[ms.length-1];
  return <><div className="section-line"><h2>외국인 의료소비</h2><span className="small muted">해외발급 카드 국내 결제 · 진료과목별 · 단위 억원</span></div>
  <div className="toolbar"><Seg value={period} options={['분기','월']} onChange={setPeriod} label="집계"/><Range value={range} set={setRange}/></div>
  <TableDock><div className="charts">
  <Panel title="외국인 결제액" unit="억원" full><Chart rows={rows} keys={MED_KEYS} kind="막대" stack unit="억원" initialCount={count} link={link} legend={false} table="외국인 결제액 (진료과목별)"/><div className="yoy-head"><h4>증가율 (YoY)<span className="unit">%</span></h4></div><Chart rows={growth.slice(lag)} keys={['전체',...MED_KEYS]} kind="선" unit="%" labels plotH={185} initialCount={count} link={link} legendKeys={[...MED_KEYS,'전체']} table="외국인 결제액 YoY"/></Panel>
  <Panel title="진료과목별 비중" unit="%" full><Chart rows={share} keys={MED_KEYS} kind="선" unit="%" labels initialCount={count} table="진료과목별 비중"/></Panel>
- <Panel title="기타 진료과 세부" unit="억원" full><Chart rows={subRows} keys={MED_SUB} kind="막대" stack unit="억원" initialCount={count} link={subLink} legend={false} table="기타 진료과 세부"/><div className="yoy-head"><h4>증가율 (YoY)<span className="unit">%</span></h4></div><Chart rows={subG} keys={MED_SUB.slice(0,4)} kind="선" unit="%" labels plotH={185} clip={[-50,300]} initialCount={count} link={subLink} legendKeys={MED_SUB} table="기타 진료과 세부 YoY"/></Panel>
  {med.nations&&<MedNations period={period} range={range}/>}
  </div></TableDock>
  <div className="source">수치 출처: 한국관광데이터랩 · 의료관광 현황 · 진료과목별 의료소비 추이 (<a href={med.meta.url} target="_blank" rel="noreferrer">datalab.visitkorea.or.kr</a>). 신한카드가 제공한 비자·마스터카드·JCB·아멕스 해외발급 카드의 국내 결제액.<br/>현금·위챗페이·알리페이 등 다른 결제 수단은 빠져 있어 실제 의료소비보다 작습니다. 기타 진료과 = 대학/종합병원·치과·안과·한의학과·한약방. 매일 오전 자동 확인 · 최신 {monthLabel(latest)}.</div></>;
