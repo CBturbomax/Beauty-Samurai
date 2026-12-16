@@ -2,7 +2,7 @@ name: 뷰티사무라이 매일 갱신
 
 on:
   schedule:
-    - cron: '30 22 * * *'   # 매일 07:30 KST — 관세청 수출입(새 달·정정치), ODM 별도 손익(OpenDART). 컨콜은 여기서 못 한다(AI 판단).
+    - cron: '30 22 * * *'   # 매일 07:30 KST — 관세청 수출입(새 달·정정치), ODM 별도 손익(OpenDART), 외국인 의료소비(관광데이터랩). 컨콜은 여기서 못 한다(AI 판단).
   workflow_dispatch:
     inputs:
       mode:
@@ -45,6 +45,12 @@ jobs:
         run: |
           flag=""; [ "${{ inputs.mode }}" = "check" ] && flag="--check"; [ "${{ inputs.mode }}" = "probe" ] && flag="--probe"
           python3 scripts/update_financials.py $flag
+      - name: 외국인 의료소비 (한국관광데이터랩)
+        id: med
+        continue-on-error: true
+        run: |
+          flag=""; [ "${{ inputs.mode }}" = "check" ] && flag="--check"; [ "${{ inputs.mode }}" = "probe" ] && flag="--probe"
+          python3 scripts/update_medical.py $flag
       - name: 검사
         if: inputs.mode == '' || inputs.mode == 'run'
         run: |
@@ -62,7 +68,7 @@ jobs:
           for i in 1 2 3; do git push && break; sleep 5; git pull --rebase -q origin main; done
           gh workflow run build-tracker.yml --ref main
       - name: 실패 알림
-        if: steps.trade.outcome == 'failure' || steps.fin.outcome == 'failure'
+        if: steps.trade.outcome == 'failure' || steps.fin.outcome == 'failure' || steps.med.outcome == 'failure'
         run: |
-          echo "::error::갱신 일부 실패 — trade=${{ steps.trade.outcome }} fin=${{ steps.fin.outcome }}"
+          echo "::error::갱신 일부 실패 — trade=${{ steps.trade.outcome }} fin=${{ steps.fin.outcome }} med=${{ steps.med.outcome }}"
           exit 1
