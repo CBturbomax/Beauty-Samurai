@@ -11,10 +11,10 @@
     },
     "financials": {
       "label": "ODM 별도 손익",
-      "checkedAt": "2026-12-19T10:36:48+09:00",
+      "checkedAt": "2026-12-20T10:17:51+09:00",
       "status": "partial",
       "latest": "3Q26 · 코스맥스·한국콜마·코스메카코리아 OFS 확정",
-      "message": "2026-12-19 10:36 KST: ODM 손익 자동 확인 대기 — 저장소에 OpenDART 키(DART_KEY)가 등록되면 매일 확인합니다. 지금 값은 3Q26까지 DART 확정치."
+      "message": "2026-12-20 10:17 KST: ODM 손익 자동 확인 대기 — 저장소에 OpenDART 키(DART_KEY)가 등록되면 매일 확인합니다. 지금 값은 3Q26까지 DART 확정치."
     },
     "calls": {
       "label": "컨콜",
@@ -26,7 +26,7 @@
     },
     "medical": {
       "label": "외국인 의료소비",
-      "checkedAt": "2026-12-19T10:37:25+09:00",
+      "checkedAt": "2026-12-20T10:18:25+09:00",
       "status": "no_change",
       "latest": "2026-11 · 데이터랩 진료과목 8개",
       "message": "2026-11 합계 2,400억원 · 새 달 없음"
