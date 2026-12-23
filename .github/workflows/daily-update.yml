@@ -106,8 +106,8 @@ jobs:
           python3 scripts/validate-update.py   # 숫자 시험(node)은 뒤이어 도는 build-tracker 가 한다
       - name: 관세청이 막혔으면 다시 돌릴지 정하기
         id: retry
-        # 관세청은 깃허브 컴퓨터(주소)에 따라 끝까지 답을 안 줄 때가 있다. 같은 컴퓨터로 다시 물어도 안 되고, 새로 띄우면 바로 된다(12/23 실측) → 새 실행으로 두 번까지 다시.
-        if: inputs.mode != 'check' && inputs.mode != 'probe' && (steps.trade.outcome == 'failure' || steps.exp.outcome == 'failure' || steps.si2.outcome == 'failure')
+        # 관세청은 깃허브 컴퓨터(주소)에 따라 끝까지 답을 안 줄 때가 있다. 같은 컴퓨터로 다시 물어도 안 되고, 새로 띄우면 바로 된다(12/23 실측) → 새 실행으로 두 번까지 다시. OpenDART 도 그런 컴퓨터에선 느려서 같이 묶는다.
+        if: inputs.mode != 'check' && inputs.mode != 'probe' && (steps.trade.outcome == 'failure' || steps.exp.outcome == 'failure' || steps.si2.outcome == 'failure' || steps.fin.outcome == 'failure' || steps.si2s.outcome == 'failure')
         env:
           AGAIN: ${{ inputs.again }}
         run: |
@@ -130,8 +130,8 @@ jobs:
           # 다시 돌릴 때는 사이트를 그 실행이 만든다(같은 대기줄에서 서로 밀어내지 않게)
           if [ -n "$NEXT" ]; then gh workflow run daily-update.yml --ref "$GITHUB_REF_NAME" -f mode=run -f again="$NEXT"; else gh workflow run build-tracker.yml --ref main; fi
       - name: 실패 알림
-        # 관세청 때문이고 새 실행이 이어받았으면 실패로 치지 않는다. 세 번 다 막히거나 다른 자료가 실패하면 알린다.
-        if: steps.fin.outcome == 'failure' || steps.med.outcome == 'failure' || steps.imp.outcome == 'failure' || steps.org.outcome == 'failure' || steps.trend.outcome == 'failure' || steps.si2s.outcome == 'failure' || ((steps.trade.outcome == 'failure' || steps.exp.outcome == 'failure' || steps.si2.outcome == 'failure') && steps.retry.outputs.next == '')
+        # 관세청·OpenDART 때문이고 새 실행이 이어받았으면 실패로 치지 않는다. 세 번 다 막히거나 다른 자료가 실패하면 알린다.
+        if: steps.med.outcome == 'failure' || steps.imp.outcome == 'failure' || steps.org.outcome == 'failure' || steps.trend.outcome == 'failure' || ((steps.trade.outcome == 'failure' || steps.exp.outcome == 'failure' || steps.si2.outcome == 'failure' || steps.fin.outcome == 'failure' || steps.si2s.outcome == 'failure') && steps.retry.outputs.next == '')
         run: |
           echo "::error::갱신 일부 실패 — trade=${{ steps.trade.outcome }} fin=${{ steps.fin.outcome }} med=${{ steps.med.outcome }} imp=${{ steps.imp.outcome }} org=${{ steps.org.outcome }} exp=${{ steps.exp.outcome }} si2=${{ steps.si2.outcome }} si2s=${{ steps.si2s.outcome }} trend=${{ steps.trend.outcome }}"
           exit 1
