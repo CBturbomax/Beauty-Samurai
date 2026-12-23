@@ -44,6 +44,13 @@
       "status": "updated",
       "latest": "202611",
       "message": "2026-11까지"
+    },
+    "importsOrigin": {
+      "label": "프랑스·스페인 세관",
+      "checkedAt": "2026-12-23T13:10:46+09:00",
+      "status": "updated",
+      "latest": "프랑스 2026-10 · 스페인 2026-10",
+      "message": "프랑스 2026-10 · 스페인 2026-10 · 한국산 프랑스 31.7 · 스페인 9.5 mil EUR"
     }
   }
 }
