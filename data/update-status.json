@@ -4,17 +4,17 @@
   "datasets": {
     "trade": {
       "label": "수출입",
-      "checkedAt": "2026-12-23T23:47:31+09:00",
+      "checkedAt": "2026-12-24T07:14:30+09:00",
       "status": "no_change",
       "latest": "2026-11 · 관세청 HS3304 원장(전국·권역·172개국·수입·HS)",
-      "message": "2026-12-23 23:47 KST: 관세청 HS3304 원장 202611 조회. 새 달·정정 없음."
+      "message": "2026-12-24 07:14 KST: 관세청 HS3304 원장 202611 조회. 새 달·정정 없음."
     },
     "financials": {
       "label": "ODM 별도 손익",
-      "checkedAt": "2026-12-23T23:48:05+09:00",
+      "checkedAt": "2026-12-24T07:14:55+09:00",
       "status": "no_change",
       "latest": "3Q26 · 코스맥스·한국콜마·코스메카코리아 OFS 확정",
-      "message": "2026-12-23 23:48 KST: OpenDART 별도 손익으로 2Q26, 3Q26 대조 — 일치. 새 분기 없음."
+      "message": "2026-12-24 07:14 KST: OpenDART 별도 손익으로 2Q26, 3Q26 대조 — 일치. 새 분기 없음."
     },
     "calls": {
       "label": "컨콜",
@@ -26,49 +26,49 @@
     },
     "medical": {
       "label": "외국인 의료소비",
-      "checkedAt": "2026-12-23T23:52:54+09:00",
+      "checkedAt": "2026-12-24T07:15:46+09:00",
       "status": "no_change",
       "latest": "2026-11 · 데이터랩 진료과목 8개",
       "message": "2026-11 합계 2,400억원 · 새 달 없음"
     },
     "imports": {
       "label": "유럽·미국 수입",
-      "checkedAt": "2026-12-23T23:52:57+09:00",
+      "checkedAt": "2026-12-24T07:15:50+09:00",
       "status": "no_change",
       "latest": "미국 2026-10 · 영국 2026-10 · EU 2026-10 · 유럽 4개국 2026-09",
       "message": "새 달·정정 없음"
     },
     "exportsOfficial": {
       "label": "우리 수출(수입과 견주는 자료)",
-      "checkedAt": "2026-12-23T23:53:00+09:00",
+      "checkedAt": "2026-12-24T07:15:54+09:00",
       "status": "no_change",
       "latest": "202611",
       "message": "새 달 없음"
     },
     "importsOrigin": {
       "label": "프랑스·스페인 세관",
-      "checkedAt": "2026-12-23T23:52:59+09:00",
+      "checkedAt": "2026-12-24T07:15:54+09:00",
       "status": "no_change",
       "latest": "프랑스 2026-10 · 스페인 2026-10",
       "message": "새 달 없음"
     },
     "trends": {
       "label": "업계 트렌드(구글 검색량)",
-      "checkedAt": "2026-12-23T23:53:03+09:00",
+      "checkedAt": "2026-12-24T07:15:56+09:00",
       "status": "no_change",
       "latest": "2026-12-13 주",
       "message": "새 주·정정 없음"
     },
     "silicon2": {
       "label": "실리콘투 폴란드행 수출",
-      "checkedAt": "2026-12-23T23:53:00+09:00",
+      "checkedAt": "2026-12-24T07:15:54+09:00",
       "status": "no_change",
       "latest": "202611",
       "message": "새 달 없음"
     },
     "silicon2Sales": {
       "label": "실리콘투 분기 매출(공시)",
-      "checkedAt": "2026-12-23T23:53:01+09:00",
+      "checkedAt": "2026-12-24T07:15:55+09:00",
       "status": "no_change",
       "latest": "3Q26",
       "message": "새 보고서·정정 없음"
