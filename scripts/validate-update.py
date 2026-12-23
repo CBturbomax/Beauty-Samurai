@@ -59,6 +59,12 @@ for id,d in ed.items():
  for s in d['segments']:
   assert s['count']==sum(t['count'] for t in s['terms'])
   assert all(s.get(k) for k in ('en','ko','context','location'))
+im=read('imports');ims=im['meta']['months'];assert ims==sorted(set(ims)) and all(len(v)==len(ims) for v in im['fx'].values())
+for code,v in im['importers'].items():
+ for cat,e in v['cats'].items():
+  for g in [e['tot'],e['kr'],*e.get('org',{}).values()]:
+   for s in g.values():assert len(s)==len(ims),(code,cat);numbers(s)
+  assert len(e['rank'])==len(ims) and all(r is None or r>=1 for r in e['rank'])
 status=read('update-status')
 for v in status['datasets'].values():assert v['status'] in ('no_change','updated','partial','error','pending')
 print('Validated trade arrays, OFS financials, all call counts/excerpts, and update status.')

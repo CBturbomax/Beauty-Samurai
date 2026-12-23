@@ -2,7 +2,7 @@ name: 뷰티사무라이 매일 갱신
 
 on:
   schedule:
-    - cron: '30 22 * * *'   # 매일 07:30 KST — 관세청 수출입(새 달·정정치), ODM 별도 손익(OpenDART), 외국인 의료소비(관광데이터랩). 컨콜은 여기서 못 한다(AI 판단).
+    - cron: '30 22 * * *'   # 매일 07:30 KST — 관세청 수출입(새 달·정정치), ODM 별도 손익(OpenDART), 외국인 의료소비(관광데이터랩), 유럽·미국 화장품 수입(유로스타트·영국 HMRC·미국 Census). 컨콜은 여기서 못 한다(AI 판단).
   workflow_dispatch:
     inputs:
       mode:
@@ -22,7 +22,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 90   # 유럽·미국 수입을 처음 채울 때(미국 월별 파일 118개)만 오래 걸린다. 평소엔 몇 분
     steps:
       - uses: actions/checkout@v4
         with:
@@ -51,6 +51,12 @@ jobs:
         run: |
           flag=""; [ "${{ inputs.mode }}" = "check" ] && flag="--check"; [ "${{ inputs.mode }}" = "probe" ] && flag="--probe"
           python3 scripts/update_medical.py $flag
+      - name: 유럽·미국 화장품 수입 (유로스타트 · HMRC · Census)
+        id: imp
+        continue-on-error: true
+        run: |
+          flag=""; [ "${{ inputs.mode }}" = "check" ] && flag="--check"; [ "${{ inputs.mode }}" = "probe" ] && flag="--probe"
+          python3 -u scripts/update_imports.py $flag
       - name: 검사
         if: inputs.mode == '' || inputs.mode == 'run'
         run: |
@@ -68,7 +74,7 @@ jobs:
           for i in 1 2 3; do git push && break; sleep 5; git pull --rebase -q origin main; done
           gh workflow run build-tracker.yml --ref main
       - name: 실패 알림
-        if: steps.trade.outcome == 'failure' || steps.fin.outcome == 'failure' || steps.med.outcome == 'failure'
+        if: steps.trade.outcome == 'failure' || steps.fin.outcome == 'failure' || steps.med.outcome == 'failure' || steps.imp.outcome == 'failure'
         run: |
-          echo "::error::갱신 일부 실패 — trade=${{ steps.trade.outcome }} fin=${{ steps.fin.outcome }} med=${{ steps.med.outcome }}"
+          echo "::error::갱신 일부 실패 — trade=${{ steps.trade.outcome }} fin=${{ steps.fin.outcome }} med=${{ steps.med.outcome }} imp=${{ steps.imp.outcome }}"
           exit 1
