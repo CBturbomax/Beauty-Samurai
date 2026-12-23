@@ -59,6 +59,7 @@ header{max-width:1060px;margin:0 auto;padding:26px 20px 0}
 /* 나라 × 기간 한 장 표: 옆으로 밀지 않고 한 폭에 */
 .imp-grid{width:100%;table-layout:fixed;border-collapse:separate;font-variant-numeric:tabular-nums;font-size:13.5px;line-height:1.2}
 .imp-grid th:first-child{text-align:left;font-size:16px;font-weight:800;letter-spacing:-.03em;padding:4px 4px 4px 0;white-space:nowrap}
+.scope{display:block;width:100%;height:auto;margin:6px 0 8px}
 .imp-box{position:relative}
 .imp-grid thead tr{cursor:ew-resize;touch-action:none;user-select:none;-webkit-user-select:none}
 .imp-grid thead th{position:relative;vertical-align:bottom;padding:0 0 6px}

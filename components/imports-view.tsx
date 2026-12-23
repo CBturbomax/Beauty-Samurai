@@ -4,6 +4,7 @@ import {Seg,Range,Panel,Foot} from '@/components/panel';
 import {monthLabel,number,rangeSlice,yoy,Row} from '@/lib/beauty';
 import MirrorView from '@/components/mirror-view';
 import OriginView from '@/components/origin-view';
+import ScopeView from '@/components/scope-view';
 import data from '@/data/imports.json';
 
 /* 유럽·미국이 어느 나라 화장품(HS 3304)을 얼마나 수입하나. 자료는 scripts/update_imports.py 가 쓴다.
@@ -51,6 +52,7 @@ export default function ImportsView({range,setRange}:{range:string;setRange:(s:s
  <div className="toolbar"><Seg value={catKo} options={Object.keys(CATS)} onChange={setCat} label="품목"/><Seg value={period} options={['분기','월']} onChange={setPeriod} label="집계"/><Seg value={money} options={['달러','환율 고정']} onChange={setMoney} label="환율"/><Range value={range} set={setRange}/></div>
  <TableDock><div className="charts">
  <Panel title={`유럽·미국이 수입한 ${name} 중 한국산 비중`} unit="%" src={SRC}><Chart rows={shares} keys={SHARE.map(ko)} unit="%" initialCount={count(shares)} link={l1} pal={PAL}/></Panel>
+ <ScopeView cat={cat} name={name}/>
  <Panel title={`한국산 ${name} 수입액`} unit="mil USD" src={SRC} controls={<Seg value={kind} options={['막대','선']} onChange={setKind} label="차트 모양"/>}><Chart rows={bR} keys={big.keys} kind={kind} unit="M" initialCount={count(bR)} link={l2} legend={false} legendKeys={bAll} trim={false} pal={PAL}/></Panel>
  <Panel title={`한국산 ${name} 수입액 YoY`} unit="%" src={SRC}><Chart rows={bG} keys={bAll} unit="%" clip={BAND} initialCount={count(bR)} link={l2} trim={false} pal={PAL}/></Panel>
  <Panel title={`유럽 나라별 한국산 ${name} 수입액`} unit="mil USD" src={SRC}><Chart rows={eR} keys={euro.keys} unit="M" initialCount={count(eR)} link={l3} legend={false} trim={false} pal={PAL}/></Panel>
