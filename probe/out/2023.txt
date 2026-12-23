@@ -1,32 +1,24 @@
+  202302: 12MB / 84MB
+202302 441.9 62.9
+  202301: 8MB / 61MB
+202301 497.9 71.9
   202303: 12MB / 97MB
-202303 587.1 71.8 ['CA', 'FR', 'KR', 'IT', 'CN', 'MX', 'SE', 'GB', 'DE', 'JP', 'CH', 'BE', 'IL', 'ES', 'TW', 'HU', 'IN', 'PL', 'TH', 'AU', 'LU', 'IE', 'CO', 'ZA', 'TR']
-Traceback (most recent call last):
-  File "/home/runner/work/Beauty-Samurai/Beauty-Samurai/probe/us.py", line 6, in <module>
-    with ThreadPoolExecutor(2) as ex: r=dict(zip(ms,ex.map(one,ms)))
-                                        ~~~~^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 639, in result_iterator
-    yield _result_or_cancel(fs.pop())
-          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
-  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 311, in _result_or_cancel
-    return fut.result(timeout)
-           ~~~~~~~~~~^^^^^^^^^
-  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 450, in result
-    return self.__get_result()
-           ~~~~~~~~~~~~~~~~~^^
-  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 395, in __get_result
-    raise self._exception
-  File "/usr/lib/python3.14/concurrent/futures/thread.py", line 86, in run
-    result = ctx.run(self.task)
-  File "/usr/lib/python3.14/concurrent/futures/thread.py", line 73, in run
-    return fn(*args, **kwargs)
-  File "/home/runner/work/Beauty-Samurai/Beauty-Samurai/probe/us.py", line 5, in one
-    d=U.us_try(m); print(m, d and round(sum(sum(v.values()) for v in d.values())/1e6,1), d and round(sum(d.get('KR',{}).values())/1e6,1), d and [k for k in sorted(d,key=lambda k:-sum(d[k].values()))[:25]], flush=True); return d
-  File "/home/runner/work/Beauty-Samurai/Beauty-Samurai/scripts/update_imports.py", line 275, in us_try
-    return us_month(m)
-  File "/home/runner/work/Beauty-Samurai/Beauty-Samurai/scripts/update_imports.py", line 244, in us_month
-    src = Remote(us_url(m))
-  File "/home/runner/work/Beauty-Samurai/Beauty-Samurai/scripts/update_imports.py", line 198, in __init__
-    r = self.ask('bytes=0-0')
-  File "/home/runner/work/Beauty-Samurai/Beauty-Samurai/scripts/update_imports.py", line 207, in ask
-    raise RuntimeError(f'부분 받기가 안 됨({r.status})')
-RuntimeError: 부분 받기가 안 됨(200)
+202303 587.1 71.8
+  202304: 12MB / 106MB
+202304 537.6 96.6
+  202306: 12MB / 123MB
+202306 593.8 90.0
+  202307: 12MB / 130MB
+202307 597.5 120.2
+  202308: 12MB / 138MB
+202308 612.2 86.5
+  202309: 16MB / 143MB
+202309 525.0 103.2
+  202310: 16MB / 150MB
+202310 628.8 119.2
+  202311: 16MB / 155MB
+202311 515.2 95.8
+  202312: 16MB / 160MB
+202312 532.9 95.2
+  202305: 12MB / 115MB
+202305 596.7 89.4
