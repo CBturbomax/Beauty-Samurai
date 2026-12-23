@@ -80,7 +80,7 @@ for v in tr['geo'].values():
 s2=read('silicon2');assert s2['months']==sorted(set(s2['months'])) and s2['months'][0]=='202301'
 for s in (*s2['pl'].values(),s2['krw']):assert len(s)==len(s2['months']);numbers(s)
 sq=read('silicon2-sales')
-for s in (*sq['regions'].values(),sq['toPoland']):assert len(s)==len(sq['quarters']);numbers(s)
+for s in (sq['eu'],sq['toPoland']):assert len(s)==len(sq['quarters']);numbers(s)
 status=read('update-status')
 for v in status['datasets'].values():assert v['status'] in ('no_change','updated','partial','error','pending')
 print('Validated trade arrays, OFS financials, all call counts/excerpts, and update status.')

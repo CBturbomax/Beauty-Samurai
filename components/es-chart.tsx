@@ -40,7 +40,7 @@ export function useLink(reset:string,off:string[]=[]):Link{const [win,set]=useSt
 /* YoY 행을 금액 행과 같은 기간으로: 값 없는 앞뒤 칸은 빈칸으로 둔다. 금액이 하나도 없는 끝 기간은 둘 다 뺀다 */
 export function pairRows(amount:Row[],growth:Row[],keys:string[]):[Row[],Row[]]{let n=amount.length;while(n>1&&keys.every(k=>amount[n-1][k]==null))n--;const a=amount.slice(0,n),m=new Map(growth.map(r=>[r.x,r]));return [a,a.map(r=>m.get(r.x)??{x:r.x})];}
 
-type Props={rows:Row[];keys:string[];kind?:string;unit?:string;stack?:boolean;initialHidden?:string[];initialCount?:number;link?:Link;legend?:boolean;legendKeys?:string[];table?:string;clip?:[number,number];pal?:Record<string,string>;h?:number;hm?:number;trim?:boolean;zero?:boolean;/* 맨 아래 표에 넣을 행(주간 차트의 월별 표) */tableRows?:Row[];
+type Props={rows:Row[];keys:string[];kind?:string;unit?:string;stack?:boolean;initialHidden?:string[];initialCount?:number;link?:Link;legend?:boolean;legendKeys?:string[];table?:string;clip?:[number,number];pal?:Record<string,string>;h?:number;hm?:number;trim?:boolean;zero?:boolean;
  /* 예전 이름 — 받아도 쓰지 않는다 */ labels?:boolean;plotH?:number;fill?:boolean;slider?:boolean;gesture?:boolean};
 
 /* 표는 차트 밑이 아니라 페이지 맨 아래에 모은다 */
@@ -120,6 +120,10 @@ function layout(o:{view:Row[];keys:string[];col:(k:string)=>string;names:string[
   const slim=bar&&long&&step*1.8<todo.reduce((a,q)=>a+tw(fmt(q.v,pct),bz),0)/Math.max(todo.length,1),ty=new Map(todo.map(q=>[q.i,q.y]));
   const peak=(q:{i:number;y:number})=>{const a=ty.get(q.i-1)??q.y,b=ty.get(q.i+1)??q.y;return (a+b)/2-q.y;};
   const tol=bar&&long?step*.35:1,cover=(q:Box)=>tops.reduce((c,b)=>c+(q[0]<b[2]-tol&&q[2]>b[0]+tol&&q[3]>b[1]+1?1:0),0);
+  /* 막대 숫자는 제 막대 바로 위에 붙인다: 서로 안 겹칠 때까지 모두 같이 조금씩 줄인다. 그래도 겹치는 것만 위로 띄운다 */
+  if(bar&&!slim&&todo.length){let few=1e9;const from=bz,floor=Math.min(from,Math.max(m?8.5:10.5,from*(stacked?.9:.7)));
+    for(let f=from;f>=floor-.01;f-=.25){const put:Box[]=todo.map(({i,v,y:py})=>{const zz=f*(o.latest&&i===N-1?1.16:1),W=tw(fmt(v,pct),zz),hh=zz*.76,cx=Math.max(l+W/2-(m?4:6),Math.min(X(i),w-r+(named?W*.5:0),w-W/2-1)),by=py+(v<0?hh+4:-5);return [cx-W/2-.5,by-hh-1,cx+W/2+.5,by+1];});
+      const c=put.reduce((a,p,i)=>a+(hit(p)||cover(p)||put.some((q,j)=>j<i&&p[0]<q[2]&&p[2]>q[0]&&p[1]<q[3]&&p[3]>q[1])?1:0),0);if(c<few){few=c;bz=f;}if(!c)break;}}
   /* 촘촘할 때: 꼭짓점은 바깥쪽에, 가까이 붙은 두 선은 위 선 숫자를 위로·아래 선 숫자를 아래로. 자리가 모자라면 꼭짓점부터 채운다 */
   const pt=new Map<string,number>(),byI:{k:string;y:number}[][]=view.map(()=>[]);if(dense)todo.forEach(q=>{pt.set(q.k+q.i,q.y);byI[q.i].push({k:q.k,y:q.y});});
   const bend=(q:{k:string;i:number;y:number})=>{const a=pt.get(q.k+(q.i-1)),b=pt.get(q.k+(q.i+1));return a==null&&b==null?0:((a??b!)+(b??a!))/2-q.y;};
@@ -144,7 +148,7 @@ function layout(o:{view:Row[];keys:string[];col:(k:string)=>string;names:string[
   return {w,H,l,step,t,bt,html:`<g fill="#fff">${h}${top}</g>`};
 }
 
-export function Chart({rows:allRows,keys,kind='선',unit='',initialHidden=[],initialCount,link,legend=true,legendKeys,table,clip,pal,h,hm,trim=true,zero=false,tableRows}:Props){
+export function Chart({rows:allRows,keys,kind='선',unit='',initialHidden=[],initialCount,link,legend=true,legendKeys,table,clip,pal,h,hm,trim=true,zero=false}:Props){
   const phone=usePhone(),pcol=(k:string)=>pal?.[k]??color(k,(legendKeys??keys).indexOf(k));
   const [,setFontTick]=useState(0);useEffect(()=>{let on=true;Promise.all([document.fonts?.load("800 16px '42dot Sans'"),document.fonts?.load("700 16px '42dot Sans'",'가나다 24년')]).then(()=>on&&setFontTick(t=>t+1)).catch(()=>{});return()=>{on=false};},[]);
   const fontsReady=typeof document!=='undefined'&&!!document.fonts?.check("800 16px '42dot Sans'");
@@ -174,7 +178,7 @@ export function Chart({rows:allRows,keys,kind='선',unit='',initialHidden=[],ini
 
   const dock=useContext(DockCtx),panelTitle=useContext(PanelTitle),slot=useContext(LegendSlot),tableTitle=table??panelTitle,id=useId();
   useEffect(()=>()=>dock?.(id,null),[dock,id]);
-  useEffect(()=>{if(dock&&tableTitle)dock(id,{title:tableTitle,rows:tableRows??view,allRows:tableRows??rows,keys:visible,allKeys:keys,unit,pal});},[dock,id,tableTitle,tableRows??view,visible.join('|'),keys.join('|'),unit]);
+  useEffect(()=>{if(dock&&tableTitle)dock(id,{title:tableTitle,rows:view,allRows:rows,keys:visible,allKeys:keys,unit,pal});},[dock,id,tableTitle,view,visible.join('|'),keys.join('|'),unit]);
 
   const at=(e:RPE)=>{const r=svgRef.current!.getBoundingClientRect();return Math.max(0,Math.min(view.length-1,Math.floor(((e.clientX-r.left)/r.width*L.w-L.l)/L.step)));};
   const hv=hov==null?-1:view.findIndex(r=>r.x===hov),hot=hv>=0&&visible.some(k=>view[hv][k]!=null);
