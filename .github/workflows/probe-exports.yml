@@ -1,0 +1,17 @@
+name: 우리 수출 자료 시험 (임시)
+on:
+  push:
+    branches: [claude/project-thread-g1rdw0]
+    paths: ['scripts/update_exports.py']
+permissions:
+  contents: write
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 -u scripts/update_exports.py
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data; git commit -qm "시험: 우리 수출 자료"; git pull -q --rebase; git push
