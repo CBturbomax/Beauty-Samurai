@@ -1,0 +1,14 @@
+name: 프랑스·스페인 통계 시험 (임시)
+on:
+  push:
+    branches: [claude/project-thread-g1rdw0]
+    paths: ['scripts/probe_fres.py']
+permissions:
+  contents: read
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -u scripts/probe_fres.py
