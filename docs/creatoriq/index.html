@@ -6,97 +6,63 @@
 <title>CreatorIQ 뷰티 TOP10 · 전 지표 · 23.08~26.11</title>
 <meta name="claude:search" content="CreatorIQ 월간 TOP10 리더보드 중 스킨케어·색조·뷰티 전체를 지역별로 모은 표. EMV, 노출, 도달, 참여, 크리에이터 수, 게시물, 유지율까지 23년 8월부터 26년 11월까지 월별로 본다. 상위 5·10개나 고른 브랜드를 색으로 강조해 볼 수 있다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0f1419;--card:#161d25;--box:#1b232c;--line:#2a3540;--y:#FFCB05;--t:#fff;--m:rgba(255,255,255,.55)}
+/* 테크사무라이와 같은 글씨·색·여백. 브랜드 색(태블로 10색 고정)과 칸을 꽉 채우는 모양은 CB 가 고른 그대로 */
+:root{--bg:#0f1419;--card:#161d25;--box:#1b232c;--line:#2a3540;--y:#FFCB05;--t:#fff;--m:#fff}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{background:var(--bg);color:var(--t);font-family:'42dot Sans',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:16px;line-height:1.6;padding:36px 20px 60px}
+body{background:var(--bg);color:var(--t);font:500 18px/1.6 '42dot Sans',sans-serif;padding:26px 20px 40px}
 .wrap{max-width:1060px;margin:0 auto}
-header{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;padding-bottom:18px;border-bottom:3px solid var(--y);margin-bottom:0}
-h1{font-size:44px;font-weight:800;line-height:1.15}
-.sub{color:var(--m);margin-top:4px}
-.legend{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
-.legend span{display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:16px}
-.legend i{width:14px;height:14px;display:inline-block}
-.legend .lt{color:var(--m);font-weight:600;font-size:14px}
-.navwrap{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-bottom:28px}
+h1{font-size:31px;font-weight:800;line-height:1.25;margin-bottom:8px}
+.sub{display:none}
+.navwrap{margin-bottom:16px}
 nav.cats{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line)}
-nav.cats a{color:var(--m);text-decoration:none;padding:9px 14px;font-weight:600;font-size:15px;border-right:1px solid var(--line);white-space:nowrap}
-nav.cats a:hover{color:var(--t);background:var(--box)}
-nav.cats a.on{color:#0f1419;background:var(--y);font-weight:800}
-nav.cats a .kd{display:inline-block;width:6px;height:6px;border-radius:50%;background:#F28E2B;margin-left:6px;vertical-align:middle}
-nav.cats a.on .kd{background:#0f1419}
-nav.secs{display:flex;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line)}
-nav.hl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:7px 0}
-nav.hl .ttl{font-weight:800;color:var(--y);padding:0 10px 0 16px}
-nav.hl button{background:var(--box);color:var(--m);border:1px solid var(--line);padding:5px 13px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;border-radius:0}
-nav.hl button:hover{color:var(--t)}
-nav.hl button.on{background:var(--y);color:#0f1419;font-weight:800;border-color:var(--y)}
-nav.hl .sep{width:1px;align-self:stretch;background:var(--line);margin:0 6px}
-nav.hl button.chip{display:inline-flex;align-items:center;gap:6px;color:#fff;background:transparent}
-nav.hl button.chip i{width:12px;height:12px;display:inline-block}
-.rgc{display:flex;align-items:center;gap:12px;margin:0 0 10px}
-.rgc b{font-weight:800;white-space:nowrap;font-size:15px}
-.dual{position:relative;flex:1;max-width:560px;height:26px}
-.dual::before{content:"";position:absolute;left:0;right:0;top:11px;height:4px;background:var(--line)}
-.dual .fill{position:absolute;top:11px;height:4px;background:#5B9BD5}
-.dual input{position:absolute;left:0;top:0;width:100%;height:26px;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none}
-.dual input::-webkit-slider-runnable-track{height:4px;background:transparent}
-.dual input::-webkit-slider-thumb{pointer-events:auto;-webkit-appearance:none;width:16px;height:22px;margin-top:-9px;background:var(--y);border:0;cursor:pointer}
-.dual input::-moz-range-track{height:4px;background:transparent}
-.dual input::-moz-range-thumb{pointer-events:auto;width:16px;height:22px;background:var(--y);border:0;border-radius:0;cursor:pointer}
-nav.secs a{color:var(--m);text-decoration:none;padding:8px 16px;font-weight:600;font-size:14px;border-right:1px solid var(--line)}
-nav.secs a:hover{color:var(--t);background:var(--box)}
-nav.secs .ttl{padding:8px 16px;font-weight:800;color:var(--y);border-right:1px solid var(--line)}
-section.sec{margin-bottom:44px;scroll-margin-top:230px}
-.card{scroll-margin-top:230px}
-.sh{display:flex;align-items:baseline;gap:14px;margin-bottom:16px;flex-wrap:wrap}
-.sh .no{font-size:36px;font-weight:800;color:var(--y)}
-.sh h2{font-size:36px;font-weight:800}
-.sh .unit{color:var(--m);font-size:17px}
-.metsw{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
-.metsw button{background:var(--box);color:var(--m);border:1px solid var(--line);padding:8px 15px;font-family:inherit;font-weight:600;font-size:15px;cursor:pointer;border-radius:0}
-.metsw button:hover{color:var(--t)}
-.metsw button.on{background:var(--y);color:#0f1419;font-weight:800;border-color:var(--y)}
-.metsw .grp{width:1px;align-self:stretch;background:var(--line);margin:2px 4px}
-.card{background:var(--card);border:1px solid var(--line);padding:18px 20px 12px;margin-bottom:18px}
-.card h3{font-size:22px;font-weight:800;margin-bottom:10px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-.card h3 small{font-size:14px;font-weight:400;color:var(--m)}
+nav.cats a{color:#fff;text-decoration:none;padding:4px 20px 6px;font-weight:800;font-size:20.5px;border-bottom:4px solid transparent;margin-bottom:-1px;white-space:nowrap}
+nav.cats a:hover{color:var(--y)}nav.cats a.on{color:var(--y);border-color:var(--y)}nav.cats a .kd{display:none}
+nav.secs{display:flex;flex-wrap:wrap;gap:0 18px;padding:8px 0 2px}
+nav.secs a{color:#fff;text-decoration:none;font-weight:700;font-size:17px}nav.secs a:hover{color:var(--y)}nav.secs .ttl{display:none}
+nav.hl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding:8px 0 0}
+nav.hl .ttl{display:none}
+nav.hl button,.metsw button{font:700 17px/1.5 '42dot Sans',sans-serif;color:#fff;background:var(--card);border:1px solid var(--line);padding:5px 13px;cursor:pointer;border-radius:0;margin:0 -1px -1px 0;position:relative}
+nav.hl button:not(.chip){margin-right:-17px}nav.hl button:hover,.metsw button:hover{color:var(--y)}
+nav.hl button.on,.metsw button.on{color:var(--y);border-color:var(--y);font-weight:800;z-index:1}
+nav.hl .sep{flex-basis:100%;height:0}
+nav.hl button.chip{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:2px 0;margin:0;font-weight:800;font-size:18px}
+nav.hl button.chip i{width:24px;height:5px;display:block}
+section.sec{margin-bottom:26px;scroll-margin-top:12px}.card{scroll-margin-top:12px}
+.metsw{display:flex;flex-wrap:wrap;margin-bottom:10px}.metsw .grp{display:none}
+.card{background:var(--card);border:1px solid var(--line);padding:20px 20px 14px;margin-bottom:18px}
+.card h3{font-size:31px;font-weight:800;line-height:1.25;margin-bottom:10px}
+.card h3 small{font-size:20px;font-weight:700;white-space:nowrap}
 .scroll{overflow:hidden}
-table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:14px}
-th,td{border:1px solid var(--line);padding:4px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-thead th{background:var(--box);color:#fff;font-weight:700;font-size:10px;text-align:center;padding:3px 0;letter-spacing:-.7px;text-overflow:clip;white-space:normal;line-height:1.15;word-break:keep-all}
-thead th.last{color:#0f1419;background:var(--t);font-weight:800}
-thead th.yr,td.yr{border-left:2px solid #4a5866}
+table{border-collapse:separate;border-spacing:1px;width:100%;table-layout:fixed}
+th,td{padding:4px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--box)}
+thead th{color:#fff;background:none;font-weight:700;font-size:10.4px;text-align:center;padding:3px 0;letter-spacing:-.9px;overflow:visible;text-overflow:clip;white-space:nowrap;line-height:1.15;cursor:ew-resize;user-select:none;-webkit-user-select:none;touch-action:none}
+thead th:first-child{cursor:default}thead th.last{color:var(--y);font-weight:800}thead th.sel{background:rgba(255,203,5,.25)}
 .rk th:first-child,.rk td:first-child{width:34px}
-.rk tbody th{background:var(--box);color:var(--m);font-weight:600;text-align:center}
-.rk tbody th{font-size:11px;padding:2px 0}
-.rk td{color:rgba(255,255,255,.75);cursor:pointer;padding:2px 1px;text-align:center;letter-spacing:-.4px;font-size:10px;line-height:1.08;white-space:normal;vertical-align:middle;height:38px}
+.rk tbody th{background:none;font-weight:800;text-align:center;font-size:13px;padding:2px 0}
+.rk td{color:#fff;cursor:pointer;padding:1px;text-align:center;letter-spacing:-.4px;font-size:10px;font-weight:700;line-height:1.1;white-space:normal;vertical-align:middle;height:40px}
 .rk td .nm{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:normal;overflow-wrap:anywhere}
-.rk td.k{font-weight:800;color:#fff}
-.rk td.hl{outline:2px solid #fff;outline-offset:-2px;color:#fff}
-.mt th:first-child,.mt td:first-child{width:128px}
-.mt tbody th{text-align:left;font-weight:600;color:rgba(255,255,255,.8);background:var(--box);font-size:12px;padding:3px 4px}
-.mt td{text-align:center;color:rgba(255,255,255,.72);font-variant-numeric:tabular-nums;font-size:10px;padding:3px 0;letter-spacing:-.5px;text-overflow:clip}
-.mt td.last{font-weight:800;color:#fff}
-.mt tr.k th,.mt tr.k td{font-weight:800;color:#fff}
+.rk td.k{font-weight:800}
+.rk td.hl{outline:3px solid var(--y);outline-offset:-3px}
+.mt{margin-top:10px}.mt thead th{font-size:9.6px;letter-spacing:-1px}.mt th:first-child,.mt td:first-child{width:128px}
+.mt tbody th{text-align:left;font-weight:800;font-size:13px;padding:3px 5px}
+.mt td{text-align:center;font-weight:700;font-variant-numeric:tabular-nums;font-size:12.5px;padding:3px 0;letter-spacing:-.6px;text-overflow:clip}
+.mt td.last{font-weight:800;color:var(--y)}
+.mt tr.k th,.mt tr.k td{font-weight:800}
 .mt tbody tr{cursor:pointer}
-.mt tbody tr:hover th,.mt tbody tr:hover td{box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 #fff}
-svg{width:100%;height:auto;display:block;font-family:inherit}
-.chartbox{overflow:hidden}
-.cnote{font-size:13px;color:var(--m);margin:2px 0 8px}
-.src{text-align:right;font-size:12.5px;color:var(--m);margin-top:6px;line-height:1.7}
-#tip{position:fixed;pointer-events:none;background:#0b1015;border:1px solid var(--line);padding:8px 12px;font-size:13.5px;line-height:1.5;opacity:0;z-index:9}
-@media(max-width:900px){h1{font-size:30px}.sh h2,.sh .no{font-size:26px}}
-@media(max-width:600px){body{padding:14px 6px 40px;font-size:14px}h1{font-size:25px}.sub{font-size:12.5px}header{padding-bottom:10px}
- .navwrap{position:static;margin-bottom:18px}nav.cats a{padding:5px 8px;font-size:13px}nav.secs a,nav.secs .ttl{padding:5px 8px;font-size:12.5px}
- nav.hl{gap:4px;padding:5px 0}nav.hl .ttl{padding:0 6px 0 8px;font-size:13px}nav.hl button{padding:3px 7px;font-size:12px}nav.hl .sep{display:none}
- .rgc{gap:8px;margin:0 2px 6px}.rgc b{font-size:12.5px}
- .sh{margin-bottom:8px}.sh h2,.sh .no{font-size:21px}section.sec{margin-bottom:28px}
- .card{padding:8px 4px 6px;margin-bottom:10px}.card h3{font-size:16px;margin:0 2px 6px}.card h3 small{font-size:11.5px}
- .metsw{gap:4px;margin-bottom:10px}.metsw button{padding:4px 7px;font-size:12px}
- .src{font-size:11px}}
+.mt tbody tr:hover td,.mt tbody tr:hover th{box-shadow:inset 0 2px 0 var(--y),inset 0 -2px 0 var(--y)}
+.chartbox{position:relative}svg{width:100%;height:auto;display:block;font-family:inherit;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.src{text-align:right;font-size:16px;font-weight:700;margin-top:6px}
+.foot{background:var(--card);border:1px solid var(--line);padding:18px 20px 12px;font-size:17px;line-height:1.65}.foot p{margin:0 0 7px;word-break:keep-all}.foot b{font-weight:800;color:var(--y);margin-right:4px}
+#tip{position:fixed;pointer-events:none;background:#0f1419;border:1px solid var(--y);padding:7px 12px;font-size:18px;font-weight:800;line-height:1.45;opacity:0;z-index:9}
+@media(max-width:1000px){.card h3{font-size:27px}}
+@media(max-width:600px){body{padding:14px 8px 30px;font-size:15px}h1{font-size:21px}
+nav.cats a{padding:4px 12px 5px;font-size:16px;border-width:3px}nav.secs{gap:0 12px;padding:6px 0 0}nav.secs a{font-size:13.5px}
+nav.hl{gap:2px 12px}nav.hl button:not(.chip){margin-right:-13px}nav.hl button,.metsw button{font-size:13.5px;padding:4px 8px}nav.hl button.chip{font-size:14.5px}nav.hl button.chip i{width:16px;height:4px}
+section.sec{margin-bottom:16px}.card{padding:12px 8px 9px;margin-bottom:11px}.card h3{font-size:20px;margin-bottom:6px}.card h3 small{font-size:14px}
+#tip{font-size:14px;padding:6px 9px}.src{font-size:12px}.foot{font-size:14px;padding:12px 8px 6px}}
 </style>
 </head>
 <body>
@@ -113,9 +79,9 @@ svg{width:100%;height:auto;display:block;font-family:inherit}
     <nav class="hl" id="hlbar"></nav>
   </div>
   <div id="main"></div>
-  <div class="src">자료: CreatorIQ Top 10 Leaderboard · 리더보드는 순위와 EMV만 공개 — 노출·도달·참여·크리에이터 수·게시물 수·EMV 유지율은 페이지 내부 데이터에서 추출<br>
-  23.08~26.04 = 웹 아카이브(Wayback Machine) 보관본(24.10.07~26.06.08 저장분, 겹치는 달은 최신 보관본 기준) · 26.05~26.11 = 현행 페이지(26.10까지 2026-11-16, 26.11은 2026-12-12 조회)<br>
-  순위 = 월별 EMV 순 · 빈칸 = 해당 월 TOP10 밖(수치 미공개) · 카테고리·지역마다 공개 시작 시점이 달라 기간이 다름 · 크리에이터당 EMV·게시물은 자체 계산치(회사 공식 수치 아님)<br>브랜드명 뒤 (Skincare)·(Fashion) 같은 카테고리 꼬리표는 떼고 하나로 합침</div>
+  <div class="foot"><p><b>자료</b> CreatorIQ Top 10 Leaderboard. 리더보드는 순위와 EMV만 공개 — 노출·도달·참여·크리에이터 수·게시물 수·EMV 유지율은 페이지 내부 데이터에서 추출했습니다.</p>
+  <p><b>기간별 출처</b> 23.08~26.04 = 웹 아카이브(Wayback Machine) 보관본(24.10.07~26.06.08 저장분, 겹치는 달은 최신 보관본 기준) · 26.05~26.11 = 현행 페이지(26.10까지 2026-11-16, 26.11은 2026-12-12 조회)</p>
+  <p><b>읽는 법</b> 순위 = 월별 EMV 순 · 빈칸 = 해당 월 TOP10 밖(수치 미공개) · 카테고리·지역마다 공개 시작 시점이 달라 기간이 다름 · 크리에이터당 EMV·게시물은 자체 계산치(회사 공식 수치 아님)</p><p><b>브랜드명</b> 이름 뒤 (Skincare)·(Fashion) 같은 카테고리 꼬리표는 떼고 하나로 합침</p></div>
 </div>
 <div id="tip"></div>
 
@@ -188,7 +154,7 @@ function scrollEnd(c){fitT(c);c.querySelectorAll('.scroll,.chartbox').forEach(s=
 /* 01 ranking grid */
 function renderRank(box,regs){
   box.innerHTML='';
-  regs.forEach(F=>mkCard(box,'rk-'+F.id,F,`<h3>${F.name}</h3>`,(c,G,body)=>{
+  regs.forEach(F=>mkCard(box,'rk-'+F.id,F,`<h3>${F.name} ${CATL()} 브랜드 순위 <small>(EMV 기준)</small></h3>`,(c,G,body)=>{
     const grid=Array.from({length:10},()=>Array(G.N).fill(''));
     for(const b in G.R)G.R[b].forEach((v,i)=>{if(v)grid[v[0]-1][i]=b});
     const rows=grid.map((row,ri)=>`<tr><th>${ri+1}위</th>${row.map((b,i)=>{
@@ -211,65 +177,54 @@ function rowOrder(G){
   return Object.keys(G.R).sort((a,b)=>key(a)-key(b));
 }
 
-/* line chart for current MET */
+/* 테크사무라이 방식 꺾은선: PC 880 판 / 폰 420 판, 점마다 숫자, 선 끝에 이름, 날짜 줄 끌기 */
+const mctx=document.createElement('canvas').getContext('2d'),tw=(t,z)=>{mctx.font=`800 ${z}px '42dot Sans',sans-serif`;return mctx.measureText(t).width};
 function chart(svg,G,met,hov){
-  svg.innerHTML='';
-  const box=svg.parentNode,W=Math.min(880,Math.max(320,Math.round(box&&box.clientWidth||1200))),P=W<600,F=P?11:14,LB=P?11.5:15;
-  const N=G.N,m=P?{l:34,r:62,t:22,b:42}:{l:50,r:162,t:30,b:58},pw=W-m.l-m.r,cw=pw/N,LV=N>30?(P?8.5:12.5):N>22?(P?10:14):LB,ONE=cw>=4.7*F;
-  let XR=1;const XMIN=P?9.5:11;while(!ONE&&XR<4&&XR*cw/2.25<XMIN)XR++;
-  const XF=ONE?F:Math.min(F,Math.max(P?7.5:9,XR*cw/2.25)),XL=Math.round(XF*1.2);
-  if(!ONE)m.b=12+2*XL*XR;const H=(P?300:480)+(m.b-(P?42:58)),ph=H-m.t-m.b;
-  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.maxWidth=W+'px';svg.style.margin='0 auto';
-  const R=G.R,x=i=>m.l+pw*(i+.5)/N;
-  const val=(a,i)=>a[i]?met.v(a[i]):null;
-  let mx=0;for(const b in R)R[b].forEach((v,i)=>{const d=v?met.v(v):null;if(d!=null&&d>mx)mx=d});if(!mx)mx=1;
-  const s=niceStep(mx/5),top=Math.ceil(mx/s)*s,y=v=>m.t+ph*(1-v/top);
-  for(let v=0;v<=top+1e-9;v+=s){el('line',{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),stroke:'#2a3540'},svg);
-    el('text',{x:m.l-(P?6:12),y:y(v)+5,'text-anchor':'end','font-size':F,fill:'rgba(255,255,255,.5)'},svg,s<1?v.toFixed(s<0.1?2:1):comma(v))}
-  G.M.forEach((mm,i)=>{const mo=+mm.slice(5);
-    {const at={x:x(i),'text-anchor':'middle','font-size':XF,fill:i===N-1?'#fff':'rgba(255,255,255,.7)','font-weight':i===N-1?800:600};
-      if(ONE)el('text',Object.assign({y:H-m.b+(P?18:24)},at),svg,mh(mm));
-      else{const r=(N-1-i)%XR,y0=H-m.b+6+XF+r*2*XL;
-        if(r)el('line',{x1:x(i),x2:x(i),y1:H-m.b+2,y2:y0-XF,stroke:'#3a4754'},svg);
-        el('text',Object.assign({y:y0},at),svg,mm.slice(2,4)+'년');el('text',Object.assign({y:y0+XL},at),svg,mo+'월')}}
-    if(mo===1&&i>0){
-      el('line',{x1:x(i)-pw/N/2,x2:x(i)-pw/N/2,y1:m.t-8,y2:H-m.b+6,stroke:'#3a4754','stroke-dasharray':'2 4'},svg)}});
-  const path=a=>{let d='',p=false;a.forEach((v,i)=>{const dv=v?met.v(v):null;if(dv==null){p=false;return}d+=(p?'L':'M')+x(i)+' '+y(dv);p=true});return d};
-  const isH=b=>b in G.HL;
-  for(const b in R)if(!isH(b)&&b!==hov)el('path',{d:path(R[b]),fill:'none',stroke:'#7a8692','stroke-width':1.2,opacity:.22},svg);
-  const shown=Object.keys(G.HL).filter(b=>R[b]);if(hov&&!isH(hov))shown.push(hov);
-  const colr=b=>G.HL[b]||'#fff';
-  const labels=Array.from({length:N},()=>[]),ends=[];
-  shown.forEach(b=>{const a=R[b],c=colr(b),on=!hov||hov===b,sw=hov===b?4:3;
-    const g=el('g',{opacity:on?1:.3},svg);
-    el('path',{d:path(a),fill:'none',stroke:c,'stroke-width':sw,'stroke-linejoin':'round'},g);
-    a.forEach((v,i)=>{const dv=v?met.v(v):null;if(dv==null)return;const cx=x(i),cy=y(dv);
-      el('circle',{cx,cy,r:4.5,fill:c},g);
-      const hit=el('circle',{cx,cy,r:12,fill:'transparent'},g);
-      hit.addEventListener('mousemove',e=>tipShow(e,`<b style="color:${c}">${esc(b)}</b> <span style="color:var(--m)">${mh(G.M[i])}</span><br>${v[0]}위 · ${met.l} ${mtip(met,v)}`));
-      hit.addEventListener('mouseleave',tipHide);
-      if(on)labels[i].push({y:cy,t:mval(met,dv),c,g});
-    });
-    let li=-1;for(let i=N-1;i>=0;i--)if(a[i]&&met.v(a[i])!=null){li=i;break}
-    if(li>=0&&on)ends.push({b,c,y:y(met.v(a[li])),x:li===N-1?W-m.r+(P?6:18):null,li,g});
-  });
-  labels.forEach((L,i)=>{L.sort((p,q)=>p.y-q.y);const placed=[];
-    L.forEach(p=>{let ly=p.y-10;if(L.some(o=>o!==p&&o.y<p.y&&p.y-o.y<26)||placed.some(q=>Math.abs(q-ly)<15))ly=p.y+20;
-      while(placed.some(q=>Math.abs(q-ly)<15))ly+=15;placed.push(ly);
-      el('text',{x:x(i),y:ly,'text-anchor':'middle','font-size':LV,'font-weight':800,fill:p.c,'paint-order':'stroke',stroke:'#161d25','stroke-width':3},p.g,p.t)})});
-  const right=ends.filter(e=>e.x!=null).sort((p,q)=>p.y-q.y);let last=-1e9;
-  const nm=b=>P&&b.length>7?b.slice(0,6)+'…':b;
-  right.forEach(e=>{e.ly=Math.max(e.y+5,last+(P?14:18));last=e.ly;el('text',{x:e.x,y:e.ly,'font-size':P?11:15,'font-weight':800,fill:e.c},e.g,nm(e.b))});
-  ends.filter(e=>e.x==null).forEach(e=>el('text',{x:x(e.li)+(P?6:12),y:e.y+5,'font-size':P?11:14,'font-weight':800,fill:e.c,'paint-order':'stroke',stroke:'#161d25','stroke-width':3},e.g,nm(e.b)));
+  const P=innerWidth<=600,W=P?420:880,H=P?420:540,N=G.N,R=G.R,isH=b=>b in G.HL,t=P?24:30,nz=P?13:19,F=P?11.5:16;
+  const val=v=>v?met.v(v):null,shown=Object.keys(G.HL).filter(b=>R[b]);if(hov&&!isH(hov)&&R[hov])shown.push(hov);
+  const lim=P?84:132,split=k=>{if(tw(k,nz)<=lim||!k.includes(' '))return[k];const w=k.split(' ');let n=1,bs=1e9;for(let i=1;i<w.length;i++){const m=Math.max(tw(w.slice(0,i).join(' '),nz),tw(w.slice(i).join(' '),nz));if(m<bs){bs=m;n=i}}return[w.slice(0,n).join(' '),w.slice(n).join(' ')]};
+  const l=P?41:56,r=Math.max(40,...Object.keys(G.HL).flatMap(split).map(s=>tw(s,nz)))+(P?17:31),step=(W-l-r)/N,X=i=>l+step*(i+.5);
+  let mx=0;for(const b in R)R[b].forEach(v=>{const d=val(v);if(d!=null&&d>mx)mx=d});if(!mx)mx=1;
+  const lab=G.M.map(mh),xz=P?Math.min(11.5,Math.max(7,step*.9)):Math.min(15,Math.max(10,step*.92)),xw=Math.max(...lab.map(s=>tw(s,xz))),flat=xw<step-3,bt=flat?(P?26:34):xw+18,base=H-bt;
+  const s=niceStep(mx/5),top=mx*1.09,y=v=>t+(base-t)*(1-v/top),colr=b=>G.HL[b]||'#fff';
+  let h='',u='';
+  for(let v=0;v<=top+1e-9;v+=s)h+=`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="${v?'#2a3540':'#53616e'}"/><text x="${l-7}" y="${y(v)+5}" text-anchor="end" font-size="${F}" font-weight="700">${s<1?v.toFixed(s<.1?2:1):comma(v)}</text>`;
+  lab.forEach((q,i)=>{h+=flat?`<text x="${X(i)}" y="${base+(P?18:25)}" text-anchor="middle" font-size="${xz}" font-weight="700">${q}</text>`:`<text transform="translate(${X(i)+xz*.35},${base+8}) rotate(-90)" text-anchor="end" font-size="${xz}" font-weight="700">${q}</text>`});
+  const path=a=>{let d='',p=0;a.forEach((v,i)=>{const q=val(v);if(q==null){p=0;return}d+=(p?'L':'M')+X(i).toFixed(1)+','+y(q).toFixed(1);p=1});return d};
+  for(const b in R)if(!shown.includes(b))h+=`<path d="${path(R[b])}" fill="none" stroke="#7a8692" stroke-width="1.2" opacity=".22"/>`;
+  const segs=[],box=[],todo=[],ends=[];
+  shown.forEach(b=>{const a=R[b],c=colr(b),on=!hov||hov===b;let last=-1;h+=`<path d="${path(a)}" fill="none" stroke="${c}" stroke-width="${P?2.3:hov===b?4:3.2}" stroke-linejoin="round" opacity="${on?1:.3}"/>`;
+    a.forEach((v,i)=>{const q=val(v);if(q==null)return;if(last===i-1&&last>=0)segs.push([X(last),y(val(a[last])),X(i),y(q)]);last=i;
+      u+=`<circle class="p" data-i="${i}" cx="${X(i).toFixed(1)}" cy="${y(q).toFixed(1)}" r="${P?(N>26?2.2:3):N>40?3:4.3}" fill="${c}" stroke="#161d25" stroke-width="1.3" opacity="${on?1:.3}"/>`;if(on)todo.push([i,q,c])});
+    if(last>=0)ends.push({b,c,y:y(val(a[last])),on})});
+  const hit=q=>box.some(k=>q[0]<k[2]&&q[2]>k[0]&&q[1]<k[3]&&q[3]>k[1]);
+  const cross=q=>segs.reduce((c,[x1,y1,x2,y2])=>{if(x2<q[0]||x1>q[2])return c;const at=x=>y1+(y2-y1)*(x-x1)/(x2-x1||1),a=at(Math.max(q[0],x1)),b=at(Math.min(q[2],x2));return c+(Math.max(a,b)>q[1]+2&&Math.min(a,b)<q[3]-2?1:0)},0);
+  const z=P?(N>26?9:N>16?10.5:12):N>30?13:N>16?15.5:18,g=P?5:8;
+  todo.sort((p,q)=>q[0]-p[0]||q[1]-p[1]).forEach(([i,v,c])=>{const tx=mval(met,v),big=i===N-1;for(const k of big?[1.16,1,.86]:[1,.86]){const zz=z*k,w=tw(tx,zz),hh=zz*.76;let best,bs=99;
+    [[0,-g],[0,g+hh],[w*.45,-g],[-w*.45,-g],[w*.45,g+hh],[-w*.45,g+hh],[0,-g-hh*1.1],[0,g+hh*2.1],[w*.5,-g-hh*1.1],[-w*.5,-g-hh*1.1],[w*.5,g+hh*2.1],[-w*.5,g+hh*2.1],[0,-g-hh*2.3],[0,g+hh*3.3]].forEach(([dx,dy],n)=>{const cx=Math.max(l+w/2-6,X(i)+dx),by=y(v)+dy,q=[cx-w/2-.5,by-hh-1,cx+w/2+.5,by+1];if(q[1]<0||q[3]>base+2||hit(q)||q[2]>W-r+(P?11:19))return;const sc=n*.35+cross(q)*1.5;if(sc<bs){bs=sc;best=[cx,by,q]}});
+    if(best){box.push(best[2]);u+=`<text x="${best[0].toFixed(1)}" y="${best[1].toFixed(1)}" text-anchor="middle" font-size="${zz.toFixed(1)}" font-weight="800" fill="${c}" stroke="#161d25" stroke-width="${P?2.5:3.5}" paint-order="stroke">${tx}</text>`;break}}});
+  const gp=P?14.5:21,E=ends.map(e=>({...e,s:split(e.b)})).sort((p,q)=>p.y-q.y),hf=e=>e.s.length*gp/2;let mn=t-gp/2;E.forEach(e=>{e.y=Math.max(e.y,mn+hf(e));mn=e.y+hf(e)});let mxx=base+gp*.3;[...E].reverse().forEach(e=>{e.y=Math.min(e.y,mxx-hf(e));mxx=e.y-hf(e)});
+  E.forEach(e=>e.s.forEach((q,j)=>u+=`<text x="${W-r+(P?14:25)}" y="${(e.y-hf(e)+gp*(j+.5)+(P?4:6)).toFixed(1)}" font-size="${nz}" font-weight="800" fill="${e.c}" opacity="${e.on?1:.3}">${esc(q)}</text>`));
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.innerHTML=`<rect class="cur" y="${t-10}" width="${step}" height="${H-t+10}" fill="#FFCB05" opacity="0"/><g fill="#fff">${h}${u}</g><rect class="rs" y="${t}" height="${H-t}" width="0" fill="#FFCB05" opacity=".16"/><rect class="ax" x="0" y="${base}" width="${W}" height="${bt}" fill="transparent" style="cursor:ew-resize;touch-action:none"/>`;
+  const at=e=>{const q=svg.getBoundingClientRect();return Math.max(0,Math.min(N-1,Math.floor(((e.clientX-q.left)/q.width*W-l)/step)))},cur=svg.querySelector('.cur'),rs=svg.querySelector('.rs'),ax=svg.querySelector('.ax');
+  const clr=()=>{cur.setAttribute('opacity',0);svg.querySelectorAll('.p[data-f]').forEach(c=>{c.setAttribute('fill',c.dataset.f);delete c.dataset.f});tipHide()};
+  svg.onpointermove=e=>{const i=at(e);clr();const L=shown.filter(b=>val(R[b][i])!=null).sort((p,q)=>val(R[q][i])-val(R[p][i]));if(!L.length)return;cur.setAttribute('x',X(i)-step/2);cur.setAttribute('opacity',.1);
+    svg.querySelectorAll(`.p[data-i="${i}"]`).forEach(c=>{c.dataset.f=c.getAttribute('fill');c.setAttribute('fill','#FFCB05')});
+    tipShow(e,mh(G.M[i])+L.map(b=>`<br><span style="color:${colr(b)}">${esc(b)} ${mtip(met,R[b][i])} · ${R[b][i][0]}위</span>`).join(''))};
+  svg.onpointerleave=clr;
+  let s0=null,s1;ax.onpointerdown=e=>{s0=s1=at(e);ax.setPointerCapture(e.pointerId)};
+  ax.onpointermove=e=>{if(s0==null)return;s1=at(e);const p=Math.min(s0,s1),q=Math.max(s0,s1);rs.setAttribute('x',X(p)-step/2);rs.setAttribute('width',p===q?0:step*(q-p+1))};
+  ax.onpointerup=()=>{if(s0==null)return;const p=s0;s0=null;tipHide();dragR(svg.closest('.card'),p,s1)};ax.onpointercancel=()=>{s0=null;rs.setAttribute('width',0)}
 }
 
 /* metric block (chart + table) for current MET */
 function renderMetric(box,regs,met){
   box.innerHTML='';
-  regs.forEach(F=>mkCard(box,'met-'+F.id,F,`<h3>${F.name} · ${met.l}<small>${met.u}${met.calc?' · 자체 계산치':''}</small></h3>`,(c,G,body)=>{
+  regs.forEach(F=>mkCard(box,'met-'+F.id,F,`<h3>${F.name} ${CATL()} ${met.l} <small>(단위: ${met.u}${met.calc?', 자체 계산':''})</small></h3>`,(c,G,body)=>{
     const rows=rowOrder(G).map(b=>{const col=G.HL[b],st=col?`style="background:${hexA(col,.18)}"`:'';
       return `<tr class="${col?'k':''}" data-b="${esc(b)}"><th ${col?`style="background:${col};color:${ink(col)}"`:''} title="${esc(b)}">${esc(b)}</th>${G.R[b].map((v,i)=>`<td class="${(i===G.N-1?'last':'')+yrCls(G,i)}" ${st}>${v?mval(met,met.v(v)):''}</td>`).join('')}</tr>`}).join('');
-    body.innerHTML=`<div class="chartbox"><svg></svg></div><div class="scroll" style="margin-top:12px"><table class="mt">${thead(G)}<tbody>${rows}</tbody></table></div>`;
+    body.innerHTML=`<div class="chartbox"><svg></svg></div><div class="scroll"><table class="mt">${thead(G)}<tbody>${rows}</tbody></table></div>`;
     const svg=body.querySelector('svg');chart(svg,G,met,null);fitT(body);
     body.querySelectorAll('tbody tr').forEach(tr=>{tr.addEventListener('mouseenter',()=>chart(svg,G,met,tr.dataset.b));tr.addEventListener('click',()=>toggleB(tr.dataset.b))});
     body.querySelector('tbody').addEventListener('mouseleave',()=>chart(svg,G,met,null))}));
@@ -300,18 +255,19 @@ function keepScroll(f){const pos=[...document.querySelectorAll('#main .card')].m
   f();pos.forEach(([id,a])=>{const c=document.getElementById(id);if(c)c.querySelectorAll('.scroll,.chartbox').forEach((x,i)=>{if(a[i]!=null)x.scrollLeft=a[i]})})}
 function view(G,ai,bi){const M=G.M.slice(ai,bi+1),R={};for(const k in G.R){const v=G.R[k].slice(ai,bi+1);if(v.some(x=>x))R[k]=v}return Object.assign({},G,{M,N:M.length,R})}
 function defR(G){let a=G.M.findIndex(m=>m>='2025-01');if(a<0)a=0;return[a,G.N-1]}
-function rgHtml(k,G){const r=CR[k]||defR(G);return `<div class="rgc"><div class="dual"><div class="fill"></div><input type="range" class="ra" min="0" max="${G.N-1}" step="1" value="${r[0]}" aria-label="시작 달"><input type="range" class="rb" min="0" max="${G.N-1}" step="1" value="${r[1]}" aria-label="끝 달"></div><b></b></div>`}
-function rgLbl(card){const G=card._F,r=CR[card.dataset.k]||defR(G),n=G.N,f=card.querySelector('.rgc .fill');
-  f.style.left=(n>1?r[0]/(n-1)*100:0)+'%';f.style.width=(n>1?(r[1]-r[0])/(n-1)*100:100)+'%';
-  card.querySelector('.rgc b').textContent=`${mh(G.M[r[0]])} ~ ${mh(G.M[r[1]])} · ${r[1]-r[0]+1}개월`}
+/* 기간: 표 머리글이나 차트 날짜 줄을 왼→오로 끌면 그 기간 확대, 오→왼은 바로 전 기간, 두 번 누르면 전체 */
+function setR(card,a,b){CR[card.dataset.k]=[a,b];card._fill()}
+function dragR(card,i,j){const n=card._F.N,r=CR[card.dataset.k]||defR(card._F);if(j>i)setR(card,r[0]+i,r[0]+j);else if(j<i){const k=r[1]-r[0]+1,a=Math.max(0,r[0]-k);setR(card,a,Math.min(n-1,a+k-1))}}
+let DG=null;
+document.addEventListener('pointerdown',e=>{const th=e.target.closest&&e.target.closest('thead th');if(!th||!th.cellIndex)return;e.preventDefault();DG={card:th.closest('.card'),row:th.parentNode,i:th.cellIndex-1,j:th.cellIndex-1}});
+document.addEventListener('pointermove',e=>{if(!DG)return;const L=[...DG.row.cells].slice(1);let j=L.findIndex(c=>e.clientX<c.getBoundingClientRect().right);if(j<0)j=L.length-1;DG.j=j;const p=Math.min(DG.i,j),q=Math.max(DG.i,j);L.forEach((c,k)=>c.classList.toggle('sel',p!==q&&k>=p&&k<=q))});
+document.addEventListener('pointerup',()=>{if(!DG)return;const d=DG;DG=null;[...d.row.cells].forEach(c=>c.classList.remove('sel'));dragR(d.card,d.i,d.j)});
+document.addEventListener('pointercancel',()=>{if(DG)[...DG.row.cells].forEach(c=>c.classList.remove('sel'));DG=null});
+document.addEventListener('dblclick',e=>{const t=e.target.closest&&e.target.closest('thead,.chartbox');if(t){const c=t.closest('.card');setR(c,0,c._F.N-1)}});
 function cardView(card){const G=card._F,r=CR[card.dataset.k]||defR(G);return view(G,r[0],r[1])}
 function mkCard(box,id,G,h3,fill){const c=document.createElement('div');c.className='card';c.id=id;c.dataset.k=id;c._F=G;
-  c.innerHTML=h3+rgHtml(id,G)+'<div class="body"></div>';box.appendChild(c);c._fill=()=>{c._V=cardView(c);fill(c,c._V,c.querySelector('.body'))};rgLbl(c);c._fill();return c}
+  c.innerHTML=h3+'<div class="body"></div><div class="src">자료: CreatorIQ</div>';box.appendChild(c);c._fill=()=>{c._V=cardView(c);fill(c,c._V,c.querySelector('.body'))};c._fill();return c}
 let rgT=0;
-document.addEventListener('input',e=>{const t=e.target;if(!t.matches||!t.matches('.rgc input'))return;
-  const card=t.closest('.card'),w=t.parentNode,ra=w.querySelector('.ra'),rb=w.querySelector('.rb');let a=+ra.value,b=+rb.value;
-  if(a>b){if(t===ra)a=b;else b=a;ra.value=a;rb.value=b}
-  CR[card.dataset.k]=[a,b];rgLbl(card);cancelAnimationFrame(rgT);rgT=requestAnimationFrame(()=>card._fill())});
 let rzW=innerWidth;addEventListener('resize',()=>{if(Math.abs(innerWidth-rzW)<40)return;rzW=innerWidth;cancelAnimationFrame(rgT);rgT=requestAnimationFrame(redraw)});
 function redraw(){const regs=window._regs,act=paint(regs);hlBar(act);
   keepScroll(()=>{renderRank($('#rank'),regs);renderMetric($('#met'),regs,MET)})}
@@ -325,7 +281,7 @@ $('#hlbar').addEventListener('click',e=>{const t=e.target.closest('button');if(!
   else if(h==='none'){HS.top=0;HS.kb=false;HS.picks.clear();HS.off.clear()}
   redraw()});
 
-let CUR=null;
+let CUR=null;const CATL=()=>CATS.find(c=>c[0]===CUR)[1];
 function show(cat){
   if(!RAW[cat])cat=CATS.find(c=>RAW[c[0]])[0];
   CUR=cat;
@@ -339,12 +295,12 @@ function show(cat){
   $('#title').textContent=`CreatorIQ ${label} TOP10`;
   $('#subt').textContent=`${s0.slice(0,4)}년 ${+s0.slice(5)}월 ~ ${s1.slice(0,4)}년 ${+s1.slice(5)}월 · ${full.map(G=>G.name).join(' / ')} · 순위는 EMV 기준 · 지표 9종`;
   document.title=`CreatorIQ ${label} TOP10`;
-  $('#secs').innerHTML=`<span class="ttl">${label}</span><a href="#s1">브랜드 랭킹</a><a href="#s2">지표별 추이</a>`+
+  $('#secs').innerHTML=`<span class="ttl">${label}</span><a href="#s1">브랜드 순위</a><a href="#s2">지표별 추이</a>`+
     (full.length>1?full.map(G=>`<a href="#met-${G.id}" style="font-weight:400">${G.name}</a>`).join(''):'');
   const sw=METRICS.map((m,i)=>`${i===6?'<div class="grp"></div>':''}<button data-m="${m.k}" class="${m.k===MET.k?'on':''}">${m.l}</button>`).join('');
   const main=$('#main');main.innerHTML=`
-  <section class="sec" id="s1"><div class="sh"><span class="no">01</span><h2>브랜드 랭킹</h2></div><div id="rank"></div></section>
-  <section class="sec" id="s2"><div class="sh"><span class="no">02</span><h2>지표별 추이</h2></div><div class="metsw" id="metsw">${sw}</div><div id="met"></div></section>`;
+  <section class="sec" id="s1"><div id="rank"></div></section>
+  <section class="sec" id="s2"><div class="metsw" id="metsw">${sw}</div><div id="met"></div></section>`;
   renderRank($('#rank'),regs);
   renderMetric($('#met'),regs,MET);
   $('#metsw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
@@ -358,6 +314,7 @@ document.querySelector('#cats').addEventListener('click',e=>{const a=e.target.cl
   try{history.replaceState(null,'','#'+a.dataset.c)}catch(_){}
   show(a.dataset.c);window.scrollTo({top:0})});
 show((location.hash||'').slice(1)||'skincare');
+document.fonts&&Promise.all([document.fonts.load("800 16px '42dot Sans'"),document.fonts.load("700 16px '42dot Sans'",'가나 25년')]).then(()=>redraw()).catch(()=>{});
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(RAW[h]&&h!==CUR)show(h)});
 </script>
 </body>
