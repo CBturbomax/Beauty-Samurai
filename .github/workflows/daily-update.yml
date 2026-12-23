@@ -32,6 +32,7 @@ jobs:
           python-version: '3.12'
       - name: 관세청 수출입 (tradedata.go.kr)
         id: trade
+        timeout-minutes: 20   # 관세청이 가끔 답을 안 준다 — 다른 칸까지 붙잡지 않게
         continue-on-error: true
         run: |
           flag=""; [ "${{ inputs.mode }}" = "check" ] && flag="--check"; [ "${{ inputs.mode }}" = "probe" ] && flag="--probe"
