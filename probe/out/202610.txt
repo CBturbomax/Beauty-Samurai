@@ -1,3 +1,0 @@
-202610 200 245871316 application/zip
-87031808 121 초
-202610 ERR BadZipFile('File is not a zip file') 121

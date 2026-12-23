@@ -5,3 +5,4 @@ def one(m):
     d=U.us_try(m); print(m, d and round(sum(sum(v.values()) for v in d.values())/1e6,1), d and round(sum(d.get('KR',{}).values())/1e6,1), d and [k for k in sorted(d,key=lambda k:-sum(d[k].values()))[:25]], flush=True); return d
 with ThreadPoolExecutor(2) as ex: r=dict(zip(ms,ex.map(one,ms)))
 json.dump({m:d for m,d in r.items() if d},open(f'/tmp/us-{y}.json','w'))
+# r2

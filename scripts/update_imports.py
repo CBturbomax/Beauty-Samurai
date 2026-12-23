@@ -14,7 +14,7 @@
   - 하나라도 못 받거나 검사를 통과 못 하면 아무것도 쓰지 않고 실패로 끝낸다(기존 값 유지, 다음 날 다시).
 표준 라이브러리만 쓴다.   --check 바뀔 것만 출력   --probe 새 자료가 나왔는지만 출력   --force 새 자료가 없어도 전부 다시 받기
 """
-import argparse, csv, datetime, io, json, os, re, statistics, sys, tempfile, time, urllib.error, urllib.parse, urllib.request, zipfile
+import argparse, csv, datetime, http.client, io, json, os, re, statistics, sys, time, urllib.error, urllib.parse, urllib.request, zipfile
 from collections import defaultdict
 from pathlib import Path
 
@@ -189,36 +189,84 @@ def us_url(m):
     return f'https://www.census.gov/trade/downloads/{m[:4]}/Merch/im_m/IMDB{m[2:]}.ZIP'
 
 
+class Remote(io.RawIOBase):
+    """인터넷에 있는 ZIP 을 통째로 받지 않고(한 달 200MB) 필요한 자리만 4MB 씩 읽는다."""
+    STEP = 4 << 20
+
+    def __init__(self, url):
+        self.url, self.pos, self.buf, self.at, self.got = url, 0, b'', 0, 0
+        r = self.ask('bytes=0-0')
+        self.size = int(r.headers['Content-Range'].split('/')[1])
+
+    def ask(self, rng):
+        err = None
+        for i in range(4):
+            try:
+                r = urllib.request.urlopen(urllib.request.Request(self.url, headers={'User-Agent': UA, 'Range': rng}), timeout=120)
+                if r.status != 206:
+                    raise RuntimeError(f'부분 받기가 안 됨({r.status})')
+                r.data = r.read()
+                return r
+            except urllib.error.HTTPError as e:
+                if e.code in (403, 404):
+                    raise
+                err = e
+            except (urllib.error.URLError, OSError, http.client.HTTPException) as e:
+                err = e
+            time.sleep(10 * (i + 1))
+        raise RuntimeError(f'{self.url} {rng} 실패: {err}')
+
+    readable = seekable = lambda self: True
+
+    def seek(self, n, how=0):
+        self.pos = n if how == 0 else self.pos + n if how == 1 else self.size + n
+        return self.pos
+
+    def tell(self):
+        return self.pos
+
+    def readinto(self, b):
+        if self.pos >= self.size:
+            return 0
+        if not self.at <= self.pos < self.at + len(self.buf):
+            want = self.STEP if len(b) > 1024 or self.pos < self.size - (1 << 20) else 1 << 20
+            self.buf, self.at = self.ask(f'bytes={self.pos}-{min(self.size, self.pos + want) - 1}').data, self.pos
+            self.got += len(self.buf)
+        x = self.buf[self.pos - self.at:][:len(b)]
+        b[:len(x)] = x
+        self.pos += len(x)
+        return len(x)
+
+
 def us_month(m):
-    """한 달 파일에서 3304 만 골라 {나라: {hs6: 달러}}. 자리: 품목 1~10, 나라 11~14, 연월 23~28, 일반수입액(gen_val_mo) 179~193."""
-    with tempfile.TemporaryDirectory() as t:
-        p = os.path.join(t, 'a.zip')
-        req = urllib.request.Request(us_url(m), headers={'User-Agent': UA})
-        with urllib.request.urlopen(req, timeout=600) as r, open(p, 'wb') as f:
-            if 'html' in (r.headers.get('Content-Type') or ''):
-                return None
-            while b := r.read(1 << 20):
-                f.write(b)
-        with zipfile.ZipFile(p) as z:
-            name = {n.upper().split('/')[-1]: n for n in z.namelist()}
-            find = lambda k: name[k + '.TXT']   # 예전 파일에는 같은 이름의 설명서(.LAY)도 들어 있다
-            cty = {}
-            for ln in z.read(find('COUNTRY')).decode('latin1').splitlines():
-                if ln[:4].isdigit():
-                    cty[ln[:4]] = ln[11:].strip().upper()
-            d, n = defaultdict(lambda: defaultdict(int)), 0
-            with z.open(find('IMP_DETL')) as f:
-                for ln in f:
-                    if ln[:4] != b'3304':
-                        continue
-                    if ln[22:28].decode() != m:
-                        raise RuntimeError(f'미국 {m} 파일에 다른 달({ln[22:28]})이 들어 있음')
-                    code = ln[10:14].decode()
-                    nm = cty.get(code, code)
-                    d[US_ISO.get(nm, 'us' + code)][ln[:6].decode()] += int(ln[178:193]); n += 1
-            if n < 100:
-                raise RuntimeError(f'미국 {m}: 3304 행이 {n}개뿐')
-            return {k: dict(v) for k, v in d.items()}
+    """한 달 파일에서 3304 만 골라 {나라: {hs6: 달러}}. 자리: 품목 1~10, 나라 11~14, 연월 23~28, 일반수입액(gen_val_mo) 179~193.
+    품목 순서로 줄이 서 있어서 3304 를 지나면 그만 읽는다."""
+    src = Remote(us_url(m))
+    with zipfile.ZipFile(src) as z:
+        name = {n.upper().split('/')[-1]: n for n in z.namelist()}
+        cty = {}
+        for ln in z.read(name['COUNTRY.TXT']).decode('latin1').splitlines():   # 예전 파일에는 같은 이름의 설명서(.LAY)도 있다
+            if ln[:4].isdigit():
+                cty[ln[:4]] = ln[11:].strip().upper()
+        d, n, prev = defaultdict(lambda: defaultdict(int)), 0, b''
+        with z.open(name['IMP_DETL.TXT']) as f:
+            for ln in f:
+                h = ln[:4]
+                if h < prev:
+                    raise RuntimeError(f'미국 {m} 파일이 품목 순서가 아님 {prev}→{h}')
+                prev = h
+                if h < b'3304':
+                    continue
+                if h > b'3304':
+                    break
+                if ln[22:28].decode() != m:
+                    raise RuntimeError(f'미국 {m} 파일에 다른 달({ln[22:28]})이 들어 있음')
+                code = ln[10:14].decode()
+                d[US_ISO.get(cty.get(code, code), 'us' + code)][ln[:6].decode()] += int(ln[178:193]); n += 1
+        if n < 100:
+            raise RuntimeError(f'미국 {m}: 3304 행이 {n}개뿐')
+        print(f'  {m}: {src.got >> 20}MB / {src.size >> 20}MB', flush=True)
+        return {k: dict(v) for k, v in d.items()}
 
 
 def us_try(m):
