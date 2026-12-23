@@ -19,13 +19,13 @@ HS = {'all': ['3304'], 'skin': ['330499'], 'color': ['330410', '330420', '330491
 
 
 def scale():
-    """응답이 달러인지 천 달러인지: 저장된 2017-01 전국 수출(천 달러)과 견줘 정한다."""
+    """응답이 달러인지 천 달러인지: 저장된 2026-11 전국 수출(천 달러)과 견줘 정한다."""
     d = json.loads((ROOT / 'data/trade.json').read_text(encoding='utf-8'))
-    ref = d['national']['exp'][d['meta']['months'].index(START)]
-    v = {T.ym(r['priodTitle']): T.amount(r.get('expUsdAmt')) for r in T.query('ETS_MNK_1020000A', '3304', START, START)}[START]
+    ref = d['national']['exp'][d['meta']['months'].index(T.BASIS_START)]
+    v = {T.ym(r['priodTitle']): T.amount(r.get('expUsdAmt')) for r in T.query('ETS_MNK_1020000A', '3304', T.BASIS_START, T.BASIS_START)}[T.BASIS_START]
     T.SCALE = 1000.0 if v / ref > 100 else 1.0
     if abs(v / T.SCALE / ref - 1) > .03:
-        raise RuntimeError(f'단위 판정 실패: 관세청 {START} {v / T.SCALE:,.0f} vs 저장 {ref:,.0f} 천 달러')
+        raise RuntimeError(f'단위 판정 실패: 관세청 {T.BASIS_START} {v / T.SCALE:,.0f} vs 저장 {ref:,.0f} 천 달러')
 
 
 def fetch(last):
