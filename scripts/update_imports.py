@@ -37,16 +37,14 @@ def add_m(m, k):
     return f'{n // 12:04d}{n % 12 + 1:02d}'
 
 
-def get(url, timeout=180, tries=4, head=False):
+def get(url, timeout=180, tries=4):
     for i in range(tries):
         try:
-            req = urllib.request.Request(url, headers={'User-Agent': UA}, method='HEAD' if head else 'GET')
+            req = urllib.request.Request(url, headers={'User-Agent': UA})
             with urllib.request.urlopen(req, timeout=timeout) as r:
-                return r.status if head else r.read()
+                return r.read()
         except urllib.error.HTTPError as e:
-            if e.code == 404 or (head and e.code in (403, 404)):
-                if head:
-                    return e.code
+            if e.code == 404:
                 raise
             err = e
         except Exception as e:
@@ -200,11 +198,14 @@ class Remote(io.RawIOBase):
 
     def ask(self, rng):
         err = None
-        for i in range(4):
+        for i in range(6):
             try:
                 r = urllib.request.urlopen(urllib.request.Request(self.url, headers={'User-Agent': UA, 'Range': rng}), timeout=120)
-                if r.status != 206:
-                    raise RuntimeError(f'부분 받기가 안 됨({r.status})')
+                if 'html' in (r.headers.get('Content-Type') or ''):   # 아직 없는 달은 안내 페이지를 주기도 한다
+                    raise urllib.error.HTTPError(self.url, 404, '자료 없음', r.headers, None)
+                if r.status != 206:   # 서버가 처음엔 통째로만 주다가 잠시 뒤 부분 받기를 받아 주는 때가 있다
+                    r.close()
+                    raise OSError(f'부분 받기가 안 됨({r.status})')
                 r.data = r.read()
                 return r
             except urllib.error.HTTPError as e:
@@ -269,18 +270,25 @@ def us_month(m):
         return {k: dict(v) for k, v in d.items()}
 
 
+def us_out(m):
+    """그 달 파일이 나왔나 (몸통은 받지 않는다)."""
+    try:
+        with urllib.request.urlopen(urllib.request.Request(us_url(m), headers={'User-Agent': UA, 'Range': 'bytes=0-0'}), timeout=60) as r:
+            return 'zip' in (r.headers.get('Content-Type') or '')
+    except urllib.error.HTTPError as e:
+        if e.code in (403, 404):
+            return False
+        raise
+
+
 def us_try(m):
-    for i in range(4):
-        try:
-            return us_month(m)
-        except urllib.error.HTTPError as e:
-            if e.code in (403, 404):
-                return None
-            err = e
-        except (urllib.error.URLError, TimeoutError, ConnectionError, zipfile.BadZipFile) as e:
-            err = e
-        print(f'미국 {m} 다시({err})', flush=True); time.sleep(20 * (i + 1))
-    raise RuntimeError(f'미국 {m} 실패: {err}')
+    """아직 안 나온 달이면 None."""
+    try:
+        return us_month(m)
+    except urllib.error.HTTPError as e:
+        if e.code in (403, 404):
+            return None
+        raise
 
 
 def us_fetch(raw, refresh):
@@ -455,7 +463,7 @@ def main():
         stamp, eum = eu_stamp()
         ukm = uk_latest()
         nextus = add_m(max(us), 1) if us else START
-        us_new = get(us_url(nextus), head=True, timeout=60) == 200
+        us_new = us_out(nextus)
         was = (old or {}).get('meta', {}).get('stamps', {})
         print(f'유로스타트 {stamp} (최신 {eum}, 저장 {was.get("eu")}) · 영국 {ukm} (저장 {was.get("uk")}) · 미국 다음 달 {nextus} {"나옴" if us_new else "아직"}')
         fresh = a.force or not old or us_new or was.get('eu') != stamp or was.get('uk') != ukm
