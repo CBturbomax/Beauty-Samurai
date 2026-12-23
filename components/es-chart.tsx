@@ -40,7 +40,7 @@ export function useLink(reset:string,off:string[]=[]):Link{const [win,set]=useSt
 /* YoY 행을 금액 행과 같은 기간으로: 값 없는 앞뒤 칸은 빈칸으로 둔다. 금액이 하나도 없는 끝 기간은 둘 다 뺀다 */
 export function pairRows(amount:Row[],growth:Row[],keys:string[]):[Row[],Row[]]{let n=amount.length;while(n>1&&keys.every(k=>amount[n-1][k]==null))n--;const a=amount.slice(0,n),m=new Map(growth.map(r=>[r.x,r]));return [a,a.map(r=>m.get(r.x)??{x:r.x})];}
 
-type Props={rows:Row[];keys:string[];kind?:string;unit?:string;stack?:boolean;initialHidden?:string[];initialCount?:number;link?:Link;legend?:boolean;legendKeys?:string[];table?:string;clip?:[number,number];pal?:Record<string,string>;h?:number;hm?:number;trim?:boolean;zero?:boolean;
+type Props={rows:Row[];keys:string[];kind?:string;unit?:string;stack?:boolean;initialHidden?:string[];initialCount?:number;link?:Link;legend?:boolean;legendKeys?:string[];table?:string;clip?:[number,number];pal?:Record<string,string>;h?:number;hm?:number;trim?:boolean;zero?:boolean;/* 쌓은 막대 칸 사이 어두운 틈(의료관광) */ gap?:boolean;
  /* 예전 이름 — 받아도 쓰지 않는다 */ labels?:boolean;plotH?:number;fill?:boolean;slider?:boolean;gesture?:boolean};
 
 /* 표는 차트 밑이 아니라 페이지 맨 아래에 모은다 */
@@ -57,7 +57,7 @@ export function TableDock({children}:{children:ReactNode}){
 
 type Box=[number,number,number,number];
 type Layout={w:number;H:number;l:number;step:number;t:number;bt:number;html:string};
-function layout(o:{view:Row[];keys:string[];col:(k:string)=>string;names:string[];bar:boolean;pct:boolean;clip?:[number,number];H:number;m:boolean;latest:boolean;zero:boolean}):Layout{
+function layout(o:{view:Row[];keys:string[];col:(k:string)=>string;names:string[];bar:boolean;pct:boolean;clip?:[number,number];H:number;m:boolean;latest:boolean;zero:boolean;gap:boolean}):Layout{
   const {view,keys,col,bar,pct,clip,H,m}=o,N=Math.max(view.length,1),w=m?420:880,t=m?24:30,l=m?41:56;
   const stacked=bar&&keys.length>1;
   /* 긴 기간의 꺾은선: % 기호를 떼고(제목에 단위가 있다) 글씨를 줄여 숫자를 제 점 바로 위·아래에만 붙인다 */
@@ -89,12 +89,14 @@ function layout(o:{view:Row[];keys:string[];col:(k:string)=>string;names:string[
     /* 칸 숫자는 가로로, 칸에 들어가는 가장 큰 글씨. 쉼표는 한 차트에서 다 붙이거나 다 뗀다 */
     const cells:{x:number;mid:number;ch:number;t:string}[]=[];
     view.forEach((q,i)=>{let up=0,dn=0;keys.forEach(k=>{const v=q[k];if(v==null)return;const a=v>=0?up:dn+v,b=v>=0?up+v:dn;if(v>=0)up=b;else dn=a;
-        h+=`<rect x="${(X(i)-bw/2).toFixed(1)}" width="${bw.toFixed(1)}" y="${y(b).toFixed(1)}" height="${Math.max(1,y(a)-y(b)).toFixed(1)}" fill="${col(k)}"${stacked?' stroke="#161d25" stroke-width=".8"':` class="p" data-i="${i}"`}/>`;
+        /* 칸끼리는 틈 없이 이어 붙인다(위 칸이 아래 칸을 반 픽셀 덮어 실금이 안 보이게). gap 이면 칸마다 어두운 테두리 — 의료관광 */
+        const join=stacked&&!o.gap,x0=X(i)-bw/2+(join?.4:0),w0=bw-(join?.8:0),lap=join&&a!==0?.5:0;
+        h+=`<rect x="${x0.toFixed(1)}" width="${w0.toFixed(1)}" y="${y(b).toFixed(1)}" height="${(Math.max(1,y(a)-y(b))+lap).toFixed(1)}" fill="${col(k)}"${stacked?(o.gap?' stroke="#161d25" stroke-width=".8"':''):` class="p" data-i="${i}"`}/>`;
         if(stacked)cells.push({x:X(i),mid:(y(a)+y(b))/2,ch:y(a)-y(b),t:fmt(v,pct)});
         if(i===N-1||view.slice(i+1).every(e=>e[k]==null))ends.push({y:(y(a)+y(b))/2,k,i});});
       if(up)tops.push([X(i)-bw/2,y(up),X(i)+bw/2,base]);if(keys.some(k=>q[k]!=null))todo.push({i,v:stacked?up+dn:q[keys[0]],k:keys[0],y:y(up||dn)});});
     const mx=m?11:14,mn=m?7:9,comma=!cells.some(c=>c.ch>mn&&tw(c.t,m?9:11.5)>bw-2);
-    cells.forEach(c=>{const s=comma?c.t:c.t.replace(/,/g,'');let f=Math.min(mx,c.ch-1);while(f>mn&&tw(s,f)>bw-2)f-=.5;if(f<mn||tw(s,f)>bw-1)return;const W=tw(s,f)/2;box.push([c.x-W,c.mid-f*.4,c.x+W,c.mid+f*.4]);h+=`<text x="${c.x.toFixed(1)}" y="${(c.mid+f*.36).toFixed(1)}" text-anchor="middle" font-size="${f}" font-weight="800" fill="#0b0f14">${s}</text>`;});
+    cells.forEach(c=>{const s=comma?c.t:c.t.replace(/,/g,'');let f=Math.min(mx,c.ch-1);while(f>mn&&tw(s,f)>bw-2)f-=.5;if(f<mn||tw(s,f)>bw-1)return;const W=tw(s,f)/2;box.push([c.x-W,c.mid-f*.4,c.x+W,c.mid+f*.4]);h+=`<text x="${c.x.toFixed(1)}" y="${(c.mid+f*.36).toFixed(1)}" text-anchor="middle" font-size="${f}" font-weight="800" fill="#0b0f14" stroke="#0b0f14" stroke-width="${(f*.045).toFixed(2)}" stroke-linejoin="round">${s}</text>`;});
   }else keys.forEach(k=>{let d='',pen='M',last=-1;view.forEach((q,i)=>{const v=q[k];if(v==null){pen='M';return;}
       d+=pen+X(i).toFixed(1)+','+y(v).toFixed(1);if(pen==='L')segs.push([X(last),y(view[last][k]),X(i),y(v)]);pen='L';last=i;
       top+=`<circle class="p" data-i="${i}" cx="${X(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="${m?(N>40?1.4:N>20?2:3):N>70?1.8:N>30?2.7:4.3}" fill="${col(k)}" stroke="#161d25" stroke-width="${dense?.7:1.3}"/>`;todo.push({i,v,k,y:y(v)});});
@@ -133,7 +135,7 @@ function layout(o:{view:Row[];keys:string[];col:(k:string)=>string;names:string[
   return {w,H,l,step,t,bt,html:`<g fill="#fff">${h}${top}</g>`};
 }
 
-export function Chart({rows:allRows,keys,kind='선',unit='',initialHidden=[],initialCount,link,legend=true,legendKeys,table,clip,pal,h,hm,trim=true,zero=false}:Props){
+export function Chart({rows:allRows,keys,kind='선',unit='',initialHidden=[],initialCount,link,legend=true,legendKeys,table,clip,pal,h,hm,trim=true,zero=false,gap=false}:Props){
   const phone=usePhone(),pcol=(k:string)=>pal?.[k]??color(k,(legendKeys??keys).indexOf(k));
   const [,setFontTick]=useState(0);useEffect(()=>{let on=true;Promise.all([document.fonts?.load("800 16px '42dot Sans'"),document.fonts?.load("700 16px '42dot Sans'",'가나다 24년')]).then(()=>on&&setFontTick(t=>t+1)).catch(()=>{});return()=>{on=false};},[]);
   const fontsReady=typeof document!=='undefined'&&!!document.fonts?.check("800 16px '42dot Sans'");
@@ -158,7 +160,7 @@ export function Chart({rows:allRows,keys,kind='선',unit='',initialHidden=[],ini
   const len=hi-lo+1,PH0=(phone?hm:h)??(bar?(first>1?(phone?380:480):(phone?290:340)):[0,phone?250:290,phone?300:360,phone?330:400,phone?360:430,phone?400:480,phone?430:540,phone?460:600][Math.min(first,7)]);
   /* 긴 기간은 판을 조금 높여 선 사이를 벌린다 */
   const PH=bar||visible.length<2||len<=(phone?20:30)?PH0:Math.round(PH0*(len>(phone?40:60)?1.35:1.2));
-  const L=useMemo(()=>layout({view,keys:visible,col:pcol,names:(legendKeys??keys).filter(k=>!hidden.includes(k)),bar,pct,clip,H:PH,m:phone,latest:hi===n-1,zero}),[view,visible.join('|'),keys.join('|'),bar,pct,clip?.join(),PH,phone,hi===n-1,zero,fontsReady,pal,hidden.join('|')]);
+  const L=useMemo(()=>layout({view,keys:visible,col:pcol,names:(legendKeys??keys).filter(k=>!hidden.includes(k)),bar,pct,clip,H:PH,m:phone,latest:hi===n-1,zero,gap}),[view,visible.join('|'),keys.join('|'),bar,pct,clip?.join(),PH,phone,hi===n-1,zero,gap,fontsReady,pal,hidden.join('|')]);
   const X=(i:number)=>L.l+L.step*(i+.5);
 
   const dock=useContext(DockCtx),panelTitle=useContext(PanelTitle),slot=useContext(LegendSlot),tableTitle=table??panelTitle,id=useId();
