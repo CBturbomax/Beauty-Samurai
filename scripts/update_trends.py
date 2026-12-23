@@ -78,7 +78,7 @@ def fetch(geo, own, had):
     ser = r['series']
     mx = max(top(ser[n]) for n in BASE if n in ser)
     rough = set(r.get('rough', [])) - had   # 크기를 어림으로만 잰 것은 다시 잴 때까지 안 넣는다(이미 있던 것은 둔다)
-    rough |= TOPIC & set(r.get('term', []))
+    rough = rough - TOPIC | TOPIC & set(r.get('term', []))   # NAD 는 어림(오차 점수 0.76, 기준 0.7)이라도 넣는다. 서버가 다음 주간 수집 때 더 또렷이 잰다
     s = {n: fit(ser[n], mx) for n in NAMES if n in ser and n not in rough}
     big = [n for n in BIG if n in known]
     if big:
