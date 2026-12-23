@@ -1,5 +1,8 @@
 import sys,json,traceback,collections; sys.path.insert(0,'scripts'); import update_imports as U
+_g=U.get
+U.get=lambda u,timeout=0,tries=0,head=False:(print('GET',u[:200],flush=True),_g(u,60,1,head))[1]
 def t(n,f):
+    if n!=' '.join(sys.argv[1:]): return
     print('==',n)
     try: print(f())
     except Exception: traceback.print_exc()
