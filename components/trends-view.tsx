@@ -37,7 +37,7 @@ function Trend({title,s,names,off=[],period,range}:{title:string;s:S;names:strin
  const keys=names.filter(n=>s[n]),ko=keys.map(k=>NAME[k]),link=useLink(period+range,off.map(k=>NAME[k]));
  const rows=useMemo(()=>rowsOf(s,keys,period),[s,period,keys.join('|')]),month=useMemo(()=>rowsOf(s,keys,'월'),[s,keys.join('|')]);
  const table=useMemo(()=>period==='주'?rangeSlice(month,range,12):undefined,[month,period,range]);
- return <Panel title={title} unit={U} src={SRC}><Chart rows={rows} keys={ko} unit={U} pal={PAL} zero link={link} initialCount={rangeSlice(rows,range,period==='주'?52:12).length} tableRows={table}/></Panel>;
+ return <Panel title={title} unit={U} src={SRC}><Chart rows={rows} keys={ko} unit={U} pal={PAL} zero trim={false} link={link} initialCount={rangeSlice(rows,range,period==='주'?52:12).length} tableRows={table}/></Panel>;
 }
 
 export default function TrendsView({range,setRange}:{range:string;setRange:(s:string)=>void}){
@@ -47,5 +47,5 @@ export default function TrendsView({range,setRange}:{range:string;setRange:(s:st
  {GROUPS.filter(g=>g.names.filter(n=>s[n]).length>1).map(g=><Trend key={geo+g.title} title={`${g.title} (${geo})`} s={s} names={g.names} off={g.off} period={period} range={range}/>)}
  {s[OWN]&&<Trend key={geo+OWN} title={`'K뷰티' 구글 검색량 (${geo})`} s={s} names={[OWN]} period={period} range={range}/>}
  </div></TableDock>
- <Foot items={[['지수',"브랜드·성분 차트는 모두 같은 기준이라 차트가 달라도 숫자끼리 견줄 수 있습니다. 첫째·둘째 차트 브랜드를 통틀어 가장 높았던 주가 100입니다. 'K뷰티' 차트만 자기 최고가 100이라 따로 봐야 합니다."],['26년 3~7월','서로 상관없는 검색어 수십 개가 구글에서 같이 튄 기간입니다. 100을 정할 때 뺐고, 넘는 값은 100에 붙였습니다.'],['미국','아직 크기를 못 잰 브랜드·성분은 빠져 있고, 재는 대로 나타납니다.']]}/></>;
+ <Foot items={[['지수',"브랜드·성분 차트는 모두 같은 기준이라 차트가 달라도 숫자끼리 견줄 수 있습니다. 첫째·둘째 차트 브랜드를 통틀어 가장 높았던 주가 100이고, 전세계와 미국은 기준이 따로입니다. 'K뷰티' 차트만 자기 최고가 100이라 따로 봐야 합니다."],['26년 3~7월','서로 상관없는 검색어 수십 개가 구글에서 같이 튄 기간입니다. 100을 정할 때 뺐고, 넘는 값은 100에 붙였습니다.'],['미국','아직 크기를 못 잰 브랜드·성분은 빠져 있고, 재는 대로 나타납니다.']]}/></>;
 }
