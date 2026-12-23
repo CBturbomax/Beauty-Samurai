@@ -36,7 +36,7 @@ export default function ImportsView({range,setRange}:{range:string;setRange:(s:s
  const get=(c:string)=>D.importers[c].cats[cat],of=(c:string,f:'tot'|'kr')=>bucket(usd(get(c)[f],fixed),period);
  const name=catKo==='전체'?'화장품':catKo+' 화장품';
  const eu=useMemo(()=>D.meta.order.filter(c=>!['US','GB','EU27','EU4'].includes(c)).map(c=>[c,last12(usd(D.importers[c].cats.all.kr,false))] as [string,number]).sort((a,b)=>b[1]-a[1]).map(e=>e[0]),[]);
- const l1=useLink(period+range,SHARE.slice(4).map(ko)),l2=useLink(period+range),l3=useLink(period+range,[...eu.slice(3,8)].map(ko)),l4=useLink(period+range);
+ const l1=useLink(period+range,SHARE.slice(3).map(ko)),l2=useLink(period+range),l3=useLink(period+range,[...eu.slice(3,8)].map(ko)),l4=useLink(period+range);
  useEffect(()=>{l4.setHidden?.([]);},[who]);
 
  const shares=useMemo(()=>toRows(Object.fromEntries(SHARE.map(c=>[ko(c),share(of(c,'kr'),of(c,'tot'))])),period),[period,cat,fixed]);
