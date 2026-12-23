@@ -5,7 +5,7 @@ import {monthLabel,rangeSlice,Row} from '@/lib/beauty';
 import exp from '@/data/silicon2.json';
 import sales from '@/data/silicon2-sales.json';
 
-/* 실리콘투: 폴란드행 화장품 수출(관세청, scripts/update_silicon2.py 가 매일 확인)과 공시한 유럽 매출(손으로 넣음).
+/* 실리콘투: 폴란드행 화장품 수출(관세청, scripts/update_silicon2.py 가 매일 확인)과 공시한 유럽 매출(OpenDART, scripts/update_silicon2_sales.py 가 매일 확인).
    미국행 해상 화물은 숫자를 이 저장소에 두지 않는다. 켠 브라우저에서만 트렌드사무라이 서버에서 바로 읽어 그린다. */
 type V=(number|null)[];
 const X=exp as {months:string[];pl:{skin:number[];color:number[]};krw:V},S=sales as {quarters:string[];eu:V;toPoland:V};

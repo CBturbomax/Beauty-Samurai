@@ -4,7 +4,7 @@
   실리콘투가 공시한 '본사 → 폴란드 법인' 매출과 2Q24~3Q26 합계로 1% 남짓 차이다(분기마다는 평균 19%, 흐름만 볼 것). 네덜란드는 더하면 오히려 더 안 맞는다.
 - 곳: 관세청 tradedata.go.kr (update_trade_customs.py 의 함수를 그대로 씀), 원/달러 월평균은 유럽중앙은행(update_imports.py 와 같은 곳). 둘 다 키 없음.
 - 새 달이 나온 날만 전부 다시 받는다(정정치 포함).
-- 공시 매출(data/silicon2-sales.json)은 손으로 넣은 값이다. 저장소에 DART_KEY 가 없어 저절로 못 받는다.
+- 공시 매출(data/silicon2-sales.json)은 update_silicon2_sales.py 가 받는다.
 사용: python3 scripts/update_silicon2.py [--check] [--probe] [--force]
 """
 import csv, datetime, io, json, sys, time

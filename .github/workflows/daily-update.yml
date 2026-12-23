@@ -3,7 +3,7 @@ name: 뷰티사무라이 매일 갱신
 on:
   schedule:
     - cron: '43 17 * * *'   # 깃허브가 예약을 3~5시간 늦게 돌린다(12/16~23 실측) — 이 줄이 아침 6~8시쯤(KST) 돌고, 아래 줄은 낮에 한 번 더 확인
-    - cron: '30 22 * * *'   # 매일 07:30 KST — 관세청 수출입(새 달·정정치), ODM 별도 손익(OpenDART), 외국인 의료소비(관광데이터랩), 유럽·미국 화장품 수입(유로스타트·영국 HMRC·미국 Census·프랑스와 스페인 세관), 구글 검색량(트렌드사무라이). 컨콜은 여기서 못 한다(AI 판단).
+    - cron: '30 22 * * *'   # 매일 07:30 KST — 관세청 수출입(새 달·정정치), ODM 별도 손익(OpenDART), 외국인 의료소비(관광데이터랩), 유럽·미국 화장품 수입(유로스타트·영국 HMRC·미국 Census·프랑스와 스페인 세관), 구글 검색량(트렌드사무라이), 실리콘투 분기 매출(OpenDART). 컨콜은 여기서 못 한다(AI 판단).
   workflow_dispatch:
     inputs:
       mode:
@@ -84,6 +84,15 @@ jobs:
         run: |
           flag=""; [ "${{ inputs.mode }}" = "check" ] && flag="--check"; [ "${{ inputs.mode }}" = "probe" ] && flag="--probe"
           python3 -u scripts/update_silicon2.py $flag
+      - name: 실리콘투 — 공시한 분기 매출 (OpenDART 정기보고서 원문)
+        id: si2s
+        timeout-minutes: 10   # 평소엔 보고서 목록만 본다. 새 보고서·정정이 있는 날만 원문을 다시 읽는다
+        continue-on-error: true
+        env:
+          DART_KEY: ${{ secrets.DART_KEY }}
+        run: |
+          flag=""; [ "${{ inputs.mode }}" = "check" ] && flag="--check"; [ "${{ inputs.mode }}" = "probe" ] && flag="--probe"
+          python3 -u scripts/update_silicon2_sales.py $flag
       - name: 업계 트렌드 — 구글 검색량 (트렌드사무라이에 저장된 값)
         id: trend
         timeout-minutes: 15
@@ -122,7 +131,7 @@ jobs:
           if [ -n "$NEXT" ]; then gh workflow run daily-update.yml --ref "$GITHUB_REF_NAME" -f mode=run -f again="$NEXT"; else gh workflow run build-tracker.yml --ref main; fi
       - name: 실패 알림
         # 관세청 때문이고 새 실행이 이어받았으면 실패로 치지 않는다. 세 번 다 막히거나 다른 자료가 실패하면 알린다.
-        if: steps.fin.outcome == 'failure' || steps.med.outcome == 'failure' || steps.imp.outcome == 'failure' || steps.org.outcome == 'failure' || steps.trend.outcome == 'failure' || ((steps.trade.outcome == 'failure' || steps.exp.outcome == 'failure' || steps.si2.outcome == 'failure') && steps.retry.outputs.next == '')
+        if: steps.fin.outcome == 'failure' || steps.med.outcome == 'failure' || steps.imp.outcome == 'failure' || steps.org.outcome == 'failure' || steps.trend.outcome == 'failure' || steps.si2s.outcome == 'failure' || ((steps.trade.outcome == 'failure' || steps.exp.outcome == 'failure' || steps.si2.outcome == 'failure') && steps.retry.outputs.next == '')
         run: |
-          echo "::error::갱신 일부 실패 — trade=${{ steps.trade.outcome }} fin=${{ steps.fin.outcome }} med=${{ steps.med.outcome }} imp=${{ steps.imp.outcome }} org=${{ steps.org.outcome }} exp=${{ steps.exp.outcome }} si2=${{ steps.si2.outcome }} trend=${{ steps.trend.outcome }}"
+          echo "::error::갱신 일부 실패 — trade=${{ steps.trade.outcome }} fin=${{ steps.fin.outcome }} med=${{ steps.med.outcome }} imp=${{ steps.imp.outcome }} org=${{ steps.org.outcome }} exp=${{ steps.exp.outcome }} si2=${{ steps.si2.outcome }} si2s=${{ steps.si2s.outcome }} trend=${{ steps.trend.outcome }}"
           exit 1

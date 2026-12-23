@@ -36,7 +36,7 @@ Node.js 22 이상. npm ci, python scripts/validate-update.py, npm run build. Git
   - 레딧은 다시 배포하면 안 되는 자료라, 아마존 검색량은 다시 실어도 되는지 확인하지 못해 뺐다.
   - 콜라겐은 먹는 콜라겐까지 섞여 열 배 넘게 커서 따로 묻고(BIG) 100 을 넘는 값 그대로 둔다. 새 성분은 크기를 어림(rough)으로만 잰 동안 안 넣고, 트렌드사무라이가 다시 재면 저절로 나타난다.
 - data/silicon2.json: 우리나라에서 폴란드로 나간 기초(3304991000)·색조(3304992000) 수출(천 달러)과 원/달러 월평균, 2023.01~. 실리콘투 유럽 물량을 어림하는 자료. scripts/update_silicon2.py 가 매일 07:30 KST daily-update 에서 새 달이 나왔는지 보고, 나온 날만 전부 다시 받는다. 화면은 components/silicon2-view.tsx.
-- data/silicon2-sales.json: 실리콘투가 공시한 연결 유럽연합 매출과 본사→폴란드 법인 매출(백만 원), 1Q24~. 손으로 넣은 값이라 새 분기 보고서가 나오면 손으로 더한다(저장소에 DART_KEY 가 없음).
+- data/silicon2-sales.json: 실리콘투가 공시한 연결 유럽연합 매출과 본사→폴란드 법인 매출(백만 원), 1Q24~. scripts/update_silicon2_sales.py 가 매일 daily-update 에서 OpenDART 보고서 목록을 보고, 새 분기 보고서나 정정이 나온 날만 원문을 다시 읽어 전부 다시 계산한다(저장소 Secrets `DART_KEY`). 표를 못 찾거나 저장값과 5% 넘게 다르면 아무것도 안 바꾸고 실패로 남긴다.
   - 실리콘투 미국행 해상 화물은 숫자를 저장소·배포 파일에 두지 않는다. 맨 아래 작은 글씨 '실리콘투 미국행 해상 화물 보기'를 한 번 누른 브라우저에서만(누르면 그 글씨는 사라진다) 트렌드사무라이 /api/other/ship_silicon2 를 바로 읽어 그린다(그 서버가 이 사이트 주소에만 읽기를 열어 둠).
 - data/update-status.json: 실제 수집 확인 상태. 실패시 기존 검증값을 유지.
 
