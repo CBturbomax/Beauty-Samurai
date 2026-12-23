@@ -76,7 +76,7 @@ for code,v in og['importers'].items():
 tr=read('trends') if Path('data/trends.json').exists() else {'weeks':[],'geo':{'WW':{},'US':{}}}   # 첫 갱신 전에는 없다
 assert tr['weeks']==sorted(set(tr['weeks'])) and set(tr['geo'])=={'WW','US'}
 for v in tr['geo'].values():
- for n,s in v.items():assert len(s)==len(tr['weeks']) and all(x is None or 0<x<=(3000 if n=='collagen' else 100) for x in s),n
+ for n,s in v.items():assert len(s)==len(tr['weeks']) and all(x is None or 0<x<=(3000 if n in ('collagen','니코틴아마이드 아데닌 다이뉴클레오타이드') else 100) for x in s),n
 s2=read('silicon2');assert s2['months']==sorted(set(s2['months'])) and s2['months'][0]=='202301'
 for s in (*s2['pl'].values(),s2['krw']):assert len(s)==len(s2['months']);numbers(s)
 sq=read('silicon2-sales')

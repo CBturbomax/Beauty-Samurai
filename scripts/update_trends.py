@@ -79,7 +79,7 @@ def fetch(geo, own, had):
     mx = max(top(ser[n]) for n in BASE if n in ser)
     rough = set(r.get('rough', [])) - had   # 크기를 어림으로만 잰 것은 다시 잴 때까지 안 넣는다(이미 있던 것은 둔다)
     rough = rough - TOPIC | TOPIC & set(r.get('term', []))   # NAD 는 어림(오차 점수 0.76, 기준 0.7)이라도 넣는다. 서버가 다음 주간 수집 때 더 또렷이 잰다
-    s = {n: fit(ser[n], mx) for n in NAMES if n in ser and n not in rough}
+    s = {n: fit(ser[n], mx, 1e9 if n in TOPIC else 100) for n in NAMES if n in ser and n not in rough}   # NAD 는 100 을 넘는 달이 많아 자르면 꼭대기가 평평해진다
     big = [n for n in BIG if n in known]
     if big:
         r = get(f'/api/joint?geo={geo}&names=' + urllib.parse.quote('|'.join([n for n in BASE if n in known] + big)))
@@ -104,7 +104,7 @@ def verify(new, old):
         assert len(gone) <= 3, (geo, '있던 키워드가 여럿 사라짐', gone)
         for n, v in s.items():
             got = [x for x in v if x is not None]
-            assert len(v) == len(new['weeks']) and len(got) >= 26 and all(0 < x <= (3000 if n in BIG else 100) for x in got), (geo, n)
+            assert len(v) == len(new['weeks']) and len(got) >= 26 and all(0 < x <= (3000 if n in BIG or n in TOPIC else 100) for x in got), (geo, n)
     last = datetime.date.fromisoformat(new['weeks'][-1])
     assert (today - last).days <= 45, ('자료가 오래됨', last)
     assert not old or new['weeks'][-1] >= old['weeks'][-1], '새 자료가 저장된 것보다 옛날'
