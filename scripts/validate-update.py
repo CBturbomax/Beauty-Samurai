@@ -62,7 +62,7 @@ for id,d in ed.items():
 im=read('imports');ims=im['meta']['months'];assert ims==sorted(set(ims)) and all(len(v)==len(ims) for v in im['fx'].values())
 for code,v in im['importers'].items():
  for cat,e in v['cats'].items():
-  for g in [e['tot'],e['kr'],*e.get('org',{}).values(),*([e['intra']] if 'intra' in e else [])]:
+  for g in [e['tot'],e['kr'],*e.get('org',{}).values()]:
    for s in g.values():assert len(s)==len(ims),(code,cat);numbers(s)
   assert len(e['rank'])==len(ims) and all(r is None or r>=1 for r in e['rank'])
 ex=read('exports-official');assert ex['months']==sorted(set(ex['months'])) and ex['months'][0]==ims[0] and set(im['importers'])-{'EU27','EU4'}==set(ex['countries'])

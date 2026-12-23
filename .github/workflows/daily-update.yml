@@ -36,7 +36,7 @@ jobs:
         continue-on-error: true
         run: |
           flag=""; [ "${{ inputs.mode }}" = "check" ] && flag="--check"; [ "${{ inputs.mode }}" = "probe" ] && flag="--probe"
-          python3 scripts/update_trade_customs.py $flag
+          python3 scripts/update_trade_customs.py $flag || { echo "관세청이 답을 안 줌 — 3분 뒤 한 번 더"; sleep 180; python3 scripts/update_trade_customs.py $flag; }
       - name: ODM 별도 손익
         id: fin
         if: hashFiles('scripts/update_financials.py') != ''
@@ -71,7 +71,7 @@ jobs:
         continue-on-error: true
         run: |
           flag=""; [ "${{ inputs.mode }}" = "check" ] && flag="--check"; [ "${{ inputs.mode }}" = "probe" ] && flag="--probe"
-          python3 -u scripts/update_exports.py $flag
+          python3 -u scripts/update_exports.py $flag || { echo "관세청이 답을 안 줌 — 3분 뒤 한 번 더"; sleep 180; python3 -u scripts/update_exports.py $flag; }
       - name: 검사
         if: inputs.mode != 'check' && inputs.mode != 'probe'
         run: |

@@ -417,8 +417,6 @@ def build(eu, uk, us, stamps):
             e = {'tot': series(lambda x: sum(x.values()), full), 'kr': series(lambda x: x.get('KR', 0), krok),
                  'rank': [rank_of(usd[i]) if full[i] else None for i in range(n)],
                  'rankQ': {ql: rank_of({p: sum(usd[i][p] for i in ix) for p in {p for i in ix for p in usd[i]}}) if all(full[i] for i in ix) else None for ql, ix in quarters(months)}}
-            if code in FULL and code in EU:   # 이웃 EU 나라에서 온 몫 — 화면의 'EU 전체와 나라별은 세는 범위가 다르다' 그림이 쓴다
-                e['intra'] = series(lambda x: sum(v for p, v in x.items() if p in EU), full)
             if code in FULL:
                 seen = [i for i in range(n) if full[i]]
                 score = defaultdict(float)
