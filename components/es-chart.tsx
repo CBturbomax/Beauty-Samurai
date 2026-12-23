@@ -28,8 +28,8 @@ const tw=(t:string,z:number)=>{mctx??=document.createElement('canvas').getContex
 const esc=(s:string)=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 /* 두 자리부터 정수, 한 자리만 소수 한 자리. % 는 늘 정수 */
 const fmt=(v:number,pct:boolean)=>{if(pct)return `${Math.round(v)||0}%`;if(Math.abs(v)>=9.95||v===0)return Math.round(v).toLocaleString('en-US');return v.toFixed(1).replace(/\.0$/,'');};
-/* '26년 11월' / '3Q26' → 달 번호 (시작이 다른 차트끼리 기간을 맞출 때) */
-const allKey=(x:string):number|null=>{let r=/^(\d+)년 (\d+)월$/.exec(x);if(r)return +r[1]*12+(+r[2]-1);r=/^(\d)Q(\d+)$/.exec(x);if(r)return +r[2]*12+(+r[1]*3-1);return null;};
+/* '26년 11월' / '26년 11월 8일'(주간) / '3Q26' → 달 번호 (시작이 다른 차트끼리 기간을 맞출 때) */
+const allKey=(x:string):number|null=>{let r=/^(\d+)년 (\d+)월(?: \d+일)?$/.exec(x);if(r)return +r[1]*12+(+r[2]-1);r=/^(\d)Q(\d+)$/.exec(x);if(r)return +r[2]*12+(+r[1]*3-1);return null;};
 
 const PHONE='(max-width:600px)';
 export function usePhone(){const [p,set]=useState(()=>typeof window!=='undefined'&&window.matchMedia(PHONE).matches);useEffect(()=>{const m=window.matchMedia(PHONE),f=()=>set(m.matches);f();m.addEventListener('change',f);return()=>m.removeEventListener('change',f);},[]);return p;}
@@ -40,7 +40,7 @@ export function useLink(reset:string,off:string[]=[]):Link{const [win,set]=useSt
 /* YoY 행을 금액 행과 같은 기간으로: 값 없는 앞뒤 칸은 빈칸으로 둔다. 금액이 하나도 없는 끝 기간은 둘 다 뺀다 */
 export function pairRows(amount:Row[],growth:Row[],keys:string[]):[Row[],Row[]]{let n=amount.length;while(n>1&&keys.every(k=>amount[n-1][k]==null))n--;const a=amount.slice(0,n),m=new Map(growth.map(r=>[r.x,r]));return [a,a.map(r=>m.get(r.x)??{x:r.x})];}
 
-type Props={rows:Row[];keys:string[];kind?:string;unit?:string;stack?:boolean;initialHidden?:string[];initialCount?:number;link?:Link;legend?:boolean;legendKeys?:string[];table?:string;clip?:[number,number];pal?:Record<string,string>;h?:number;hm?:number;trim?:boolean;zero?:boolean;
+type Props={rows:Row[];keys:string[];kind?:string;unit?:string;stack?:boolean;initialHidden?:string[];initialCount?:number;link?:Link;legend?:boolean;legendKeys?:string[];table?:string;clip?:[number,number];pal?:Record<string,string>;h?:number;hm?:number;trim?:boolean;zero?:boolean;/* 맨 아래 표에 넣을 행(주간 차트의 월별 표) */tableRows?:Row[];
  /* 예전 이름 — 받아도 쓰지 않는다 */ labels?:boolean;plotH?:number;fill?:boolean;slider?:boolean;gesture?:boolean};
 
 /* 표는 차트 밑이 아니라 페이지 맨 아래에 모은다 */
@@ -69,10 +69,12 @@ function layout(o:{view:Row[];keys:string[];col:(k:string)=>string;names:string[
   const step=(w-l-r)/N,X=(i:number)=>l+step*(i+.5);
   const all=dense?view.flatMap(q=>keys.map(k=>q[k]).filter((v:any)=>v!=null)):[],wide=all.length?all.reduce((a:number,v:number)=>a+tw(fmt(pct?Math.round(v)||0:v,false),10),0)/all.length/10:1;
   const z=dense?Math.max(m?9:10.5,Math.min(m?11.5:14,step*1.12/wide)):m?(N>26?10.5:12):N>30?14:N>16?15.5:18;
-  const xz=m?Math.max(8.5,Math.min(11.5,step*.78)):Math.max(10.5,Math.min(15,step*.78));
+  /* 주간 자료는 달이 바뀌는 칸에만 '26년 11월'로 적는다 */
+  const wk=/일$/.test(view[0]?.x??''),ms=wk?step*4.345:step,lab=(x:string)=>wk?x.replace(/ \d+일$/,''):x;
+  const xz=m?Math.max(8.5,Math.min(11.5,ms*.78)):Math.max(10.5,Math.min(15,ms*.78));
   /* 날짜가 서로 붙을 만큼 좁으면 1·4·7·10월만(더 좁으면 1·7월, 1월만) 적는다 */
-  const need=xz*1.3/step,every=need<=1?1:need<=3?3:need<=6?6:12,mon=(x:string)=>{const k=allKey(x);return k==null?0:k%12;};
-  const xw=Math.max(...view.map(q=>tw(q.x,xz)),1),flat=xw<step-3,bt=flat?(m?26:34):xw+18,base=H-bt,pw=base-t;
+  const need=xz*1.3/ms,every=need<=1?1:need<=3?3:need<=6?6:12,mon=(x:string)=>{const k=allKey(x);return k==null?0:k%12;};
+  const xw=Math.max(...view.map(q=>tw(lab(q.x),xz)),1),flat=xw<ms-3,bt=flat?(m?26:34):xw+18,base=H-bt,pw=base-t;
   const cl=(v:number)=>clip&&!bar?Math.max(clip[0],Math.min(clip[1],v)):v;
   const sum=(q:Row,neg=false)=>keys.reduce((a,k)=>{const v=q[k];return v==null||(v<0)!==neg?a:a+v;},0);
   let vals:number[]=bar?view.flatMap(q=>keys.some(k=>q[k]!=null)?[sum(q),sum(q,true)]:[]):view.flatMap(q=>keys.map(k=>q[k]).filter((v:any)=>v!=null).map(cl));
@@ -82,7 +84,7 @@ function layout(o:{view:Row[];keys:string[];col:(k:string)=>string;names:string[
   const y=(v:number)=>t+pw*(1-(cl(v)-lo)/(hi-lo));
   let h='',top='';const box:Box[]=[],segs:Box[]=[];
   for(let v=Math.ceil(lo/tk-1e-9)*tk;v<=hi;v+=tk){v=+v.toFixed(6);h+=`<line x1="${l}" x2="${w-r}" y1="${y(v)}" y2="${y(v)}" stroke="${v===0?'#53616e':'#2a3540'}"/><text x="${l-7}" y="${y(v)+(m?4:5)}" text-anchor="end" font-size="${m?11.5:16}" font-weight="700">${(+v.toFixed(2)).toLocaleString('en-US')}</text>`;}
-  view.forEach((q,i)=>{if(every>1&&mon(q.x)%every)return;h+=flat?`<text x="${X(i)}" y="${base+(m?18:25)}" text-anchor="middle" font-size="${xz}" font-weight="700">${q.x}</text>`:`<text transform="translate(${X(i)+xz*.35},${base+8}) rotate(-90)" text-anchor="end" font-size="${xz}" font-weight="700">${q.x}</text>`;});
+  view.forEach((q,i)=>{if(every>1&&mon(q.x)%every)return;if(wk&&(!i||mon(q.x)===mon(view[i-1].x)))return;h+=flat?`<text x="${X(i)}" y="${base+(m?18:25)}" text-anchor="middle" font-size="${xz}" font-weight="700">${lab(q.x)}</text>`:`<text transform="translate(${X(i)+xz*.35},${base+8}) rotate(-90)" text-anchor="end" font-size="${xz}" font-weight="700">${lab(q.x)}</text>`;});
   const hit=(q:Box)=>box.some(k=>q[0]<k[2]&&q[2]>k[0]&&q[1]<k[3]&&q[3]>k[1]);
   const tops:Box[]=[];const ends:{y:number;k:string;i:number}[]=[],todo:{i:number;v:number;k:string;y:number}[]=[];
   if(bar){
@@ -142,7 +144,7 @@ function layout(o:{view:Row[];keys:string[];col:(k:string)=>string;names:string[
   return {w,H,l,step,t,bt,html:`<g fill="#fff">${h}${top}</g>`};
 }
 
-export function Chart({rows:allRows,keys,kind='선',unit='',initialHidden=[],initialCount,link,legend=true,legendKeys,table,clip,pal,h,hm,trim=true,zero=false}:Props){
+export function Chart({rows:allRows,keys,kind='선',unit='',initialHidden=[],initialCount,link,legend=true,legendKeys,table,clip,pal,h,hm,trim=true,zero=false,tableRows}:Props){
   const phone=usePhone(),pcol=(k:string)=>pal?.[k]??color(k,(legendKeys??keys).indexOf(k));
   const [,setFontTick]=useState(0);useEffect(()=>{let on=true;Promise.all([document.fonts?.load("800 16px '42dot Sans'"),document.fonts?.load("700 16px '42dot Sans'",'가나다 24년')]).then(()=>on&&setFontTick(t=>t+1)).catch(()=>{});return()=>{on=false};},[]);
   const fontsReady=typeof document!=='undefined'&&!!document.fonts?.check("800 16px '42dot Sans'");
@@ -172,7 +174,7 @@ export function Chart({rows:allRows,keys,kind='선',unit='',initialHidden=[],ini
 
   const dock=useContext(DockCtx),panelTitle=useContext(PanelTitle),slot=useContext(LegendSlot),tableTitle=table??panelTitle,id=useId();
   useEffect(()=>()=>dock?.(id,null),[dock,id]);
-  useEffect(()=>{if(dock&&tableTitle)dock(id,{title:tableTitle,rows:view,allRows:rows,keys:visible,allKeys:keys,unit,pal});},[dock,id,tableTitle,view,visible.join('|'),keys.join('|'),unit]);
+  useEffect(()=>{if(dock&&tableTitle)dock(id,{title:tableTitle,rows:tableRows??view,allRows:tableRows??rows,keys:visible,allKeys:keys,unit,pal});},[dock,id,tableTitle,tableRows??view,visible.join('|'),keys.join('|'),unit]);
 
   const at=(e:RPE)=>{const r=svgRef.current!.getBoundingClientRect();return Math.max(0,Math.min(view.length-1,Math.floor(((e.clientX-r.left)/r.width*L.w-L.l)/L.step)));};
   const hv=hov==null?-1:view.findIndex(r=>r.x===hov),hot=hv>=0&&visible.some(k=>view[hv][k]!=null);
@@ -203,5 +205,5 @@ function downloadCsv(name:string,header:string[],values:(string|number|null|unde
 function SeriesTable({title,rows,allRows,keys,allKeys,unit,pal}:DockItem){
   const p=unit==='%';const order=rows.map((_,i)=>i).reverse();
   return <div className={`series ${keys.length<=4?'half':''}`}><div className="series-toolbar"><h3>{title} <span>(단위: {unit==='M'?'mil USD':unit})</span></h3><button className="link-button" onClick={()=>downloadCsv(title,['기간',...allKeys],allRows.map(r=>[r.x,...allKeys.map(k=>r[k]??null)]))}>CSV ↓</button></div>
-    <div className="table-wrap series-v"><table><thead><tr><th>기간</th>{keys.map(k=><th key={k} style={{color:pal?.[k]??color(k,allKeys.indexOf(k))}}>{k}</th>)}</tr></thead><tbody>{order.map((i,j)=><tr key={i} className={j===0?'last':''}><th>{rows[i].x}</th>{keys.map(k=><td key={k}>{number(rows[i][k])}{rows[i][k]!=null&&p?'%':''}</td>)}</tr>)}</tbody></table></div></div>;
+    <div className="table-wrap series-v"><table><thead><tr><th>기간</th>{keys.map(k=><th key={k} style={{color:pal?.[k]??color(k,allKeys.indexOf(k))}}>{k}</th>)}</tr></thead><tbody>{order.map((i,j)=><tr key={i} className={j===0?'last':''}><th>{rows[i].x}</th>{keys.map(k=><td key={k}>{unit==='지수'&&rows[i][k]!=null?fmt(rows[i][k],false):number(rows[i][k])}{rows[i][k]!=null&&p?'%':''}</td>)}</tr>)}</tbody></table></div></div>;
 }
