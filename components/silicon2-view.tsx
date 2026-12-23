@@ -24,7 +24,8 @@ const SHIP='https://trend-samurai-production.up.railway.app/api/other/ship_silic
 export function useShip():[boolean,(v:boolean)=>void]{const [on,set]=useState(()=>{try{return localStorage.getItem(KEY)==='1';}catch{return false;}});return [on,v=>{try{v?localStorage.setItem(KEY,'1'):localStorage.removeItem(KEY);}catch{}set(v);}];}
 function Ship({range}:{range:string}){
  const [rows,setRows]=useState<Row[]|null>(null),[bad,setBad]=useState(false),link=useLink(range);
- useEffect(()=>{let on=true;fetch(SHIP).then(r=>{if(!r.ok)throw 0;return r.json();}).then((d:{m:Record<string,number[]>})=>{const ms=Object.keys(d.m).sort(),out:Row[]=[];if(!ms.length)throw 0;
+ useEffect(()=>{let on=true;const ask=(left:number):Promise<{m:Record<string,number[]>}>=>fetch(SHIP).then(r=>{if(!r.ok)throw 0;return r.json();}).catch(e=>{if(!left)throw e;return new Promise(f=>setTimeout(f,4000)).then(()=>ask(left-1));});   // 서버가 잠깐 답을 못 할 때가 있어 네 번까지
+  ask(3).then((d:{m:Record<string,number[]>})=>{const ms=Object.keys(d.m).sort(),out:Row[]=[];if(!ms.length)throw 0;
    for(let [y,m]=ms[0].split('-').map(Number);;){const k=`${y}-${String(m).padStart(2,'0')}`;out.push({x:monthLabel(k.replace('-','')),'무게':d.m[k]?.[2]??0});if(k===ms.at(-1))break;if(++m>12){m=1;y++;}}
    if(on)setRows(out);}).catch(()=>on&&setBad(true));return()=>{on=false;};},[]);
  return <Panel title="실리콘투가 미국으로 보낸 해상 화물" unit="톤" src="임포트예티, 트렌드사무라이">{rows?<Chart rows={rows} keys={['무게']} kind="막대" unit="톤" link={link} initialCount={rangeSlice(rows,range,12).length}/>:<div className="empty">{bad?'지금 화물 자료를 읽지 못했습니다. 잠시 뒤 다시 열어 주세요.':'불러오는 중…'}</div>}</Panel>;
