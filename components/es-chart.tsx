@@ -121,9 +121,10 @@ function layout(o:{view:Row[];keys:string[];col:(k:string)=>string;names:string[
   const peak=(q:{i:number;y:number})=>{const a=ty.get(q.i-1)??q.y,b=ty.get(q.i+1)??q.y;return (a+b)/2-q.y;};
   const tol=bar&&long?step*.35:1,cover=(q:Box)=>tops.reduce((c,b)=>c+(q[0]<b[2]-tol&&q[2]>b[0]+tol&&q[3]>b[1]+1?1:0),0);
   /* 막대 숫자는 제 막대 바로 위에 붙인다: 서로 안 겹칠 때까지 모두 같이 조금씩 줄인다. 그래도 겹치는 것만 위로 띄운다 */
-  if(bar&&!slim&&todo.length){let few=1e9;const from=bz,floor=Math.min(from,Math.max(m?8.5:10.5,from*(stacked?.9:.7)));
-    for(let f=from;f>=floor-.01;f-=.25){const put:Box[]=todo.map(({i,v,y:py})=>{const zz=f*(o.latest&&i===N-1?1.16:1),W=tw(fmt(v,pct),zz),hh=zz*.76,cx=Math.max(l+W/2-(m?4:6),Math.min(X(i),w-r+(named?W*.5:0),w-W/2-1)),by=py+(v<0?hh+4:-5);return [cx-W/2-.5,by-hh-1,cx+W/2+.5,by+1];});
-      const c=put.reduce((a,p,i)=>a+(hit(p)||cover(p)||put.some((q,j)=>j<i&&p[0]<q[2]&&p[2]>q[0]&&p[1]<q[3]&&p[3]>q[1])?1:0),0);if(c<few){few=c;bz=f;}if(!c)break;}}
+  let bigK=1.16;
+  if(bar&&!slim&&todo.length){let few=1e9;const from=bz,floor=Math.min(from,Math.max(m?8.5:10.5,from*(stacked?.8:.7)));
+    for(let f=from;f>=floor-.01;f-=.25)for(const bk of [1.16,1]){if(!few)break;const put:Box[]=todo.map(({i,v,y:py})=>{const zz=f*(o.latest&&i===N-1?bk:1),W=tw(fmt(v,pct),zz),hh=zz*.76,cx=Math.max(l+W/2-(m?4:6),Math.min(X(i),w-r+(named?W*.5:0),w-W/2-1)),by=py+(v<0?hh+4:-5);return [cx-W/2-.5,by-hh-1,cx+W/2+.5,by+1];});
+      const c=put.reduce((a,p,i)=>a+(hit(p)||cover(p)||put.some((q,j)=>j<i&&p[0]<q[2]&&p[2]>q[0]&&p[1]<q[3]&&p[3]>q[1])?1:0),0);if(c<few){few=c;bz=f;bigK=bk;}}}
   /* 촘촘할 때: 꼭짓점은 바깥쪽에, 가까이 붙은 두 선은 위 선 숫자를 위로·아래 선 숫자를 아래로. 자리가 모자라면 꼭짓점부터 채운다 */
   const pt=new Map<string,number>(),byI:{k:string;y:number}[][]=view.map(()=>[]);if(dense)todo.forEach(q=>{pt.set(q.k+q.i,q.y);byI[q.i].push({k:q.k,y:q.y});});
   const bend=(q:{k:string;i:number;y:number})=>{const a=pt.get(q.k+(q.i-1)),b=pt.get(q.k+(q.i+1));return a==null&&b==null?0:((a??b!)+(b??a!))/2-q.y;};
@@ -138,7 +139,7 @@ function layout(o:{view:Row[];keys:string[];col:(k:string)=>string;names:string[
           const sc2=ls+(u===up?0:.9)+Math.abs(dx)/W*.8+near(i,k,b)*1.6+cross(b)*.5;if(sc2<bs){bs=sc2;best=[cx,by,b];}}
         if(best){const [cx,by,b]=best as [number,number,Box];box.push(b);top+=`<text x="${cx.toFixed(1)}" y="${by.toFixed(1)}" text-anchor="middle" font-size="${zz.toFixed(1)}" font-weight="800" fill="${col(k)}" stroke="#161d25" stroke-width="${m?2:2.6}" paint-order="stroke">${tx}</text>`;break;}}});
   }else todo.sort((p,q)=>slim?(q.i===N-1?1:0)-(p.i===N-1?1:0)||peak(q)-peak(p):q.i-p.i||q.v-p.v).forEach(({i,v,k,y:py})=>{const big=o.latest&&i===N-1,tx=fmt(v,pct),g=m?5:8;
-    for(const sc of big?[1.16,1,.86,.76]:[1,.86,.76]){const zz=(bar?bz:z)*sc,W=tw(tx,zz),hh=zz*.76;let best:[number,number,Box]|null=null,bs=99;
+    for(const sc of big?[bar?bigK:1.16,1,.86,.76]:[1,.86,.76]){const zz=(bar?bz:z)*sc,W=tw(tx,zz),hh=zz*.76;let best:[number,number,Box]|null=null,bs=99;
       const cand=bar?(slim&&!big?[0]:[0,1,2,3,4]).map(n=>[0,(v<0?hh+4:-5)-n*(hh+3)]):[[0,-g],[0,g+hh],[W*.45,-g],[-W*.45,-g],[W*.45,g+hh],[-W*.45,g+hh],[0,-g-hh*1.1],[0,g+hh*2.1],[W*.5,-g-hh*1.1],[-W*.5,-g-hh*1.1],[W*.5,g+hh*2.1],[-W*.5,g+hh*2.1],[0,-g-hh*2.3],[0,g+hh*3.3],[0,-g-hh*3.5],[0,g+hh*4.5]];
       cand.forEach(([dx,dy],n)=>{const cx=Math.max(l+W/2-(m?4:6),Math.min(X(i)+dx,w-r+(named?W*.5:0),w-W/2-1)),by=py+dy,q:Box=[cx-W/2-.5,by-hh-1,cx+W/2+.5,by+1];if(q[1]<0||q[3]>base+2||hit(q)||(named&&q[2]>w-r+(m?11:19)))return;if(slim&&!big&&cover(q))return;const s=n*(bar&&long?.8:.35)+(bar?cover(q)*.55:cross(q)*1.5);if(s<bs){bs=s;best=[cx,by,q];}});
       if(best){const [cx,by,q]=best as [number,number,Box];box.push(q);top+=`<text x="${cx.toFixed(1)}" y="${by.toFixed(1)}" text-anchor="middle" font-size="${zz.toFixed(1)}" font-weight="800" fill="${bar?(big?C.Y:'#fff'):col(k)}" stroke="#161d25" stroke-width="${m?2.5:3.5}" paint-order="stroke">${tx}</text>`;break;}}});

@@ -10,19 +10,19 @@ import data from '@/data/trends.json';
 const NAME:Record<string,string>={medicube:'메디큐브',pdrn:'PDRN',anua:'아누아','beauty of joseon':'조선미녀',cosrx:'코스알엑스',skin1004:'스킨1004',
  loreal:'로레알','la roche posay':'라로슈포제',nivea:'니베아',cerave:'세라비',rhode:'로드','estee lauder':'에스티로더',
  laneige:'라네즈','dr althea':'닥터엘시아',biodance:'바이오던스',celimax:'셀리맥스',"d'alba":'달바',tirtir:'티르티르',torriden:'토리든',aestura:'에스트라',mediheal:'메디힐',
- 'azelaic acid':'아젤라산',tretinoin:'트레티노인','tranexamic acid':'트라넥삼산','copper peptide':'구리펩타이드',exosome:'엑소좀',glutathione:'글루타치온',polynucleotide:'폴리뉴클레오타이드',retinol:'레티놀',niacinamide:'나이아신아마이드','hyaluronic acid':'히알루론산',ceramide:'세라마이드','centella asiatica':'병풀',ectoin:'엑토인','snail mucin':'달팽이 점액',spicule:'스피큘','collagen mask':'콜라겐 마스크',collagen:'콜라겐',kbeauty:'K뷰티'};
+ 'azelaic acid':'아젤라산',tretinoin:'트레티노인','tranexamic acid':'트라넥삼산','copper peptide':'구리펩타이드',exosome:'엑소좀',glutathione:'글루타치온',polynucleotide:'폴리뉴클레오타이드',retinol:'레티놀',niacinamide:'나이아신아마이드','hyaluronic acid':'히알루론산',ceramide:'세라마이드','centella asiatica':'병풀',ectoin:'엑토인','snail mucin':'달팽이 점액',spicule:'스피큘','collagen mask':'콜라겐 마스크',collagen:'콜라겐','nicotinamide adenine dinucleotide':'NAD',kbeauty:'K뷰티'};
 const GROUPS:{title:string;names:string[];off?:string[]}[]=[
  {title:'메디큐브 vs K뷰티 구글 검색량',names:['medicube','pdrn','anua','beauty of joseon','cosrx','skin1004']},
  {title:'메디큐브 vs 글로벌 브랜드 구글 검색량',names:['loreal','medicube','la roche posay','nivea','cerave','rhode','estee lauder']},
  {title:'그다음 K뷰티 브랜드 구글 검색량',names:['laneige','dr althea','biodance','celimax',"d'alba",'tirtir','torriden','aestura','mediheal'],off:['torriden','aestura','mediheal']},
- {title:'화장품 성분 구글 검색량',names:['retinol','azelaic acid','pdrn','tranexamic acid','glutathione','copper peptide','exosome','tretinoin','hyaluronic acid','niacinamide','ceramide','centella asiatica','snail mucin','polynucleotide','ectoin','spicule','collagen mask'],
+ {title:'화장품 성분 구글 검색량',names:['retinol','azelaic acid','pdrn','tranexamic acid','glutathione','copper peptide','exosome','nicotinamide adenine dinucleotide','tretinoin','hyaluronic acid','niacinamide','ceramide','centella asiatica','snail mucin','polynucleotide','ectoin','spicule','collagen mask'],
   off:['tretinoin','hyaluronic acid','niacinamide','ceramide','centella asiatica','snail mucin','polynucleotide','ectoin','spicule','collagen mask']}];
 const BIG='collagen';
 const OWN='kbeauty';
 const PAL:Record<string,string>={'메디큐브':'#74B0E4','PDRN':'#ED7D31','아누아':'#4FC1C9','조선미녀':'#B58BE0','코스알엑스':'#A9C46C','스킨1004':'#E8799A',
  '로레알':'#E8799A','라로슈포제':'#FFCB05','니베아':'#7FC97F','세라비':'#FFFFFF','로드':'#9FB4C7','에스티로더':'#D3AC55',
  '라네즈':'#FFCB05','닥터엘시아':'#ED7D31','바이오던스':'#74B0E4','셀리맥스':'#7FC97F','달바':'#B58BE0','티르티르':'#E8799A','토리든':'#4FC1C9','에스트라':'#D3AC55','메디힐':'#9FB4C7',
- '아젤라산':'#74B0E4','트레티노인':'#7FC97F','트라넥삼산':'#B58BE0','구리펩타이드':'#D3AC55','엑소좀':'#E8799A','레티놀':'#FFCB05','글루타치온':'#4FC1C9','히알루론산':'#A9C46C','나이아신아마이드':'#FFFFFF','세라마이드':'#C98F8F','병풀':'#8FBF9F','달팽이 점액':'#9FB4C7','폴리뉴클레오타이드':'#F0A878','엑토인':'#9AA7D6','스피큘':'#A8957C','콜라겐 마스크':'#E6B8C8','콜라겐':'#FFCB05','K뷰티':'#FFCB05'};
+ '아젤라산':'#74B0E4','트레티노인':'#7FC97F','트라넥삼산':'#B58BE0','구리펩타이드':'#D3AC55','엑소좀':'#E8799A','레티놀':'#FFCB05','글루타치온':'#4FC1C9','히알루론산':'#A9C46C','나이아신아마이드':'#C9B7F2','세라마이드':'#C98F8F','병풀':'#8FBF9F','달팽이 점액':'#9FB4C7','폴리뉴클레오타이드':'#F0A878','엑토인':'#9AA7D6','스피큘':'#A8957C','콜라겐 마스크':'#E6B8C8','NAD':'#FFFFFF','콜라겐':'#FFCB05','K뷰티':'#FFCB05'};
 const GEO:Record<string,string>={'전세계':'WW','미국':'US'},SRC='구글 트렌드, 트렌드사무라이',U='지수';
 
 const D=data as {weeks:string[];geo:Record<string,Record<string,(number|null)[]>>};

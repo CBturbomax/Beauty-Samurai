@@ -18,9 +18,10 @@ KST = datetime.timezone(datetime.timedelta(hours=9))
 BASE = ['medicube', 'pdrn', 'anua', 'beauty of joseon', 'cosrx', 'skin1004', 'loreal', 'la roche posay', 'nivea', 'cerave', 'rhode', 'estee lauder']
 NAMES = BASE + ['laneige', 'dr althea', 'biodance', 'celimax', "d'alba", 'tirtir', 'torriden', 'aestura', 'mediheal',
                 'azelaic acid', 'tretinoin', 'tranexamic acid', 'copper peptide', 'exosome', 'glutathione', 'polynucleotide',
-                'retinol', 'niacinamide', 'hyaluronic acid', 'ceramide', 'centella asiatica', 'ectoin', 'snail mucin', 'spicule', 'collagen mask']
+                'retinol', 'niacinamide', 'hyaluronic acid', 'ceramide', 'centella asiatica', 'ectoin', 'snail mucin', 'spicule', 'collagen mask',
+                'nicotinamide adenine dinucleotide']   # NAD: 'nad' 는 다른 뜻이 섞여 정식 이름으로 넣고 구글 주제로 잰다
 BIG = ['collagen']   # 먹는 콜라겐까지 섞여 다른 것보다 열 배 넘게 큼 → 따로 물어(같이 물으면 작은 것이 뭉개짐) 100 을 넘는 값 그대로 둔다
-FRESH = ['retinol', 'niacinamide', 'hyaluronic acid', 'ceramide', 'centella asiatica', 'ectoin', 'snail mucin', 'spicule', 'collagen mask', *BIG]   # 12/23 에 더한 성분
+FRESH = ['retinol', 'niacinamide', 'hyaluronic acid', 'ceramide', 'centella asiatica', 'ectoin', 'snail mucin', 'spicule', 'collagen mask', 'nicotinamide adenine dinucleotide', *BIG]   # 12/23 에 더한 성분
 OWN = 'kbeauty'
 SPIKE = ('2026-03-15', '2026-07-05')
 
