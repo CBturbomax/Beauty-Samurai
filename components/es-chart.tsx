@@ -89,12 +89,14 @@ function layout(o:{view:Row[];keys:string[];col:(k:string)=>string;names:string[
     /* 칸 숫자는 가로로, 칸에 들어가는 가장 큰 글씨. 쉼표는 한 차트에서 다 붙이거나 다 뗀다 */
     const cells:{x:number;mid:number;ch:number;t:string}[]=[];
     view.forEach((q,i)=>{let up=0,dn=0;keys.forEach(k=>{const v=q[k];if(v==null)return;const a=v>=0?up:dn+v,b=v>=0?up+v:dn;if(v>=0)up=b;else dn=a;
-        h+=`<rect x="${(X(i)-bw/2).toFixed(1)}" width="${bw.toFixed(1)}" y="${y(b).toFixed(1)}" height="${Math.max(1,y(a)-y(b)).toFixed(1)}" fill="${col(k)}"${stacked?' stroke="#161d25" stroke-width=".8"':` class="p" data-i="${i}"`}/>`;
+        /* 칸끼리는 틈 없이 이어 붙인다(위 칸이 아래 칸을 반 픽셀 덮어 실금이 안 보이게). */
+        const join=stacked,x0=X(i)-bw/2+(join?.4:0),w0=bw-(join?.8:0),lap=join&&a!==0?.5:0;
+        h+=`<rect x="${x0.toFixed(1)}" width="${w0.toFixed(1)}" y="${y(b).toFixed(1)}" height="${(Math.max(1,y(a)-y(b))+lap).toFixed(1)}" fill="${col(k)}"${stacked?'':` class="p" data-i="${i}"`}/>`;
         if(stacked)cells.push({x:X(i),mid:(y(a)+y(b))/2,ch:y(a)-y(b),t:fmt(v,pct)});
         if(i===N-1||view.slice(i+1).every(e=>e[k]==null))ends.push({y:(y(a)+y(b))/2,k,i});});
       if(up)tops.push([X(i)-bw/2,y(up),X(i)+bw/2,base]);if(keys.some(k=>q[k]!=null))todo.push({i,v:stacked?up+dn:q[keys[0]],k:keys[0],y:y(up||dn)});});
     const mx=m?11:14,mn=m?7:9,comma=!cells.some(c=>c.ch>mn&&tw(c.t,m?9:11.5)>bw-2);
-    cells.forEach(c=>{const s=comma?c.t:c.t.replace(/,/g,'');let f=Math.min(mx,c.ch-1);while(f>mn&&tw(s,f)>bw-2)f-=.5;if(f<mn||tw(s,f)>bw-1)return;const W=tw(s,f)/2;box.push([c.x-W,c.mid-f*.4,c.x+W,c.mid+f*.4]);h+=`<text x="${c.x.toFixed(1)}" y="${(c.mid+f*.36).toFixed(1)}" text-anchor="middle" font-size="${f}" font-weight="800" fill="#0b0f14">${s}</text>`;});
+    cells.forEach(c=>{const s=comma?c.t:c.t.replace(/,/g,'');let f=Math.min(mx,c.ch-1);while(f>mn&&tw(s,f)>bw-2)f-=.5;if(f<mn||tw(s,f)>bw-1)return;const W=tw(s,f)/2;box.push([c.x-W,c.mid-f*.4,c.x+W,c.mid+f*.4]);h+=`<text x="${c.x.toFixed(1)}" y="${(c.mid+f*.36).toFixed(1)}" text-anchor="middle" font-size="${f}" font-weight="800" fill="#0b0f14" stroke="#0b0f14" stroke-width="${(f*.012).toFixed(2)}" stroke-linejoin="round">${s}</text>`;});
   }else keys.forEach(k=>{let d='',pen='M',last=-1;view.forEach((q,i)=>{const v=q[k];if(v==null){pen='M';return;}
       d+=pen+X(i).toFixed(1)+','+y(v).toFixed(1);if(pen==='L')segs.push([X(last),y(view[last][k]),X(i),y(v)]);pen='L';last=i;
       top+=`<circle class="p" data-i="${i}" cx="${X(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="${m?(N>40?1.4:N>20?2:3):N>70?1.8:N>30?2.7:4.3}" fill="${col(k)}" stroke="#161d25" stroke-width="${dense?.7:1.3}"/>`;todo.push({i,v,k,y:y(v)});});
