@@ -39,7 +39,7 @@ jobs:
         id: trade
         continue-on-error: true
         run: |
-          [ "${{ inputs.again }}" -ge 2 ]
+          [ "${{ inputs.again }}" -ge 9 ]
       - run: date > data/zz-test.txt
       - name: 흉내 fin
         id: fin
