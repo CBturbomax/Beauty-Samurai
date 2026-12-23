@@ -2,6 +2,7 @@ import {useEffect,useMemo,useRef,useState} from 'react';
 import {Chart,Link,TableDock} from '@/components/es-chart';
 import {Seg,Range,Panel} from '@/components/panel';
 import {monthLabel,number,rangeSlice,yoy,Row} from '@/lib/beauty';
+import MirrorView from '@/components/mirror-view';
 import data from '@/data/imports.json';
 
 /* 유럽·미국이 어느 나라 화장품(HS 3304)을 얼마나 수입하나. 자료는 scripts/update_imports.py 가 쓴다.
@@ -56,8 +57,9 @@ export default function ImportsView({range,setRange}:{range:string;setRange:(s:s
  <Panel title={`유럽 나라별 한국산 ${name} 수입액`} unit="mil USD" full><Chart rows={euro.rows} keys={euro.keys} kind="선" unit="M" labels initialCount={count(euro.rows)} link={l3} legend={false} pal={PAL}/><Yoy/><Chart rows={euro.g} keys={euro.keys} kind="선" unit="%" labels plotH={185} clip={[-50,200]} initialCount={count(euro.g)} link={l3} pal={PAL} table={`유럽 나라별 한국산 ${name} 수입액 YoY`}/></Panel>
  <Panel title={`${who}: 어느 나라 ${name}을 수입하나`} unit="%" full controls={<Seg value={who} options={D.meta.full.map(ko)} onChange={setWho} label="수입하는 나라"/>}><Chart rows={org.sh} keys={org.keys} kind="선" unit="%" labels plotH={300} initialCount={count(org.sh)} link={l4} legend={false} pal={PAL} table={`${who} 수입 ${name} 원산지별 비중`}/><div className="yoy-head"><h4>수입액<span className="unit">mil USD</span></h4></div><Chart rows={org.rows} keys={org.keys} kind="선" unit="M" labels plotH={230} initialCount={count(org.rows)} link={l4} legend={false} pal={PAL} table={`${who} 수입 ${name} 원산지별 수입액`}/><Yoy/><Chart rows={org.g} keys={org.keys} kind="선" unit="%" labels plotH={185} clip={[-50,200]} initialCount={count(org.g)} link={l4} pal={PAL} table={`${who} 수입 ${name} 원산지별 YoY`}/></Panel>
  <Grid cat={cat} name={name} fixed={fixed} order={['US','GB','EU27','EU4',...eu]}/>
+ <MirrorView cat={cat} name={name} period={period} range={range}/>
  </div></TableDock>
- <div className="source">수치 출처: 유로스타트 Comext(EU 27개국) · 영국 국세청 HMRC · 미국 통계국 Census · 환율은 유럽중앙은행 월평균. HS 3304. 기초 = 330499(크림·선크림·파운데이션 등), 색조 = 330410 입술 + 330420 눈 + 330491 파우더, 전체에는 손톱(330430)도 포함.<br/>유럽 4개국 = 영국·프랑스·독일·스페인. EU 27개국 = 회원국끼리 거래를 뺀 역외 수입이라 비중·순위도 EU 밖 나라끼리 견준 값입니다. 나라별은 회원국끼리 거래까지 넣은 전체 수입 기준.<br/>유럽 나라별 숫자(영국 포함)에서 EU 회원국을 거쳐 들어온 한국산은 한국산이 아니라 보낸 회원국 것으로 잡힙니다. 그래서 원산지로 세는 유엔·증권사 자료보다 한국산이 적게 나옵니다(독일이 특히 큼). 네덜란드·폴란드처럼 물류 창고가 많은 나라는 다른 나라로 다시 나가는 물량이 섞여 있습니다.<br/>회원국끼리 거래는 한 달 늦게 발표돼, 덜 모인 달은 전체와 비중을 비워 둡니다. 유럽·영국은 운임·보험료를 넣은 금액, 미국은 뺀 금액입니다. 환율 고정 = 모든 달을 {monthLabel(ms[N-1])} 환율로 환산.</div>
+ <div className="source">수치 출처: 유로스타트 Comext(EU 27개국) · 영국 국세청 HMRC · 미국 통계국 Census · 환율은 유럽중앙은행 월평균. HS 3304. 기초 = 330499(크림·선크림·파운데이션 등), 색조 = 330410 입술 + 330420 눈 + 330491 파우더, 전체에는 손톱(330430)도 포함.<br/>유럽 4개국 = 영국·프랑스·독일·스페인. EU 27개국 = 회원국끼리 거래를 뺀 역외 수입이라 비중·순위도 EU 밖 나라끼리 견준 값입니다. 나라별은 회원국끼리 거래까지 넣은 전체 수입 기준.<br/>유럽 나라별 숫자(영국 포함)에서 EU 회원국을 거쳐 들어온 한국산은 한국산이 아니라 보낸 회원국 것으로 잡힙니다. 그래서 원산지로 세는 유엔·증권사 자료보다 한국산이 적게 나옵니다(독일이 특히 큼). 네덜란드·폴란드처럼 물류 창고가 많은 나라는 다른 나라로 다시 나가는 물량이 섞여 있습니다.<br/>회원국끼리 거래는 한 달 늦게 발표돼, 덜 모인 달은 전체와 비중을 비워 둡니다. 유럽·영국은 운임·보험료를 넣은 금액, 미국은 뺀 금액입니다. 환율 고정 = 모든 달을 {monthLabel(ms[N-1])} 환율로 환산.<br/>우리 수출은 관세청 수출입무역통계(HS 3304, 운임·보험료를 뺀 금액)이고, 견주는 차트는 늘 달마다 그 달 환율을 씁니다. 미국·폴란드는 우리 수출보다 한 달쯤 늦게 수입으로 잡히는 흐름이 뚜렷합니다. 마지막 차트는 최근 1년 합끼리 나눈 값입니다.</div>
  </>;
 }
 

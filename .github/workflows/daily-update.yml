@@ -58,6 +58,13 @@ jobs:
         run: |
           flag=""; [ "${{ inputs.mode }}" = "check" ] && flag="--check"; [ "${{ inputs.mode }}" = "probe" ] && flag="--probe"; [ "${{ inputs.mode }}" = "imports-all" ] && flag="--force"
           python3 -u scripts/update_imports.py $flag
+      - name: 우리 수출 — 수입 칸에서 견주는 자료 (tradedata.go.kr)
+        id: exp
+        timeout-minutes: 30   # 새 달이 나온 날만 전부 다시 받는다(50번 남짓 조회)
+        continue-on-error: true
+        run: |
+          flag=""; [ "${{ inputs.mode }}" = "check" ] && flag="--check"; [ "${{ inputs.mode }}" = "probe" ] && flag="--probe"
+          python3 -u scripts/update_exports.py $flag
       - name: 검사
         if: inputs.mode != 'check' && inputs.mode != 'probe'
         run: |
@@ -75,7 +82,7 @@ jobs:
           for i in 1 2 3; do git push && break; sleep 5; git pull --rebase -q origin main; done
           gh workflow run build-tracker.yml --ref main
       - name: 실패 알림
-        if: steps.trade.outcome == 'failure' || steps.fin.outcome == 'failure' || steps.med.outcome == 'failure' || steps.imp.outcome == 'failure'
+        if: steps.trade.outcome == 'failure' || steps.fin.outcome == 'failure' || steps.med.outcome == 'failure' || steps.imp.outcome == 'failure' || steps.exp.outcome == 'failure'
         run: |
-          echo "::error::갱신 일부 실패 — trade=${{ steps.trade.outcome }} fin=${{ steps.fin.outcome }} med=${{ steps.med.outcome }} imp=${{ steps.imp.outcome }}"
+          echo "::error::갱신 일부 실패 — trade=${{ steps.trade.outcome }} fin=${{ steps.fin.outcome }} med=${{ steps.med.outcome }} imp=${{ steps.imp.outcome }} exp=${{ steps.exp.outcome }}"
           exit 1
