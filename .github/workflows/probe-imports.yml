@@ -1,0 +1,28 @@
+name: 수입 자료 시험 (임시)
+on:
+  push:
+    branches: [claude/project-thread-g1rdw0]
+    paths: ['probe/**']
+permissions:
+  contents: write
+jobs:
+  shape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -u probe/shape.py > /tmp/shape.txt 2>&1 || true
+      - run: |
+          cp /tmp/shape.txt probe/shape.txt
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add probe; git commit -qm "시험 결과: 응답 모양"; for i in 1 2 3; do git push && break; git pull -q --rebase; done
+  us:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -u probe/us.py > /tmp/us.txt 2>&1 || true
+      - run: |
+          cp /tmp/us.txt probe/us.txt
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add probe data; git commit -qm "시험 결과: 미국"; for i in 1 2 3; do git push && break; git pull -q --rebase; done
