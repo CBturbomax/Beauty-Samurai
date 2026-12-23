@@ -32,7 +32,7 @@ type Props={rows:Row[];keys:string[];kind?:string;unit?:string;stack?:boolean;la
 
 /* Tables are not drawn under their charts: each chart hands its table to the nearest TableDock, which lists them all
    below the charts, in page order, so an amount chart and its YoY chart sit right next to each other. */
-type DockItem={title:string;rows:Row[];allRows:Row[];keys:string[];allKeys:string[];unit:string};
+type DockItem={title:string;rows:Row[];allRows:Row[];keys:string[];allKeys:string[];unit:string;pal?:Record<string,string>};
 const DockCtx=createContext<((id:string,d:DockItem|null)=>void)|null>(null);
 export const PanelTitle=createContext<string|undefined>(undefined);
 export function TableDock({children}:{children:ReactNode}){
@@ -86,7 +86,7 @@ export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialH
 
   const dock=useContext(DockCtx),panelTitle=useContext(PanelTitle),tableTitle=table??panelTitle,id=useId();
   useEffect(()=>()=>dock?.(id,null),[dock,id]);
-  useEffect(()=>{if(dock&&tableTitle)dock(id,{title:tableTitle,rows:view,allRows:rows,keys:visible,allKeys:keys,unit});},[dock,id,tableTitle,allRows,shown,lo,hi,visible.join('|'),keys.join('|'),unit]);
+  useEffect(()=>{if(dock&&tableTitle)dock(id,{title:tableTitle,rows:view,allRows:rows,keys:visible,allKeys:keys,unit,pal});},[dock,id,tableTitle,allRows,shown,lo,hi,visible.join('|'),keys.join('|'),unit]);
 
   const g=useMemo(()=>{
     const m=view.length,step=PW/Math.max(m,1),cx=(i:number)=>L+step*(i+.5);
@@ -194,8 +194,8 @@ export function Chart({rows:allRows,keys,kind='선',unit='',stack=false,initialH
 function downloadCsv(name:string,header:string[],values:(string|number|null|undefined)[][]){const encode=(v:unknown)=>'"'+String(v??'').replaceAll('"','""')+'"';const csv='﻿'+[header,...values].map(r=>r.map(encode).join(',')).join('\r\n');const href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));const a=document.createElement('a');a.href=href;a.download=name+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),1000);}
 
 /* Periods run down the rows (newest first) so the table never scrolls sideways. */
-function SeriesTable({title,rows,allRows,keys,allKeys,unit}:DockItem){
+function SeriesTable({title,rows,allRows,keys,allKeys,unit,pal}:DockItem){
   const p=unit==='%';const order=rows.map((_,i)=>i).reverse();
   return <div className={`series ${allKeys.length<=4?'half':''}`}><div className="series-toolbar"><span>{title} <span className="muted">· {unit==='M'?'mil USD':unit}</span></span><button className="link-button" onClick={()=>downloadCsv(title,['기간',...allKeys],allRows.map(r=>[r.x,...allKeys.map(k=>r[k]??null)]))}>CSV ↓</button></div>
-    <div className="table-wrap series-v"><table><thead><tr><th>기간</th>{keys.map(k=><th key={k}><i style={{background:color(k,allKeys.indexOf(k))}}/>{k}</th>)}</tr></thead><tbody>{order.map((i,j)=><tr key={i} className={j===0?'last':''}><th>{rows[i].x}</th>{keys.map(k=><td key={k}>{number(rows[i][k])}{rows[i][k]!=null&&p?'%':''}</td>)}</tr>)}</tbody></table></div></div>;
+    <div className="table-wrap series-v"><table><thead><tr><th>기간</th>{keys.map(k=><th key={k}><i style={{background:pal?.[k]??color(k,allKeys.indexOf(k))}}/>{k}</th>)}</tr></thead><tbody>{order.map((i,j)=><tr key={i} className={j===0?'last':''}><th>{rows[i].x}</th>{keys.map(k=><td key={k}>{number(rows[i][k])}{rows[i][k]!=null&&p?'%':''}</td>)}</tr>)}</tbody></table></div></div>;
 }

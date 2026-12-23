@@ -22,6 +22,11 @@ Node.js 22 이상. npm ci, python scripts/validate-update.py, npm run build. Git
 - data/call-evidence.json: 모든 집계 횟수와 연결된 위치·출처·짧은 영어 발췌·한글 번역·맥락 요약.
 - data/call-relevance-review.json: 구간별 화장품 관련성 검토 및 원문 해시.
 - data/medical.json: 백만원, 한국관광데이터랩 의료관광 진료과목별 외국인 카드 결제액(2019.01~). scripts/update_medical.py 가 매일 07:30 KST daily-update 에서 새 달·정정치 확인.
+- data/imports.json: 유럽·미국이 화장품(HS 3304)을 어느 나라에서 수입하는지, 2017.01~(천 현지 통화 + 월평균 환율). scripts/update_imports.py 가 매일 07:30 KST daily-update 에서 새 자료가 나왔는지 보고, 나왔으면 전부 다시 받아 정정치까지 반영.
+  - EU 27개국: 유로스타트 Comext DS-045409. 매달 중순(다다음 달 15일 전후, 한국 저녁)에 새 달. 회원국끼리 거래는 한 달 더 늦어, 덜 온 달은 전체·비중을 비운다.
+  - 영국: HMRC uktradeinfo API. 매달 중순(다다음 달 11~15일).
+  - 미국: Census 'Imports of Merchandise' 월별 ZIP(키 없음. Census API 는 2026년부터 키 필수라 안 씀). 다다음 달 초 무역 발표날. 받은 원자료는 data/imports-us-raw.json 에 쌓고 새 달이 나올 때 최근 12개월을 다시 받는다.
+  - 하나라도 실패하거나 검사를 못 넘으면 기존 값을 그대로 두고 작업이 실패(빨간 X)로 끝나며 사이트 위 상태 줄에도 '수집 오류'가 뜬다. 다음 날 저절로 다시 한다.
 - data/update-status.json: 실제 수집 확인 상태. 실패시 기존 검증값을 유지.
 
 신규 원문은 저장소 밖에 두고 scripts/count-call-mentions.py와 build-call-evidence.py의 --incremental 옵션으로 기존 문서를 보존하며 병합한다. 검토되지 않은 새 구간은 집계를 중단한다. 전문·비밀키는 커밋하지 않는다.
