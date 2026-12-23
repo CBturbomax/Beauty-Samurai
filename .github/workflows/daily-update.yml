@@ -72,6 +72,13 @@ jobs:
         run: |
           flag=""; [ "${{ inputs.mode }}" = "check" ] && flag="--check"; [ "${{ inputs.mode }}" = "probe" ] && flag="--probe"
           python3 -u scripts/update_exports.py $flag || { echo "관세청이 답을 안 줌 — 3분 뒤 한 번 더"; sleep 180; python3 -u scripts/update_exports.py $flag; }
+      - name: 실리콘투 — 폴란드행 화장품 수출 (tradedata.go.kr · 유럽중앙은행 환율)
+        id: si2
+        timeout-minutes: 15   # 새 달이 나온 날만 다시 받는다
+        continue-on-error: true
+        run: |
+          flag=""; [ "${{ inputs.mode }}" = "check" ] && flag="--check"; [ "${{ inputs.mode }}" = "probe" ] && flag="--probe"
+          python3 -u scripts/update_silicon2.py $flag || { echo "관세청이 답을 안 줌 — 3분 뒤 한 번 더"; sleep 180; python3 -u scripts/update_silicon2.py $flag; }
       - name: 업계 트렌드 — 구글 검색량 (트렌드사무라이에 저장된 값)
         id: trend
         timeout-minutes: 15
@@ -96,7 +103,7 @@ jobs:
           for i in 1 2 3; do git push && break; sleep 5; git pull --rebase -q origin main; done
           gh workflow run build-tracker.yml --ref main
       - name: 실패 알림
-        if: steps.trade.outcome == 'failure' || steps.fin.outcome == 'failure' || steps.med.outcome == 'failure' || steps.imp.outcome == 'failure' || steps.org.outcome == 'failure' || steps.exp.outcome == 'failure' || steps.trend.outcome == 'failure'
+        if: steps.trade.outcome == 'failure' || steps.fin.outcome == 'failure' || steps.med.outcome == 'failure' || steps.imp.outcome == 'failure' || steps.org.outcome == 'failure' || steps.exp.outcome == 'failure' || steps.si2.outcome == 'failure' || steps.trend.outcome == 'failure'
         run: |
-          echo "::error::갱신 일부 실패 — trade=${{ steps.trade.outcome }} fin=${{ steps.fin.outcome }} med=${{ steps.med.outcome }} imp=${{ steps.imp.outcome }} org=${{ steps.org.outcome }} exp=${{ steps.exp.outcome }} trend=${{ steps.trend.outcome }}"
+          echo "::error::갱신 일부 실패 — trade=${{ steps.trade.outcome }} fin=${{ steps.fin.outcome }} med=${{ steps.med.outcome }} imp=${{ steps.imp.outcome }} org=${{ steps.org.outcome }} exp=${{ steps.exp.outcome }} si2=${{ steps.si2.outcome }} trend=${{ steps.trend.outcome }}"
           exit 1

@@ -58,6 +58,13 @@
       "status": "updated",
       "latest": "2026-12-13 주",
       "message": "2026-12-13 주까지 · 전세계 27개 · 미국 16개"
+    },
+    "silicon2": {
+      "label": "실리콘투 폴란드행 수출",
+      "checkedAt": "2026-12-23T15:40:00+09:00",
+      "status": "pending",
+      "latest": "202610",
+      "message": "첫 실행 대기"
     }
   }
 }

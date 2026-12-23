@@ -4,6 +4,7 @@
 - 구글에 직접 묻지 않는다. 트렌드사무라이가 '크기 비교'로 맞춰 둔 값(/api/joint)을 그대로 쓴다.
   아직 크기를 못 잰 키워드를 물으면 그 서버가 구글에 새로 물으므로, 먼저 /api/joint/state 로 잰 것만 골라 묻는다.
 - 숫자 기준: BASE 브랜드 중 가장 높았던 주 = 100. 모든 차트가 같은 기준이라 차트끼리 숫자를 견줄 수 있다.
+  collagen 만 예외로 100 을 넘는 값을 그대로 둔다(BIG).
   혼자 튄 값과 2026년 봄 일괄 급등(SPIKE)은 100 을 정할 때 빼고, 넘는 값은 100 에 붙인다(트렌드사무라이 화면과 같은 규칙).
 - OWN('kbeauty')은 다른 키워드와 크기를 못 견줘서 자기 최고 = 100.
 - 하나라도 이상하면 기존 값을 그대로 두고 실패로 끝낸다. 다음 날 저절로 다시 한다.
@@ -16,7 +17,9 @@ SITE = 'https://trend-samurai-production.up.railway.app'
 KST = datetime.timezone(datetime.timedelta(hours=9))
 BASE = ['medicube', 'pdrn', 'anua', 'beauty of joseon', 'cosrx', 'skin1004', 'loreal', 'la roche posay', 'nivea', 'cerave', 'rhode', 'estee lauder']
 NAMES = BASE + ['laneige', 'dr althea', 'biodance', 'celimax', "d'alba", 'tirtir', 'torriden', 'aestura', 'mediheal',
-                'azelaic acid', 'tretinoin', 'tranexamic acid', 'copper peptide', 'exosome']
+                'azelaic acid', 'tretinoin', 'tranexamic acid', 'copper peptide', 'exosome', 'glutathione', 'polynucleotide',
+                'retinol', 'niacinamide', 'hyaluronic acid', 'ceramide', 'centella asiatica', 'ectoin', 'snail mucin', 'spicule', 'collagen mask']
+BIG = ['collagen']   # 먹는 콜라겐까지 섞여 다른 것보다 열 배 넘게 큼 → 따로 물어(같이 물으면 작은 것이 뭉개짐) 100 을 넘는 값 그대로 둔다
 OWN = 'kbeauty'
 SPIKE = ('2026-03-15', '2026-07-05')
 
@@ -51,19 +54,25 @@ def top(s):
     return max((s[k] for i, k in enumerate(ks) if i not in bad and not SPIKE[0] <= k <= SPIKE[1]), default=0)
 
 
-def fit(s, mx):
+def fit(s, mx, cap=100):
     """0 은 검색이 너무 적어 못 잰 값이라 비운다."""
-    return {k: round(min(100, v / mx * 100), 1) or None for k, v in s.items()}
+    return {k: round(min(cap, v / mx * 100), 1) or None for k, v in s.items()}
 
 
-def fetch(geo, own):
+def fetch(geo, own, had):
     size = get(f'/api/joint/state?geo={geo}')['size']
     known = {k.removesuffix(' (주제)') for k in size}
     ask = [n for n in NAMES if n in known]
     r = get(f'/api/joint?geo={geo}&names=' + urllib.parse.quote('|'.join(ask)))
     ser = r['series']
     mx = max(top(ser[n]) for n in BASE if n in ser)
-    s = {n: fit(ser[n], mx) for n in NAMES if n in ser}
+    rough = set(r.get('rough', [])) - had   # 크기를 어림으로만 잰 것은 다시 잴 때까지 안 넣는다(이미 있던 것은 둔다)
+    s = {n: fit(ser[n], mx) for n in NAMES if n in ser and n not in rough}
+    big = [n for n in BIG if n in known]
+    if big:
+        r = get(f'/api/joint?geo={geo}&names=' + urllib.parse.quote('|'.join([n for n in BASE if n in known] + big)))
+        mx = max(top(r['series'][n]) for n in BASE if n in r['series'])
+        s |= {n: fit(r['series'][n], mx, 1e9) for n in big if n in r['series'] and n not in set(r.get('rough', [])) - had}
     w = next((t for t in own['trends_w'] if t['gprop'] == 'web' and t['geo'] == geo), None)
     pts = {k: v[0] for k, v in (w or {'points': {}})['points'].items() if not v[1]}
     if pts:
@@ -80,7 +89,7 @@ def verify(new, old):
         assert len(gone) <= 3, (geo, '있던 키워드가 여럿 사라짐', gone)
         for n, v in s.items():
             got = [x for x in v if x is not None]
-            assert len(v) == len(new['weeks']) and len(got) >= 26 and all(0 < x <= 100 for x in got), (geo, n)
+            assert len(v) == len(new['weeks']) and len(got) >= 26 and all(0 < x <= (3000 if n in BIG else 100) for x in got), (geo, n)
     last = datetime.date.fromisoformat(new['weeks'][-1])
     assert (today - last).days <= 45, ('자료가 오래됨', last)
     assert not old or new['weeks'][-1] >= old['weeks'][-1], '새 자료가 저장된 것보다 옛날'
@@ -103,7 +112,7 @@ def main():
     try:
         kid = next(k['id'] for k in get('/api/keywords') if k['name'] == OWN)
         own = get(f'/api/keywords/{kid}/data?lite=1')
-        raw = {g: fetch(g, own) for g in ('WW', 'US')}
+        raw = {g: fetch(g, own, set(old['geo'][g]) if old else set()) for g in ('WW', 'US')}
         weeks = sorted({w for s in raw.values() for v in s.values() for w in v})
         new = {'weeks': weeks, 'geo': {g: {n: [v.get(w) for w in weeks] for n, v in s.items()} for g, s in raw.items()}}
         verify(new, old)
@@ -111,7 +120,7 @@ def main():
         if not dry:
             set_status('error', week(old) if old else '—', f'조회 실패(기존 값 유지): {e}')
         raise
-    miss = {g: [n for n in NAMES if n not in s] for g, s in raw.items()}
+    miss = {g: [n for n in NAMES + BIG if n not in s] for g, s in raw.items()}
     msg = f'{week(new)}까지 · 전세계 {len(raw["WW"])}개 · 미국 {len(raw["US"])}개'
     print(msg, '· 아직 못 잰 것', miss)
     if dry:

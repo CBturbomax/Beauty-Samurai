@@ -76,7 +76,11 @@ for code,v in og['importers'].items():
 tr=read('trends') if Path('data/trends.json').exists() else {'weeks':[],'geo':{'WW':{},'US':{}}}   # 첫 갱신 전에는 없다
 assert tr['weeks']==sorted(set(tr['weeks'])) and set(tr['geo'])=={'WW','US'}
 for v in tr['geo'].values():
- for n,s in v.items():assert len(s)==len(tr['weeks']) and all(x is None or 0<x<=100 for x in s),n
+ for n,s in v.items():assert len(s)==len(tr['weeks']) and all(x is None or 0<x<=(3000 if n=='collagen' else 100) for x in s),n
+s2=read('silicon2');assert s2['months']==sorted(set(s2['months'])) and s2['months'][0]=='202301'
+for s in (*s2['pl'].values(),s2['krw']):assert len(s)==len(s2['months']);numbers(s)
+sq=read('silicon2-sales')
+for s in (*sq['regions'].values(),sq['toPoland']):assert len(s)==len(sq['quarters']);numbers(s)
 status=read('update-status')
 for v in status['datasets'].values():assert v['status'] in ('no_change','updated','partial','error','pending')
 print('Validated trade arrays, OFS financials, all call counts/excerpts, and update status.')
