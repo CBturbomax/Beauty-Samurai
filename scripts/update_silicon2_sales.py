@@ -75,16 +75,17 @@ def europe(doc):
             if at is None: continue
             v = [num(c) for c in r if num(c) is not None]
             if v: got += [x * u for x in v[:2]]; break       # 세로 표: EU | 당기 | 전기
-            for s in rows[k + 1:]:                             # 가로 표(표준 서식): 나라 줄 아래 '수익' 줄. 한 표에 한 해
-                w = [num(c) for c in s if num(c) is not None]
-                if len(w) >= len(r): got.append(w[at] * u); break
+            names = [c for c in r if c and not c.startswith('지역')]   # 가로 표(표준 서식): 나라 줄 아래 '수익' 줄. 끝 두 칸은 국내와 합계. 한 표에 한 해
+            w = next((w for w in ([num(c) for c in s if num(c) is not None] for s in rows[k + 1:]) if w), [])
+            if len(w) != len(names) + 2 or abs(sum(w[:-1]) - w[-1]) > 10:
+                raise RuntimeError(f'지역별 매출표 모양이 다름: 나라 {names} 값 {w}')
+            got.append(w[names.index(r[at])] * u)
             break
     return got[:2]
 
 
 def poland(doc):
-    """본사가 폴란드 법인에 판 금액 [이번 누계, 전년 누계] (원)"""
-    got = []
+    """본사가 폴란드 법인에 판 금액 [이번 누계] (원) — 표가 여럿이면 맨 앞이 이번 기"""
     for i in re.finditer(r'특수관계자와의\s*매출\s*및\s*매입', doc):
         j = re.compile(r'채권\s*[ㆍ·‧・,]?\s*채무\s*잔액').search(doc, i.end())
         for rows, u in tables(doc, i.end(), j.start() if j else i.end() + 200000):
@@ -94,8 +95,7 @@ def poland(doc):
             v = [num(c) for c in row if num(c) is not None]
             if len(head) < 2 or not re.match(r'매출(?!채권)', head[0]) or not head[1].startswith('매입') or not v:
                 raise RuntimeError(f'폴란드 법인 거래표 모양이 다름: {head[:3]} {row[:4]}')
-            got.append(v[0] * u)
-        if got: return got[:2]
+            return [v[0] * u]
     raise RuntimeError('폴란드 법인과의 매출표를 못 찾음')
 
 
@@ -122,7 +122,7 @@ def build(reps):
             if not v and not (k == 'eu' and (y, n) <= NO_EU_UNTIL):
                 raise RuntimeError(f'{y}년 {n}분기 보고서에서 {k} 값을 못 찾음')
             if v: own[k][(y, n)] = v[0]
-            if len(v) > 1: prev[k][(y - 1, n)] = v[1]
+            if k == 'eu' and len(v) > 1: prev[k][(y - 1, n)] = v[1]
     out = {'unit': '백만 원', 'source': '실리콘투 정기보고서(OpenDART) 연결 유럽연합 매출 · 본사→폴란드 법인 매출. 누계 공시를 분기로 푼 값',
            'quarters': [f'{n}Q{y % 100:02d}' for y, n in sorted(reps)]}
     for k in own:
