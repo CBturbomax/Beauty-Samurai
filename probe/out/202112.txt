@@ -1,0 +1,70 @@
+202112 200 214313675 application/zip
+214313675 102 초
+   c4dll.dll 532480
+   CDImports.exe 204800
+   CONCORD.TXT 4567701
+   COUNTRY.TXT 14994
+   DISTRICT.TXT 2684
+   Documentation/ 0
+   Documentation/CONCORD.LAY 725
+   Documentation/COUNTRY.LAY 313
+   Documentation/DISTRICT.LAY 316
+   Documentation/ENDUSE.LAY 322
+   Documentation/Final July 2017 Import Short.TXT 25920
+   Documentation/HITECH.LAY 259
+   Documentation/HSDESC.LAY 365
+   Documentation/IMP_COMM.lay 3595
+   Documentation/IMP_CTY.lay 2859
+   Documentation/IMP_DE.lay 2877
+   Documentation/IMP_DETL.lay 3714
+   Documentation/IMP_DU.lay 2883
+   Documentation/Jan 2017 Final Import Obs to New.xlsx 126920
+   Documentation/Look Up Software Overview.pdf 104059
+   Documentation/NAICS.LAY 298
+   Documentation/SITC.LAY 372
+   ENDUSE.TXT 22791
+   HITECH.TXT 340
+   HSDESC.TXT 1404416
+   IMP_COMM.TXT 13258976
+   IMP_CTY.TXT 135024
+   IMP_DE.TXT 25520
+   IMP_DETL.TXT 1640983530
+   IMP_DU.TXT 25520
+   IMPORTSSETUP/ 0
+   IMPORTSSETUP/c4dll.dll 532480
+   IMPORTSSETUP/Debug/ 0
+   IMPORTSSETUP/Debug/IMPORTSSETUP.msi 676864
+   IMPORTSSETUP/Debug/setup.exe 430592
+   IMPORTSSETUP/dotnet/ 0
+   IMPORTSSETUP/dotnet/dotnetfx.exe 23510720
+   IMPORTSSETUP/dotnet/NetFx64.exe 47400128
+   IMPORTSSETUP/IMPORTSSETUP.vdproj 29548
+   IMPORTSSETUP/Release/ 0
+   IMPORTSSETUP/zlib.dll 77852
+   NAICS.TXT 162448
+   ref/ 0
+   ref/concord.dbf 4548782
+   ref/concord.str 201
+   ref/country.str 56
+   ref/district.str 60
+   ref/enduse.dbf 33326
+   ref/enduse.str 40
+   ref/hitech.dbf 628
+   ref/hitech.str 37
+   ref/hsdesc.str 60
+   ref/imp_comm.str 998
+   ref/imp_cty.str 800
+   ref/imp_de.str 800
+   ref/imp_detl.cdx 63358464
+   ref/imp_detl.dbf 68969163
+   ref/imp_detl.str 1040
+   ref/naic.dbf 44615
+   ref/sitc.dbf 900762
+   ref/sitc.str 63
+   SITC.TXT 905004
+   zlib.dll 77852
+   Documentation/IMP_DETL.lay b'\r\n' b'\t                     \r\n'
+   IMP_DETL.TXT b'0101210010122000020210202112              0              0  ' b'0101210010122000070710202112              2              4  '
+   ref/imp_detl.cdx b'\x00\x04\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\n' b'\x00\xe0\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+   ref/imp_detl.dbf b'\x03\x18\x04\x12\xfdI$\x00!\x01\x1d\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x1b\x00\x00COMMODITY\x00\x00C\x00\x00\x00\x00\n' b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00CTY_CODE\x00\x00\x00C\x00\x00\x00\x00\x04\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00CTY_SUBCO\x00\x00C\x00'
+   ref/imp_detl.str b'COMMODITY C 10  0N\r\n' b'CTY_CODE  C  4  0N\r\n'
