@@ -1,0 +1,32 @@
+  202504: 12MB / 198MB
+202504 613.0 138.0 ['KR', 'FR', 'CA', 'IT', 'CN', 'MX', 'DE', 'GB', 'JP', 'TW', 'CH', 'ES', 'IN', 'BE', 'GR', 'CO', 'IL', 'AU', 'PL', 'LU', 'IE', 'TR', 'ZA', 'NZ', 'SE']
+Traceback (most recent call last):
+  File "/home/runner/work/Beauty-Samurai/Beauty-Samurai/probe/us.py", line 6, in <module>
+    with ThreadPoolExecutor(2) as ex: r=dict(zip(ms,ex.map(one,ms)))
+                                        ~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 639, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 311, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 450, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 395, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.14/concurrent/futures/thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "/usr/lib/python3.14/concurrent/futures/thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "/home/runner/work/Beauty-Samurai/Beauty-Samurai/probe/us.py", line 5, in one
+    d=U.us_try(m); print(m, d and round(sum(sum(v.values()) for v in d.values())/1e6,1), d and round(sum(d.get('KR',{}).values())/1e6,1), d and [k for k in sorted(d,key=lambda k:-sum(d[k].values()))[:25]], flush=True); return d
+  File "/home/runner/work/Beauty-Samurai/Beauty-Samurai/scripts/update_imports.py", line 275, in us_try
+    return us_month(m)
+  File "/home/runner/work/Beauty-Samurai/Beauty-Samurai/scripts/update_imports.py", line 244, in us_month
+    src = Remote(us_url(m))
+  File "/home/runner/work/Beauty-Samurai/Beauty-Samurai/scripts/update_imports.py", line 198, in __init__
+    r = self.ask('bytes=0-0')
+  File "/home/runner/work/Beauty-Samurai/Beauty-Samurai/scripts/update_imports.py", line 207, in ask
+    raise RuntimeError(f'부분 받기가 안 됨({r.status})')
+RuntimeError: 부분 받기가 안 됨(200)
