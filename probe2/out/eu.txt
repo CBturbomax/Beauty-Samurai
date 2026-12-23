@@ -1,0 +1,47 @@
+유로스타트 AT: 118달 · 최신 202610 · 한국 2,581천 유로
+유로스타트 BE: 118달 · 최신 202610 · 한국 4,222천 유로
+받기 실패(HTTP Error 500: Internal Server Error) https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/M.BG..3304+330410+330420+330430 — 다시 1/3
+유로스타트 BG: 118달 · 최신 202610 · 한국 1,183천 유로
+유로스타트 CY: 118달 · 최신 202610 · 한국 290천 유로
+유로스타트 CZ: 118달 · 최신 202610 · 한국 2,628천 유로
+유로스타트 DE: 118달 · 최신 202610 · 한국 10,583천 유로
+받기 실패(HTTP Error 500: Internal Server Error) https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/M.DK..3304+330410+330420+330430 — 다시 1/3
+유로스타트 DK: 118달 · 최신 202610 · 한국 5,224천 유로
+받기 실패(HTTP Error 500: Internal Server Error) https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/M.EE..3304+330410+330420+330430 — 다시 1/3
+유로스타트 EE: 118달 · 최신 202610 · 한국 16,950천 유로
+유로스타트 ES: 118달 · 최신 202610 · 한국 5,031천 유로
+유로스타트 FI: 118달 · 최신 202610 · 한국 2,852천 유로
+받기 실패(HTTP Error 500: Internal Server Error) https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/M.FR..3304+330410+330420+330430 — 다시 1/3
+유로스타트 FR: 118달 · 최신 202610 · 한국 22,517천 유로
+유로스타트 GR: 118달 · 최신 202610 · 한국 1,607천 유로
+유로스타트 HR: 118달 · 최신 202610 · 한국 752천 유로
+유로스타트 HU: 118달 · 최신 202610 · 한국 525천 유로
+받기 실패(HTTP Error 500: Internal Server Error) https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/M.IE..3304+330410+330420+330430 — 다시 1/3
+받기 실패(HTTP Error 500: Internal Server Error) https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/M.IE..3304+330410+330420+330430 — 다시 1/3
+유로스타트 IE: 118달 · 최신 202610 · 한국 3,232천 유로
+받기 실패(HTTP Error 500: Internal Server Error) https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/M.IT..3304+330410+330420+330430 — 다시 1/3
+유로스타트 IT: 118달 · 최신 202610 · 한국 3,216천 유로
+유로스타트 LT: 118달 · 최신 202610 · 한국 1,584천 유로
+유로스타트 LU: 118달 · 최신 202610 · 한국 140천 유로
+받기 실패(HTTP Error 500: Internal Server Error) https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/M.LV..3304+330410+330420+330430 — 다시 1/3
+유로스타트 LV: 118달 · 최신 202610 · 한국 444천 유로
+유로스타트 MT: 118달 · 최신 202610 · 한국 111천 유로
+유로스타트 NL: 118달 · 최신 202610 · 한국 53,430천 유로
+유로스타트 PL: 118달 · 최신 202610 · 한국 38,686천 유로
+받기 실패(HTTP Error 500: Internal Server Error) https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/M.PT..3304+330410+330420+330430 — 다시 1/3
+받기 실패(HTTP Error 500: Internal Server Error) https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/M.PT..3304+330410+330420+330430 — 다시 1/3
+받기 실패(HTTP Error 500: Internal Server Error) https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/M.PT..3304+330410+330420+330430 — 다시 2/3
+유로스타트 PT: 118달 · 최신 202610 · 한국 60천 유로
+유로스타트 RO: 118달 · 최신 202610 · 한국 1,750천 유로
+받기 실패(HTTP Error 500: Internal Server Error) https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/M.SE..3304+330410+330420+330430 — 다시 1/3
+받기 실패(HTTP Error 500: Internal Server Error) https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/M.SE..3304+330410+330420+330430 — 다시 2/3
+받기 실패(HTTP Error 500: Internal Server Error) https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/M.SE..3304+330410+330420+330430 — 다시 1/3
+받기 실패(HTTP Error 500: Internal Server Error) https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/M.SE..3304+330410+330420+330430 — 다시 2/3
+유로스타트 SE: 118달 · 최신 202610 · 한국 5,712천 유로
+받기 실패(HTTP Error 500: Internal Server Error) https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/M.SI..3304+330410+330420+330430 — 다시 1/3
+받기 실패(HTTP Error 500: Internal Server Error) https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/M.SI..3304+330410+330420+330430 — 다시 1/3
+유로스타트 SI: 118달 · 최신 202610 · 한국 137천 유로
+받기 실패(HTTP Error 500: Internal Server Error) https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/M.SK..3304+330410+330420+330430 — 다시 1/3
+유로스타트 SK: 118달 · 최신 202610 · 한국 2,516천 유로
+EU 27개국 한국산: 27곳 합과 유로스타트 합계가 1% 넘게 다른 달 0개 []
+792 초
