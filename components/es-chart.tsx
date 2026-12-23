@@ -60,12 +60,17 @@ type Layout={w:number;H:number;l:number;step:number;t:number;bt:number;html:stri
 function layout(o:{view:Row[];keys:string[];col:(k:string)=>string;names:string[];bar:boolean;pct:boolean;clip?:[number,number];H:number;m:boolean;latest:boolean;zero:boolean}):Layout{
   const {view,keys,col,bar,pct,clip,H,m}=o,N=Math.max(view.length,1),w=m?420:880,t=m?24:30,l=m?41:56;
   const stacked=bar&&keys.length>1;
+  /* 긴 기간의 꺾은선: % 기호를 떼고(제목에 단위가 있다) 글씨를 줄여 숫자를 제 점 바로 위·아래에만 붙인다 */
+  const long=N>(m?20:30),dense=!bar&&long;
   const nz=m?13:19,lim=m?84:132;
   const split=(k:string)=>tw(k,nz)<=lim?[k]:k.includes('(')?[k.slice(0,k.indexOf('(')),k.slice(k.indexOf('('))]:k.includes(' ')?[k.slice(0,k.lastIndexOf(' ')),k.slice(k.lastIndexOf(' ')+1)]:[k];
   const named=o.names.length>1,r=named?Math.max(...o.names.flatMap(split).map(s=>tw(s,nz)))+(m?17:31):m?8:14;
   const step=(w-l-r)/N,X=(i:number)=>l+step*(i+.5);
-  const z=m?(N>26?10.5:12):N>30?14:N>16?15.5:18;
-  const xz=m?(step<12?Math.max(7,step*.9):11.5):step<16?Math.max(10,step*.92):15;
+  const all=dense?view.flatMap(q=>keys.map(k=>q[k]).filter((v:any)=>v!=null)):[],wide=all.length?all.reduce((a:number,v:number)=>a+tw(fmt(pct?Math.round(v):v,false),10),0)/all.length/10:1;
+  const z=dense?Math.max(m?9:10.5,Math.min(m?11.5:14,step*1.12/wide)):m?(N>26?10.5:12):N>30?14:N>16?15.5:18;
+  const xz=m?Math.max(8.5,Math.min(11.5,step*.78)):Math.max(10.5,Math.min(15,step*.78));
+  /* 날짜가 서로 붙을 만큼 좁으면 1·4·7·10월만(더 좁으면 1·7월, 1월만) 적는다 */
+  const need=xz*1.3/step,every=need<=1?1:need<=3?3:need<=6?6:12,mon=(x:string)=>{const k=allKey(x);return k==null?0:k%12;};
   const xw=Math.max(...view.map(q=>tw(q.x,xz)),1),flat=xw<step-3,bt=flat?(m?26:34):xw+18,base=H-bt,pw=base-t;
   const cl=(v:number)=>clip&&!bar?Math.max(clip[0],Math.min(clip[1],v)):v;
   const sum=(q:Row,neg=false)=>keys.reduce((a,k)=>{const v=q[k];return v==null||(v<0)!==neg?a:a+v;},0);
@@ -76,7 +81,7 @@ function layout(o:{view:Row[];keys:string[];col:(k:string)=>string;names:string[
   const y=(v:number)=>t+pw*(1-(cl(v)-lo)/(hi-lo));
   let h='',top='';const box:Box[]=[],segs:Box[]=[];
   for(let v=Math.ceil(lo/tk-1e-9)*tk;v<=hi;v+=tk){v=+v.toFixed(6);h+=`<line x1="${l}" x2="${w-r}" y1="${y(v)}" y2="${y(v)}" stroke="${v===0?'#53616e':'#2a3540'}"/><text x="${l-7}" y="${y(v)+(m?4:5)}" text-anchor="end" font-size="${m?11.5:16}" font-weight="700">${(+v.toFixed(2)).toLocaleString('en-US')}</text>`;}
-  view.forEach((q,i)=>{h+=flat?`<text x="${X(i)}" y="${base+(m?18:25)}" text-anchor="middle" font-size="${xz}" font-weight="700">${q.x}</text>`:`<text transform="translate(${X(i)+xz*.35},${base+8}) rotate(-90)" text-anchor="end" font-size="${xz}" font-weight="700">${q.x}</text>`;});
+  view.forEach((q,i)=>{if(every>1&&mon(q.x)%every)return;h+=flat?`<text x="${X(i)}" y="${base+(m?18:25)}" text-anchor="middle" font-size="${xz}" font-weight="700">${q.x}</text>`:`<text transform="translate(${X(i)+xz*.35},${base+8}) rotate(-90)" text-anchor="end" font-size="${xz}" font-weight="700">${q.x}</text>`;});
   const hit=(q:Box)=>box.some(k=>q[0]<k[2]&&q[2]>k[0]&&q[1]<k[3]&&q[3]>k[1]);
   const tops:Box[]=[];const ends:{y:number;k:string;i:number}[]=[],todo:{i:number;v:number;k:string;y:number}[]=[];
   if(bar){
@@ -92,18 +97,35 @@ function layout(o:{view:Row[];keys:string[];col:(k:string)=>string;names:string[
     cells.forEach(c=>{const s=comma?c.t:c.t.replace(/,/g,'');let f=Math.min(mx,c.ch-1);while(f>mn&&tw(s,f)>bw-2)f-=.5;if(f<mn||tw(s,f)>bw-1)return;const W=tw(s,f)/2;box.push([c.x-W,c.mid-f*.4,c.x+W,c.mid+f*.4]);h+=`<text x="${c.x.toFixed(1)}" y="${(c.mid+f*.36).toFixed(1)}" text-anchor="middle" font-size="${f}" font-weight="800" fill="#0b0f14">${s}</text>`;});
   }else keys.forEach(k=>{let d='',pen='M',last=-1;view.forEach((q,i)=>{const v=q[k];if(v==null){pen='M';return;}
       d+=pen+X(i).toFixed(1)+','+y(v).toFixed(1);if(pen==='L')segs.push([X(last),y(view[last][k]),X(i),y(v)]);pen='L';last=i;
-      top+=`<circle class="p" data-i="${i}" cx="${X(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="${m?(N>26?2.2:3):N>40?3:4.3}" fill="${col(k)}" stroke="#161d25" stroke-width="1.3"/>`;todo.push({i,v,k,y:y(v)});});
-    if(d)h+=`<path d="${d}" fill="none" stroke="${col(k)}" stroke-width="${m?2.3:3.2}" stroke-linejoin="round"/>`;
+      top+=`<circle class="p" data-i="${i}" cx="${X(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="${m?(N>40?1.4:N>20?2:3):N>70?1.8:N>30?2.7:4.3}" fill="${col(k)}" stroke="#161d25" stroke-width="${dense?.7:1.3}"/>`;todo.push({i,v,k,y:y(v)});});
+    if(d)h+=`<path d="${d}" fill="none" stroke="${col(k)}" stroke-width="${dense?(m?1.5:2.1):m?2.3:3.2}" stroke-linejoin="round"/>`;
     if(last>=0)ends.push({y:y(view[last][k]),k,i:last});});
   /* 숫자: 최신부터, 다른 숫자·선과 안 겹치는 자리. 없으면 조금 작게 다시 찾고, 그래도 없으면 그 점만 비운다 */
   const cross=(q:Box)=>segs.reduce((c,[x1,y1,x2,y2])=>{if(x2<q[0]||x1>q[2])return c;const at=(x:number)=>y1+(y2-y1)*(x-x1)/(x2-x1||1),u=at(Math.max(q[0],x1)),v=at(Math.min(q[2],x2));return c+(Math.max(u,v)>q[1]+2&&Math.min(u,v)<q[3]-2?1:0);},0);
   /* 합계 글씨는 다 같은 크기로: 옆 막대 합계와 나란히 서게 */
-  let bz=z;if(stacked){const W=Math.max(...todo.map(q=>tw(fmt(q.v,pct),10)),1);bz=Math.max(m?9.5:12.5,Math.min(z,10*step*1.12/W));}
-  const cover=(q:Box)=>tops.reduce((c,b)=>c+(q[0]<b[2]-1&&q[2]>b[0]+1&&q[3]>b[1]+1?1:0),0);
-  todo.sort((p,q)=>q.i-p.i||q.v-p.v).forEach(({i,v,k,y:py})=>{const big=o.latest&&i===N-1,tx=fmt(v,pct),g=m?5:8;
+  let bz=z;if(stacked){const W=Math.max(...todo.map(q=>tw(fmt(q.v,pct),10)),1);bz=Math.max(long?(m?9:11):m?9.5:12.5,Math.min(z,10*step*(long?1.5:1.12)/W));}
+  else if(bar&&long)bz=Math.max(m?9:11,Math.min(z,step*1.5/Math.max(...todo.map(q=>tw(fmt(q.v,pct),10)),1)*10));
+  /* 막대가 아주 촘촘하면 제 막대 바로 위에 들어가는 합계만, 솟은 달부터 적는다 */
+  const slim=bar&&long&&step*1.8<todo.reduce((a,q)=>a+tw(fmt(q.v,pct),bz),0)/Math.max(todo.length,1),ty=new Map(todo.map(q=>[q.i,q.y]));
+  const peak=(q:{i:number;y:number})=>{const a=ty.get(q.i-1)??q.y,b=ty.get(q.i+1)??q.y;return (a+b)/2-q.y;};
+  const tol=bar&&long?step*.35:1,cover=(q:Box)=>tops.reduce((c,b)=>c+(q[0]<b[2]-tol&&q[2]>b[0]+tol&&q[3]>b[1]+1?1:0),0);
+  /* 촘촘할 때: 꼭짓점은 바깥쪽에, 가까이 붙은 두 선은 위 선 숫자를 위로·아래 선 숫자를 아래로. 자리가 모자라면 꼭짓점부터 채운다 */
+  const pt=new Map<string,number>(),byI:{k:string;y:number}[][]=view.map(()=>[]);if(dense)todo.forEach(q=>{pt.set(q.k+q.i,q.y);byI[q.i].push({k:q.k,y:q.y});});
+  const bend=(q:{k:string;i:number;y:number})=>{const a=pt.get(q.k+(q.i-1)),b=pt.get(q.k+(q.i+1));return a==null&&b==null?0:((a??b!)+(b??a!))/2-q.y;};
+  const near=(i:number,k:string,b:Box)=>{let c=0;for(let j=Math.max(0,i-1);j<=Math.min(N-1,i+1);j++)for(const e of byI[j])if(e.k!==k&&X(j)>b[0]-1&&X(j)<b[2]+1&&e.y>b[1]-2&&e.y<b[3]+2)c++;return c;};
+  if(dense&&todo.length){const aw=todo.reduce((a,q)=>a+tw(fmt(q.v,false),z),0)/todo.length;const tight=step*1.7<aw;
+    todo.sort((p,q)=>(q.i===N-1?1:0)-(p.i===N-1?1:0)||(tight?Math.abs(bend(q))-Math.abs(bend(p)):q.i-p.i)||q.v-p.v).forEach(q=>{const {i,v,k,y:py}=q,big=o.latest&&i===N-1,tx=fmt(pct?Math.round(v):v,false),g=m?3.5:5,up=bend(q)>=0;
+      for(const sc of big?[1.3,1.12,1,.88]:[1,.9]){const zz=z*sc,W=tw(tx,zz),hh=zz*.76;let best:[number,number,Box]|null=null,bs=99;
+        for(const [lv,ls] of tight&&!big?[[0,0]]:[[0,0],[1,2.2]])for(const u of [true,false])for(const dx of [0,-W*.28,W*.28,-W*.5,W*.5]){if(lv&&Math.abs(dx)>W*.3)continue;
+          const off=g+lv*(hh+1.5),by=u?py-off:py+off+hh,cx=Math.max(l+W/2-(m?4:6),Math.min(X(i)+dx,w-r+W*.5,w-W/2-1)),b:Box=[cx-W/2-.3,by-hh-.6,cx+W/2+.3,by+.6];
+          if(b[1]<0||b[3]>base+2||hit(b)||(o.names.length>1&&b[2]>w-r+(m?11:19)))continue;
+          if(tight&&!big&&(near(i,k,b)||cross(b)>2))continue;
+          const sc2=ls+(u===up?0:.9)+Math.abs(dx)/W*.8+near(i,k,b)*1.6+cross(b)*.5;if(sc2<bs){bs=sc2;best=[cx,by,b];}}
+        if(best){const [cx,by,b]=best as [number,number,Box];box.push(b);top+=`<text x="${cx.toFixed(1)}" y="${by.toFixed(1)}" text-anchor="middle" font-size="${zz.toFixed(1)}" font-weight="800" fill="${col(k)}" stroke="#161d25" stroke-width="${m?2:2.6}" paint-order="stroke">${tx}</text>`;break;}}});
+  }else todo.sort((p,q)=>slim?(q.i===N-1?1:0)-(p.i===N-1?1:0)||peak(q)-peak(p):q.i-p.i||q.v-p.v).forEach(({i,v,k,y:py})=>{const big=o.latest&&i===N-1,tx=fmt(v,pct),g=m?5:8;
     for(const sc of big?[1.16,1,.86,.76]:[1,.86,.76]){const zz=(bar?bz:z)*sc,W=tw(tx,zz),hh=zz*.76;let best:[number,number,Box]|null=null,bs=99;
-      const cand=bar?[0,1,2,3,4].map(n=>[0,(v<0?hh+4:-5)-n*(hh+3)]):[[0,-g],[0,g+hh],[W*.45,-g],[-W*.45,-g],[W*.45,g+hh],[-W*.45,g+hh],[0,-g-hh*1.1],[0,g+hh*2.1],[W*.5,-g-hh*1.1],[-W*.5,-g-hh*1.1],[W*.5,g+hh*2.1],[-W*.5,g+hh*2.1],[0,-g-hh*2.3],[0,g+hh*3.3],[0,-g-hh*3.5],[0,g+hh*4.5]];
-      cand.forEach(([dx,dy],n)=>{const cx=Math.max(l+W/2-(m?4:6),Math.min(X(i)+dx,w-r+(named?W*.5:0),w-W/2-1)),by=py+dy,q:Box=[cx-W/2-.5,by-hh-1,cx+W/2+.5,by+1];if(q[1]<0||q[3]>base+2||hit(q)||(named&&q[2]>w-r+(m?11:19)))return;const s=n*.35+(bar?cover(q)*.55:cross(q)*1.5);if(s<bs){bs=s;best=[cx,by,q];}});
+      const cand=bar?(slim&&!big?[0]:[0,1,2,3,4]).map(n=>[0,(v<0?hh+4:-5)-n*(hh+3)]):[[0,-g],[0,g+hh],[W*.45,-g],[-W*.45,-g],[W*.45,g+hh],[-W*.45,g+hh],[0,-g-hh*1.1],[0,g+hh*2.1],[W*.5,-g-hh*1.1],[-W*.5,-g-hh*1.1],[W*.5,g+hh*2.1],[-W*.5,g+hh*2.1],[0,-g-hh*2.3],[0,g+hh*3.3],[0,-g-hh*3.5],[0,g+hh*4.5]];
+      cand.forEach(([dx,dy],n)=>{const cx=Math.max(l+W/2-(m?4:6),Math.min(X(i)+dx,w-r+(named?W*.5:0),w-W/2-1)),by=py+dy,q:Box=[cx-W/2-.5,by-hh-1,cx+W/2+.5,by+1];if(q[1]<0||q[3]>base+2||hit(q)||(named&&q[2]>w-r+(m?11:19)))return;if(slim&&!big&&cover(q))return;const s=n*(bar&&long?.8:.35)+(bar?cover(q)*.55:cross(q)*1.5);if(s<bs){bs=s;best=[cx,by,q];}});
       if(best){const [cx,by,q]=best as [number,number,Box];box.push(q);top+=`<text x="${cx.toFixed(1)}" y="${by.toFixed(1)}" text-anchor="middle" font-size="${zz.toFixed(1)}" font-weight="800" fill="${bar?(big?C.Y:'#fff'):col(k)}" stroke="#161d25" stroke-width="${m?2.5:3.5}" paint-order="stroke">${tx}</text>`;break;}}});
   if(named){const g=m?14.5:21,E=ends.map(e=>({...e,s:split(e.k)})).sort((p,q)=>p.y-q.y),half=(e:{s:string[]})=>e.s.length*g/2;
     let min=t-g/2;E.forEach(e=>{e.y=Math.max(e.y,min+half(e));min=e.y+half(e);});let max=base+g*.3;[...E].reverse().forEach(e=>{e.y=Math.min(e.y,max-half(e));max=e.y-half(e);});
@@ -133,7 +155,9 @@ export function Chart({rows:allRows,keys,kind='선',unit='',initialHidden=[],ini
   const view=useMemo(()=>rows.slice(lo,hi+1),[allRows,shown,lo,hi]);
   /* 높이는 처음 켜진 선 수로 정해 둔다 — 범례를 끄고 켤 때 화면이 출렁이지 않게 */
   const first=useMemo(()=>visible.length,[keys.join('|')]);
-  const PH=(phone?hm:h)??(bar?(first>1?(phone?380:480):(phone?290:340)):[0,phone?250:290,phone?300:360,phone?330:400,phone?360:430,phone?400:480,phone?430:540,phone?460:600][Math.min(first,7)]);
+  const len=hi-lo+1,PH0=(phone?hm:h)??(bar?(first>1?(phone?380:480):(phone?290:340)):[0,phone?250:290,phone?300:360,phone?330:400,phone?360:430,phone?400:480,phone?430:540,phone?460:600][Math.min(first,7)]);
+  /* 긴 기간은 판을 조금 높여 선 사이를 벌린다 */
+  const PH=bar||visible.length<2||len<=(phone?20:30)?PH0:Math.round(PH0*(len>(phone?40:60)?1.35:1.2));
   const L=useMemo(()=>layout({view,keys:visible,col:pcol,names:(legendKeys??keys).filter(k=>!hidden.includes(k)),bar,pct,clip,H:PH,m:phone,latest:hi===n-1,zero}),[view,visible.join('|'),keys.join('|'),bar,pct,clip?.join(),PH,phone,hi===n-1,zero,fontsReady,pal,hidden.join('|')]);
   const X=(i:number)=>L.l+L.step*(i+.5);
 
