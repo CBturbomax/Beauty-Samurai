@@ -2,6 +2,7 @@ name: 뷰티사무라이 매일 갱신
 
 on:
   schedule:
+    - cron: '43 17 * * *'   # 깃허브가 예약을 3~5시간 늦게 돌린다(12/16~23 실측) — 이 줄이 아침 6~8시쯤(KST) 돌고, 아래 줄은 낮에 한 번 더 확인
     - cron: '30 22 * * *'   # 매일 07:30 KST — 관세청 수출입(새 달·정정치), ODM 별도 손익(OpenDART), 외국인 의료소비(관광데이터랩), 유럽·미국 화장품 수입(유로스타트·영국 HMRC·미국 Census·프랑스와 스페인 세관), 구글 검색량(트렌드사무라이). 컨콜은 여기서 못 한다(AI 판단).
   workflow_dispatch:
     inputs:
@@ -10,6 +11,10 @@ on:
         type: choice
         options: [run, check, probe, imports-all]
         default: run
+      again:
+        description: '관세청이 막혀 다른 컴퓨터로 다시 도는 횟수(저절로 넣음)'
+        type: string
+        default: '0'
 
 permissions:
   contents: write
@@ -36,7 +41,7 @@ jobs:
         continue-on-error: true
         run: |
           flag=""; [ "${{ inputs.mode }}" = "check" ] && flag="--check"; [ "${{ inputs.mode }}" = "probe" ] && flag="--probe"
-          python3 scripts/update_trade_customs.py $flag || { echo "관세청이 답을 안 줌 — 3분 뒤 한 번 더"; sleep 180; python3 scripts/update_trade_customs.py $flag; }
+          python3 scripts/update_trade_customs.py $flag
       - name: ODM 별도 손익
         id: fin
         if: hashFiles('scripts/update_financials.py') != ''
@@ -71,14 +76,14 @@ jobs:
         continue-on-error: true
         run: |
           flag=""; [ "${{ inputs.mode }}" = "check" ] && flag="--check"; [ "${{ inputs.mode }}" = "probe" ] && flag="--probe"
-          python3 -u scripts/update_exports.py $flag || { echo "관세청이 답을 안 줌 — 3분 뒤 한 번 더"; sleep 180; python3 -u scripts/update_exports.py $flag; }
+          python3 -u scripts/update_exports.py $flag
       - name: 실리콘투 — 폴란드행 화장품 수출 (tradedata.go.kr · 유럽중앙은행 환율)
         id: si2
         timeout-minutes: 15   # 새 달이 나온 날만 다시 받는다
         continue-on-error: true
         run: |
           flag=""; [ "${{ inputs.mode }}" = "check" ] && flag="--check"; [ "${{ inputs.mode }}" = "probe" ] && flag="--probe"
-          python3 -u scripts/update_silicon2.py $flag || { echo "관세청이 답을 안 줌 — 3분 뒤 한 번 더"; sleep 180; python3 -u scripts/update_silicon2.py $flag; }
+          python3 -u scripts/update_silicon2.py $flag
       - name: 업계 트렌드 — 구글 검색량 (트렌드사무라이에 저장된 값)
         id: trend
         timeout-minutes: 15
@@ -90,20 +95,34 @@ jobs:
         if: inputs.mode != 'check' && inputs.mode != 'probe'
         run: |
           python3 scripts/validate-update.py   # 숫자 시험(node)은 뒤이어 도는 build-tracker 가 한다
+      - name: 관세청이 막혔으면 다시 돌릴지 정하기
+        id: retry
+        # 관세청은 깃허브 컴퓨터(주소)에 따라 끝까지 답을 안 줄 때가 있다. 같은 컴퓨터로 다시 물어도 안 되고, 새로 띄우면 바로 된다(12/23 실측) → 새 실행으로 두 번까지 다시.
+        if: inputs.mode != 'check' && inputs.mode != 'probe' && (steps.trade.outcome == 'failure' || steps.exp.outcome == 'failure' || steps.si2.outcome == 'failure')
+        env:
+          AGAIN: ${{ inputs.again }}
+        run: |
+          n=$(( ${AGAIN:-0} + 1 ))
+          if [ "$n" -le 2 ]; then echo "next=$n" >> "$GITHUB_OUTPUT"; echo "관세청 막힘 — 새 컴퓨터로 다시 (${n}번째)"; else echo "세 컴퓨터 모두 막힘"; fi
       - name: 올리고 사이트 다시 만들기
         if: inputs.mode != 'check' && inputs.mode != 'probe'
         env:
           GH_TOKEN: ${{ github.token }}
+          NEXT: ${{ steps.retry.outputs.next }}
+          AGAIN: ${{ inputs.again }}
         run: |
-          if [ -z "$(git status --porcelain -- data)" ]; then echo "바뀐 것 없음"; exit 0; fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data
-          git commit -m "뷰티사무라이 매일 갱신 $(date -u -d '+9 hours' +%F)"
-          for i in 1 2 3; do git push && break; sleep 5; git pull --rebase -q origin main; done
-          gh workflow run build-tracker.yml --ref main
+          if [ -n "$(git status --porcelain -- data)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data
+            git commit -m "뷰티사무라이 매일 갱신 $(date -u -d '+9 hours' +%F)"
+            for i in 1 2 3; do git push && break; sleep 5; git pull --rebase -q origin main; done
+          elif [ -z "$NEXT" ] && [ "${AGAIN:-0}" = "0" ]; then echo "바뀐 것 없음"; exit 0; fi
+          # 다시 돌릴 때는 사이트를 그 실행이 만든다(같은 대기줄에서 서로 밀어내지 않게)
+          if [ -n "$NEXT" ]; then gh workflow run daily-update.yml --ref "$GITHUB_REF_NAME" -f mode=run -f again="$NEXT"; else gh workflow run build-tracker.yml --ref main; fi
       - name: 실패 알림
-        if: steps.trade.outcome == 'failure' || steps.fin.outcome == 'failure' || steps.med.outcome == 'failure' || steps.imp.outcome == 'failure' || steps.org.outcome == 'failure' || steps.exp.outcome == 'failure' || steps.si2.outcome == 'failure' || steps.trend.outcome == 'failure'
+        # 관세청 때문이고 새 실행이 이어받았으면 실패로 치지 않는다. 세 번 다 막히거나 다른 자료가 실패하면 알린다.
+        if: steps.fin.outcome == 'failure' || steps.med.outcome == 'failure' || steps.imp.outcome == 'failure' || steps.org.outcome == 'failure' || steps.trend.outcome == 'failure' || ((steps.trade.outcome == 'failure' || steps.exp.outcome == 'failure' || steps.si2.outcome == 'failure') && steps.retry.outputs.next == '')
         run: |
           echo "::error::갱신 일부 실패 — trade=${{ steps.trade.outcome }} fin=${{ steps.fin.outcome }} med=${{ steps.med.outcome }} imp=${{ steps.imp.outcome }} org=${{ steps.org.outcome }} exp=${{ steps.exp.outcome }} si2=${{ steps.si2.outcome }} trend=${{ steps.trend.outcome }}"
           exit 1

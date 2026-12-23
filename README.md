@@ -22,6 +22,7 @@ Node.js 22 이상. npm ci, python scripts/validate-update.py, npm run build. Git
 - data/call-evidence.json: 모든 집계 횟수와 연결된 위치·출처·짧은 영어 발췌·한글 번역·맥락 요약.
 - data/call-relevance-review.json: 구간별 화장품 관련성 검토 및 원문 해시.
 - data/medical.json: 백만원, 한국관광데이터랩 의료관광 진료과목별 외국인 카드 결제액(2019.01~). scripts/update_medical.py 가 매일 07:30 KST daily-update 에서 새 달·정정치 확인.
+- 매일 갱신(daily-update.yml)이 도는 때: 깃허브가 예약을 3~5시간 늦게 돌려서(2026-12-16~23 실측) 새벽 02:43 KST 로 하나 더 걸어 아침 6~8시쯤 돌게 했고, 07:30 예약은 낮에 한 번 더 확인한다. 관세청은 깃허브 컴퓨터에 따라 끝까지 답을 안 줄 때가 있어, 막히면 새 실행으로 두 번까지 다시 돈다(세 번 다 막혀야 실패 알림).
 - data/imports.json: 유럽·미국이 화장품(HS 3304)을 어느 나라에서 수입하는지, 2017.01~(천 현지 통화 + 월평균 환율). scripts/update_imports.py 가 매일 07:30 KST daily-update 에서 새 자료가 나왔는지 보고, 나왔으면 전부 다시 받아 정정치까지 반영.
   - EU 27개국: 유로스타트 Comext DS-045409. 매달 중순(다다음 달 15일 전후, 한국 저녁)에 새 달. 회원국끼리 거래는 한 달 더 늦어, 덜 온 달은 전체·비중을 비운다.
   - 영국: HMRC uktradeinfo API. 매달 중순(다다음 달 11~15일).
