@@ -1,14 +1,17 @@
-name: 프랑스·스페인 통계 시험 (임시)
+name: 수입 자료 시험 (임시)
 on:
   push:
     branches: [claude/project-thread-g1rdw0]
-    paths: ['scripts/probe_fres.py']
+    paths: ['.github/workflows/probe-fres.yml']
 permissions:
-  contents: read
+  contents: write
 jobs:
-  readme:
+  run:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -u scripts/probe_fres.py
+      - run: python3 -u scripts/update_imports.py --force
+      - run: |
+          git config user.name github-actions && git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add data && git commit -qm "시험 자료" && git push
