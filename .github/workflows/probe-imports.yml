@@ -10,12 +10,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        k: [fx, stamp, FR, XI, EU27, uk latest, commodity, country, uk oct]
+        k: [XI, big, big1, uklatest, commodity, ukoct]
     runs-on: ubuntu-latest
     timeout-minutes: 4
     steps:
       - uses: actions/checkout@v4
-      - run: timeout 150 python3 -u probe/shape.py ${{ matrix.k }} > "/tmp/o.txt" 2>&1 || true
+      - run: timeout 170 python3 -u probe/shape.py ${{ matrix.k }} > "/tmp/o.txt" 2>&1 || true
       - run: |
           mkdir -p probe/out; cp /tmp/o.txt "probe/out/${{ matrix.k }}.txt"
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

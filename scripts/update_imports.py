@@ -93,7 +93,7 @@ def eu_fetch():
     """raw[신고국][달][상대국][hs] = 천 유로. world[신고국][달] = 유로스타트가 낸 전체(대조용)."""
     raw, world = {}, defaultdict(dict)
     this_year = datetime.datetime.now(KST).year
-    for rep in EU + ['EU27_2020']:
+    for rep in EU:
         d = defaultdict(lambda: defaultdict(lambda: defaultdict(float)))
         for y in range(int(START[:4]), this_year + 1, 3):
             rows = comext(f'M.{rep}..3304+{"+".join(HS6)}.1.VALUE_IN_EUROS', f'{y}01', f'{min(y + 2, this_year)}12')
@@ -114,6 +114,20 @@ def eu_fetch():
                         d[m]['GB'][h] += v
         raw[rep] = d
         print(f'유로스타트 {rep}: {len(d)}달 · 최신 {max(d)} · 한국 {d[max(d)].get("KR", {}).get("3304", 0):,.0f}천 유로', flush=True)
+    # EU 27개국(역외) = 회원국 27곳의 역외 수입 합. (EU 합계를 전 상대국으로 한 번에 부르면 유로스타트가 500 을 낸다)
+    tot = defaultdict(lambda: defaultdict(lambda: defaultdict(float)))
+    for c in EU:
+        for m, d in raw[c].items():
+            for p, x in d.items():
+                if p not in EU:
+                    for h, v in x.items():
+                        tot[m][p][h] += v
+    raw['EU27_2020'] = tot
+    off = {r['TIME_PERIOD'].replace('-', ''): float(r['OBS_VALUE']) / 1e3 for r in comext('M.EU27_2020.KR.3304.1.VALUE_IN_EUROS', START)}
+    bad = [m for m, v in off.items() if abs(tot[m]['KR']['3304'] / v - 1) > .01]
+    print(f'EU 27개국 한국산: 27곳 합과 유로스타트 합계가 1% 넘게 다른 달 {len(bad)}개 {bad[-6:]}', flush=True)
+    if len(bad) > 6:
+        raise RuntimeError('27개국 합이 유로스타트 EU 합계와 맞지 않음')
     return raw, world
 
 
@@ -132,7 +146,7 @@ def odata(path):
 
 
 def q(s):
-    return urllib.parse.quote(s, safe="()',/=$&")
+    return urllib.parse.quote(s, safe="()',/=$&?")
 
 
 def uk_latest():
@@ -244,7 +258,7 @@ def us_fetch(raw, refresh):
 
 # ---------- 모으기 ----------
 def country(p):
-    return len(p) == 2 and p[0] != 'Q' and p not in ('??', 'XX', 'ZZ', 'XZ', 'XY') or p.startswith('us')
+    return len(p) == 2 and not re.match(r'Q[P-Z]', p) and p not in ('??', 'XX', 'ZZ', 'XZ', 'XY') or p.startswith('us')
 
 
 def pick(x, cat):
