@@ -37,6 +37,13 @@
       "status": "no_change",
       "latest": "미국 2026-10 · 영국 2026-10 · EU 2026-10 · 유럽 4개국 2026-09",
       "message": "새 달·정정 없음"
+    },
+    "exportsOfficial": {
+      "label": "우리 수출(수입과 견주는 자료)",
+      "checkedAt": "2026-12-23T12:39:17+09:00",
+      "status": "updated",
+      "latest": "202611",
+      "message": "2026-11까지"
     }
   }
 }
