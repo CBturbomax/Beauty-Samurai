@@ -10,12 +10,12 @@ import data from '@/data/trends.json';
 const NAME:Record<string,string>={medicube:'메디큐브',pdrn:'PDRN',anua:'아누아','beauty of joseon':'조선미녀',cosrx:'코스알엑스',skin1004:'스킨1004',
  loreal:'로레알','la roche posay':'라로슈포제',nivea:'니베아',cerave:'세라비',rhode:'로드','estee lauder':'에스티로더',
  laneige:'라네즈','dr althea':'닥터엘시아',biodance:'바이오던스',celimax:'셀리맥스',"d'alba":'달바',tirtir:'티르티르',torriden:'토리든',aestura:'에스트라',mediheal:'메디힐',
- 'azelaic acid':'아젤라산',tretinoin:'트레티노인','tranexamic acid':'트라넥삼산','copper peptide':'구리펩타이드',exosome:'엑소좀',glutathione:'글루타치온',polynucleotide:'폴리뉴클레오타이드',retinol:'레티놀',niacinamide:'나이아신아마이드','hyaluronic acid':'히알루론산',ceramide:'세라마이드','centella asiatica':'병풀',ectoin:'엑토인','snail mucin':'달팽이 점액',spicule:'스피큘','collagen mask':'콜라겐 마스크',collagen:'콜라겐','nicotinamide adenine dinucleotide':'NAD',kbeauty:'K뷰티'};
+ 'azelaic acid':'아젤라산',tretinoin:'트레티노인','tranexamic acid':'트라넥삼산','copper peptide':'구리펩타이드',exosome:'엑소좀',glutathione:'글루타치온',polynucleotide:'폴리뉴클레오타이드',retinol:'레티놀',niacinamide:'나이아신아마이드','hyaluronic acid':'히알루론산',ceramide:'세라마이드','centella asiatica':'병풀',ectoin:'엑토인','snail mucin':'달팽이 점액',spicule:'스피큘','collagen mask':'콜라겐 마스크',collagen:'콜라겐','니코틴아마이드 아데닌 다이뉴클레오타이드':'NAD',kbeauty:'K뷰티'};
 const GROUPS:{title:string;names:string[];off?:string[]}[]=[
  {title:'메디큐브 vs K뷰티 구글 검색량',names:['medicube','pdrn','anua','beauty of joseon','cosrx','skin1004']},
  {title:'메디큐브 vs 글로벌 브랜드 구글 검색량',names:['loreal','medicube','la roche posay','nivea','cerave','rhode','estee lauder']},
  {title:'그다음 K뷰티 브랜드 구글 검색량',names:['laneige','dr althea','biodance','celimax',"d'alba",'tirtir','torriden','aestura','mediheal'],off:['torriden','aestura','mediheal']},
- {title:'화장품 성분 구글 검색량',names:['retinol','azelaic acid','pdrn','tranexamic acid','glutathione','copper peptide','exosome','nicotinamide adenine dinucleotide','tretinoin','hyaluronic acid','niacinamide','ceramide','centella asiatica','snail mucin','polynucleotide','ectoin','spicule','collagen mask'],
+ {title:'화장품 성분 구글 검색량',names:['retinol','azelaic acid','pdrn','tranexamic acid','glutathione','copper peptide','exosome','니코틴아마이드 아데닌 다이뉴클레오타이드','tretinoin','hyaluronic acid','niacinamide','ceramide','centella asiatica','snail mucin','polynucleotide','ectoin','spicule','collagen mask'],
   off:['tretinoin','hyaluronic acid','niacinamide','ceramide','centella asiatica','snail mucin','polynucleotide','ectoin','spicule','collagen mask']}];
 const BIG='collagen';
 const OWN='kbeauty';

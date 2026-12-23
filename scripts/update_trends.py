@@ -19,10 +19,10 @@ BASE = ['medicube', 'pdrn', 'anua', 'beauty of joseon', 'cosrx', 'skin1004', 'lo
 NAMES = BASE + ['laneige', 'dr althea', 'biodance', 'celimax', "d'alba", 'tirtir', 'torriden', 'aestura', 'mediheal',
                 'azelaic acid', 'tretinoin', 'tranexamic acid', 'copper peptide', 'exosome', 'glutathione', 'polynucleotide',
                 'retinol', 'niacinamide', 'hyaluronic acid', 'ceramide', 'centella asiatica', 'ectoin', 'snail mucin', 'spicule', 'collagen mask',
-                'nicotinamide adenine dinucleotide']   # NAD: 'nad' 는 다른 뜻이 섞여 정식 이름으로 넣고 구글 주제로 잰다
+                '니코틴아마이드 아데닌 다이뉴클레오타이드']   # NAD: 'nad' 는 다른 뜻이 섞이고, 영어 정식 이름은 값이 0인 주제가 먼저 잡혀 한글 정식 이름으로 넣음(구글 주제 /m/01_ygd)
 BIG = ['collagen']   # 먹는 콜라겐까지 섞여 다른 것보다 열 배 넘게 큼 → 따로 물어(같이 물으면 작은 것이 뭉개짐) 100 을 넘는 값 그대로 둔다
-FRESH = ['retinol', 'niacinamide', 'hyaluronic acid', 'ceramide', 'centella asiatica', 'ectoin', 'snail mucin', 'spicule', 'collagen mask', 'nicotinamide adenine dinucleotide', *BIG]   # 12/23 에 더한 성분
-TOPIC = {'nicotinamide adenine dinucleotide'}   # 구글 주제로 잰 값만 쓴다. 정식 이름 그대로 치는 사람은 거의 없어 검색어 값은 0에 붙는다
+FRESH = ['retinol', 'niacinamide', 'hyaluronic acid', 'ceramide', 'centella asiatica', 'ectoin', 'snail mucin', 'spicule', 'collagen mask', '니코틴아마이드 아데닌 다이뉴클레오타이드', *BIG]   # 12/23 에 더한 성분
+TOPIC = {'니코틴아마이드 아데닌 다이뉴클레오타이드'}   # 구글 주제로 잰 값만 쓴다. 정식 이름 그대로 치는 사람은 거의 없어 검색어 값은 0에 붙는다
 OWN = 'kbeauty'
 SPIKE = ('2026-03-15', '2026-07-05')
 
