@@ -1,0 +1,4 @@
+영국 품목 {33041000: '330410', 33042000: '330420', 33043000: '330430', 33049100: '330491', 33049900: '330499'}
+영국: 118달 · 최신 202610 · 한국 34,521천 파운드
+107 초
+받기 실패(HTTP Error 504: Gateway Time-out) https://data-api.ecb.europa.eu/service/data/EXR/M.USD+GBP.EUR.SP00.A?startPeriod=2017-01&format=csvdata — 다시 1/3
