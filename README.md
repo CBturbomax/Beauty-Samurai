@@ -36,7 +36,7 @@ Node.js 22 이상. npm ci, python scripts/validate-update.py, npm run build. Git
   - 콜라겐은 먹는 콜라겐까지 섞여 열 배 넘게 커서 따로 묻고(BIG) 100 을 넘는 값 그대로 둔다. 새 성분은 크기를 어림(rough)으로만 잰 동안 안 넣고, 트렌드사무라이가 다시 재면 저절로 나타난다.
 - data/silicon2.json: 우리나라에서 폴란드로 나간 기초(3304991000)·색조(3304992000) 수출(천 달러)과 원/달러 월평균, 2023.01~. 실리콘투 유럽 물량을 어림하는 자료. scripts/update_silicon2.py 가 매일 07:30 KST daily-update 에서 새 달이 나왔는지 보고, 나온 날만 전부 다시 받는다. 화면은 components/silicon2-view.tsx.
 - data/silicon2-sales.json: 실리콘투가 공시한 연결 지역별 매출과 본사→폴란드 법인 매출(백만 원), 4Q20~. 손으로 넣은 값이라 새 분기 보고서가 나오면 손으로 더한다(저장소에 DART_KEY 가 없음).
-  - 실리콘투 미국행 해상 화물은 숫자를 저장소·배포 파일에 두지 않는다. 페이지 맨 아래 스위치를 켠 브라우저에서만 트렌드사무라이 /api/other/ship_silicon2 를 바로 읽어 그린다(그 서버가 이 사이트 주소에만 읽기를 열어 둠).
+  - 실리콘투 미국행 해상 화물은 숫자를 저장소·배포 파일에 두지 않는다. 차트 맨 끝 스위치를 켠 브라우저에서만 트렌드사무라이 /api/other/ship_silicon2 를 바로 읽어 그린다(그 서버가 이 사이트 주소에만 읽기를 열어 둠).
 - data/update-status.json: 실제 수집 확인 상태. 실패시 기존 검증값을 유지.
 
 신규 원문은 저장소 밖에 두고 scripts/count-call-mentions.py와 build-call-evidence.py의 --incremental 옵션으로 기존 문서를 보존하며 병합한다. 검토되지 않은 새 구간은 집계를 중단한다. 전문·비밀키는 커밋하지 않는다.
