@@ -1,0 +1,12 @@
+미국 201701: 전체 370.8 한국 26.7 mil USD
+Traceback (most recent call last):
+  File "/home/runner/work/Beauty-Samurai/Beauty-Samurai/probe/us.py", line 3, in <module>
+    try: U.us_fetch(raw,False)
+         ~~~~~~~~~~^^^^^^^^^^^
+  File "/home/runner/work/Beauty-Samurai/Beauty-Samurai/scripts/update_imports.py", line 234, in us_fetch
+    got = us_try(m)
+  File "/home/runner/work/Beauty-Samurai/Beauty-Samurai/scripts/update_imports.py", line 213, in us_try
+    return us_month(m)
+  File "/home/runner/work/Beauty-Samurai/Beauty-Samurai/scripts/update_imports.py", line 206, in us_month
+    raise RuntimeError(f'미국 {m}: 3304 행이 {n}개뿐')
+RuntimeError: 미국 201702: 3304 행이 0개뿐
