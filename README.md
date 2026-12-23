@@ -28,6 +28,9 @@ Node.js 22 이상. npm ci, python scripts/validate-update.py, npm run build. Git
   - 미국: Census 'Imports of Merchandise' 월별 ZIP(키 없음. Census API 는 2026년부터 키 필수라 안 씀). 다다음 달 초 무역 발표날. 받은 원자료는 data/imports-us-raw.json 에 쌓고 새 달이 나올 때 최근 12개월을 다시 받는다.
   - 하나라도 실패하거나 검사를 못 넘으면 기존 값을 그대로 두고 작업이 실패(빨간 X)로 끝나며 사이트 아래 상태 줄에도 '수집 오류'가 뜬다. 다음 날 저절로 다시 한다.
 - data/exports-official.json: 우리 수출(관세청, HS 3304·HS6, 천 달러, FOB)을 미국·영국·EU 27개국별로 2017.01~. '유럽·미국 수입' 칸 맨 아래에서 그 나라 수입과 견주는 데만 쓴다. scripts/update_exports.py 가 매일 07:30 KST daily-update 에서 새 달이 나왔는지 보고, 나온 날만 전부 다시 받는다(정정치 포함). trade.json 의 나라별 수출은 2024.10~2026.10 이 증권사 잠정치라 여기 쓰지 않는다. 화면은 components/mirror-view.tsx.
+- data/imports-origin.json: 프랑스·스페인 세관이 스스로 낸 HS 3304 수입(천 유로, 원산지 기준, 2017.01~). 유로스타트는 회원국을 거쳐 온 물건을 보낸 회원국 것으로 세고, 두 나라 세관은 거쳐 와도 만든 나라로 센다. scripts/update_imports_origin.py 가 매일 07:30 KST daily-update 에서 새 달이 나왔는지 보고(프랑스 매달 7~9일, 스페인 17~22일), 나온 날 프랑스는 전부, 스페인은 올해·지난해를 다시 받는다. 화면은 components/origin-view.tsx.
+  - 프랑스: douane.gouv.fr 공개자료 '국가 통계' ZIP(etalab-2.0). 스페인: agenciatributaria.gob.es '월별 요약' ZIP(출처 표기). 둘 다 키·가입 없음.
+  - 유로스타트 전체와 25% 넘게 어긋난 달은 비운다(meta.blank). 스페인 2025-10 은 첫 발표 파일의 전체가 1.7배로 잘못돼 있다.
 - data/update-status.json: 실제 수집 확인 상태. 실패시 기존 검증값을 유지.
 
 신규 원문은 저장소 밖에 두고 scripts/count-call-mentions.py와 build-call-evidence.py의 --incremental 옵션으로 기존 문서를 보존하며 병합한다. 검토되지 않은 새 구간은 집계를 중단한다. 전문·비밀키는 커밋하지 않는다.

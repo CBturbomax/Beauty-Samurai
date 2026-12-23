@@ -68,6 +68,11 @@ for code,v in im['importers'].items():
 ex=read('exports-official');assert ex['months']==sorted(set(ex['months'])) and ex['months'][0]==ims[0] and set(im['importers'])-{'EU27','EU4'}==set(ex['countries'])
 for code,v in ex['countries'].items():
  for s in v.values():assert len(s)==len(ex['months']),code;numbers(s)
+og=read('imports-origin');ogm=og['meta']['months'];assert ogm==sorted(set(ogm)) and ogm[0]==ims[0] and set(og['importers'])=={'FR','ES'}
+for code,v in og['importers'].items():
+ for e in v['cats'].values():
+  assert len(e['tot'])==len(e['kr'])==len(e['rank'])==len(ogm),code;numbers(e['tot']);numbers(e['kr'])
+  assert all(k is None or k<=t+1 for k,t in zip(e['kr'],e['tot']))
 status=read('update-status')
 for v in status['datasets'].values():assert v['status'] in ('no_change','updated','partial','error','pending')
 print('Validated trade arrays, OFS financials, all call counts/excerpts, and update status.')
