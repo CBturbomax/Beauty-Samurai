@@ -201,7 +201,7 @@ def us_month(m):
                 f.write(b)
         with zipfile.ZipFile(p) as z:
             name = {n.upper().split('/')[-1]: n for n in z.namelist()}
-            find = lambda k: next(v for n, v in name.items() if k in n)
+            find = lambda k: name[k + '.TXT']   # 예전 파일에는 같은 이름의 설명서(.LAY)도 들어 있다
             cty = {}
             for ln in z.read(find('COUNTRY')).decode('latin1').splitlines():
                 if ln[:4].isdigit():

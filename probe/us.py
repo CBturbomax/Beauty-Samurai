@@ -1,16 +1,7 @@
-import sys,io,zipfile,urllib.request,time; sys.path.insert(0,'scripts'); import update_imports as U
-m=sys.argv[1]; t=time.time()
-try:
-    r=urllib.request.urlopen(urllib.request.Request(U.us_url(m),headers={'User-Agent':U.UA}),timeout=30); print(m,r.status,r.headers.get('Content-Length'),r.headers.get('Content-Type'),flush=True)
-    b=b''
-    while time.time()-t<120:
-        x=r.read(1<<20)
-        if not x: break
-        b+=x
-    print(len(b),round(time.time()-t),'초',flush=True)
-    z=zipfile.ZipFile(io.BytesIO(b))
-    for i in z.infolist(): print('  ',i.filename,i.file_size)
-    for n in z.namelist():
-        if 'DETL' in n.upper():
-            with z.open(n) as f: L=[f.readline() for _ in range(2)]; print('  ',n,L[0][:60],L[1][:60])
-except Exception as e: print(m,'ERR',repr(e),round(time.time()-t))
+import sys,json; sys.path.insert(0,'scripts'); import update_imports as U
+from concurrent.futures import ThreadPoolExecutor
+y=sys.argv[1]; ms=[f'{y}{k:02d}' for k in range(1,13) if f'{y}{k:02d}'<='202611']
+def one(m):
+    d=U.us_try(m); print(m, d and round(sum(sum(v.values()) for v in d.values())/1e6,1), d and round(sum(d.get('KR',{}).values())/1e6,1), d and [k for k in sorted(d,key=lambda k:-sum(d[k].values()))[:25]], flush=True); return d
+with ThreadPoolExecutor(2) as ex: r=dict(zip(ms,ex.map(one,ms)))
+json.dump({m:d for m,d in r.items() if d},open(f'/tmp/us-{y}.json','w'))

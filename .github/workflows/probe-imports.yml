@@ -9,14 +9,15 @@ jobs:
   shape:
     strategy:
       fail-fast: false
+      max-parallel: 5
       matrix:
-        k: ['201701','201702','201703','202112','202609','202610']
+        k: ['2017','2018','2019','2020','2021','2022','2023','2024','2025','2026']
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - run: timeout 170 python3 -u probe/us.py ${{ matrix.k }} > "/tmp/o.txt" 2>&1 || true
+      - run: python3 -u probe/us.py ${{ matrix.k }} > "/tmp/o.txt" 2>&1 || true
       - run: |
-          mkdir -p probe/out; cp /tmp/o.txt "probe/out/${{ matrix.k }}.txt"
+          mkdir -p probe/out; cp /tmp/us-*.json probe/out/ || true; cp /tmp/o.txt "probe/out/${{ matrix.k }}.txt"
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add probe; git commit -qm "시험 결과: ${{ matrix.k }}"; for i in 1 2 3 4 5 6 7 8; do git push && break; sleep $((RANDOM%5+1)); git pull -q --rebase; done
