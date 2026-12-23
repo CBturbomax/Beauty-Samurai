@@ -1,3 +1,0 @@
-== ukoct
-GET https://api.uktradeinfo.com/OTS?$filter=MonthId%20eq%20202610%20and%20(FlowTypeId%20eq%201%20or%20FlowTypeId%20eq%203)%20and%20Commodity/Hs4Code%20eq%20'3304'
-(967, {'MonthId': 202610, 'FlowTypeId': 1, 'SuppressionIndex': 0, 'CommodityId': 33041000, 'CommoditySitcId': 55320, 'CountryId': 1, 'PortId': 0, 'Value': 4089.0, 'NetMass': 125.0, 'SuppUnit': 0.0}, Counter({(1, 33049900, 0): 244, (3, 33049900, 0): 184, (1, 33042000, 0): 93, (1, 33041000, 0): 90, (1, 33043000, 0): 78, (3, 33041000, 0): 73, (1, 33049100, 0): 67, (3, 33042000, 0): 49, (3, 33049100, 0): 45, (3, 33043000, 0): 44}), 251220181.0, 34521118.0)

@@ -10,23 +10,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        k: [XI, big, big1, uklatest, commodity, ukoct]
+        k: ['201701','201702','201703','202112','202609','202610']
     runs-on: ubuntu-latest
     timeout-minutes: 4
     steps:
       - uses: actions/checkout@v4
-      - run: timeout 170 python3 -u probe/shape.py ${{ matrix.k }} > "/tmp/o.txt" 2>&1 || true
+      - run: timeout 170 python3 -u probe/us.py ${{ matrix.k }} > "/tmp/o.txt" 2>&1 || true
       - run: |
           mkdir -p probe/out; cp /tmp/o.txt "probe/out/${{ matrix.k }}.txt"
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add probe; git commit -qm "시험 결과: ${{ matrix.k }}"; for i in 1 2 3 4 5 6 7 8; do git push && break; sleep $((RANDOM%5+1)); git pull -q --rebase; done
-  us:
-    runs-on: ubuntu-latest
-    timeout-minutes: 90
-    steps:
-      - uses: actions/checkout@v4
-      - run: python3 -u probe/us.py > /tmp/us.txt 2>&1 || true
-      - run: |
-          cp /tmp/us.txt probe/us.txt
-          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add probe data; git commit -qm "시험 결과: 미국"; for i in 1 2 3; do git push && break; git pull -q --rebase; done
