@@ -57,13 +57,16 @@ header{max-width:1060px;margin:0 auto;padding:26px 20px 0}
 .series-v{max-height:430px}.series-v table{font-size:17px}.series-v td,.series-v th{padding:6px 8px}
 .series-v tbody th{font-weight:700}.series-v tr.last>*{color:#FFCB05;font-weight:800;background:#1b232c}
 /* 나라 × 기간 한 장 표: 옆으로 밀지 않고 한 폭에 */
-.imp-grid{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:2px;font-variant-numeric:tabular-nums;font-size:13.5px;line-height:1.2}
-.imp-grid th:first-child{width:118px;text-align:left;font-size:16px;font-weight:800;letter-spacing:-.03em;padding:4px 4px 4px 0;white-space:nowrap}
-.imp-grid thead th{height:62px;vertical-align:bottom;padding:0 0 6px}
-.imp-grid thead th span{display:inline-block;writing-mode:vertical-rl;transform:rotate(180deg);font-size:14px;font-weight:700;white-space:nowrap}
+.imp-grid{width:100%;table-layout:fixed;border-collapse:separate;font-variant-numeric:tabular-nums;font-size:13.5px;line-height:1.2}
+.imp-grid th:first-child{text-align:left;font-size:16px;font-weight:800;letter-spacing:-.03em;padding:4px 4px 4px 0;white-space:nowrap}
+.imp-box{position:relative}
+.imp-grid thead tr{cursor:ew-resize;touch-action:none;user-select:none;-webkit-user-select:none}
+.imp-grid thead th{position:relative;vertical-align:bottom;padding:0 0 6px}
+.imp-grid thead th.sel{background:rgba(255,203,5,.2)}
+.imp-grid thead th span{position:absolute;left:50%;bottom:0;line-height:16px;transform-origin:0 50%;transform:rotate(-90deg);font-weight:700;letter-spacing:0;white-space:nowrap}
+.imp-grid thead th span.flat{bottom:6px;transform:translateX(-50%)}
 .imp-grid thead th.last span{color:#FFCB05;font-weight:800}
 .imp-grid td{text-align:center;padding:5px 0;background:#1b232c;font-weight:800;letter-spacing:-.03em;white-space:nowrap;overflow:hidden}
-.imp-grid td.up,.imp-grid td.down{font-size:12px}
 .imp-grid tr.cut>*{border-top:3px solid #53616e}
 /* 다른 페이지를 불러오는 탭 */
 .amazon-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;font-size:18px;font-weight:800}
@@ -77,7 +80,7 @@ header{max-width:1060px;margin:0 auto;padding:26px 20px 0}
 .update-status>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 20px}.update-status p{display:flex;flex-direction:column;gap:4px;line-height:1.5;font-weight:500;margin:12px 0 4px}.update-status b{color:#FFCB05}
 .app-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:14px;font-size:16px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
-@media(min-width:601px) and (max-width:1000px){.main-nav button{font-size:clamp(13px,2vw,18px)!important;padding:8px 3px 10px!important}.card h2{font-size:27px}.table-wrap table{font-size:16px}.table-wrap td,.table-wrap th{padding:6px 6px}.dock{grid-template-columns:minmax(0,1fr)}.dock .series.half{grid-column:1/-1}.imp-grid{font-size:11px}.imp-grid th:first-child{width:96px;font-size:13px}.imp-grid td.up,.imp-grid td.down{font-size:9.5px}}
+@media(min-width:601px) and (max-width:1000px){.main-nav button{font-size:clamp(13px,2vw,18px)!important;padding:8px 3px 10px!important}.card h2{font-size:27px}.table-wrap table{font-size:16px}.table-wrap td,.table-wrap th{padding:6px 6px}.dock{grid-template-columns:minmax(0,1fr)}.dock .series.half{grid-column:1/-1}.imp-grid{font-size:11px}.imp-grid th:first-child{font-size:13px}}
 /* 폰: 배치는 PC 와 같고 글씨·여백만 폰에 맞춘다. 차트는 폰용 판(420)으로 따로 그린다 */
 @media(max-width:600px){
 body{font-size:15px}header{padding:14px 8px 0}.shell{padding:0 8px 30px}.brand{gap:9px}.brand-mark{width:44px;height:44px}.brand h1{font-size:28px}
@@ -88,7 +91,7 @@ body{font-size:15px}header{padding:14px 8px 0}.shell{padding:0 8px 30px}.brand{g
 .foot{font-size:14px;margin-top:11px}
 .table-wrap table{font-size:12.5px;letter-spacing:-.03em}.table-wrap td,.table-wrap th{padding:5px 3px}.rank{min-width:18px;font-size:11px}.region-badge{font-size:12px}.rank-med table{font-size:11px;letter-spacing:-.05em}.rank-med thead th{white-space:normal;word-break:keep-all;vertical-align:bottom;line-height:1.2}.rank-med td,.rank-med th{padding:5px 2px}.rank-med .bar-cell{min-width:34px}.rank-med .rank{min-width:15px;font-size:10px}.rank-trade th:nth-child(2),.rank-trade td:nth-child(2){display:none}.bar-cell{min-width:52px}.mini-bar{max-width:48px}
 .dock{grid-template-columns:minmax(0,1fr);gap:11px;margin-top:20px}.dock .series,.dock .series.half{grid-column:1/-1;padding:10px 8px}.dock-head{font-size:21px}.series-toolbar h3{font-size:16px}.series-toolbar h3 span{font-size:12.5px}.series-v table{font-size:12.5px}.series-v td,.series-v th{padding:4px 3px}.series-v thead th{white-space:normal;word-break:keep-all;font-size:11.5px;vertical-align:bottom}.link-button{font-size:13px;padding:3px 9px}
-.imp-grid{font-size:10.5px;border-spacing:1px;letter-spacing:-.04em}.imp-grid th:first-child{width:72px;font-size:11.5px}.imp-grid thead th span{font-size:11px}.imp-grid td.up,.imp-grid td.down{font-size:8.5px}.imp-grid .pc{display:none}
+.imp-grid{font-size:10.5px;border-spacing:1px;letter-spacing:-.04em}.imp-grid th:first-child{font-size:11.5px}
 .amazon-toolbar{font-size:14px}.update-status{font-size:13px;padding:9px 10px}.update-status>div{grid-template-columns:minmax(0,1fr)}.update-status summary>span{float:none;display:block}.app-footer{font-size:13px}}
 .call-quote{margin:20px 0;padding:20px 24px;border-left:3px solid #FFCB05;background:#10171f}.quote-heading,.summary-label{font-size:14px;color:#FFCB05;font-weight:700;letter-spacing:.03em}.call-quote blockquote{margin:12px 0 16px;font-size:21px;line-height:1.75;color:#fff}.call-quote summary{cursor:pointer;font-size:15px;color:#c3ccd4}.quote-source{margin-top:12px;font-size:13px;line-height:1.6;color:#c3ccd4}.quote-unavailable{padding:12px 0;color:#c3ccd4;font-size:14px}.summary-label{color:#c3ccd4;margin-top:20px}.latest-chart-label{font-variant-numeric:tabular-nums}@media(max-width:640px){.latest-chart-label{font-size:18px}.call-quote{padding:16px}.call-quote blockquote{font-size:18px}}
 

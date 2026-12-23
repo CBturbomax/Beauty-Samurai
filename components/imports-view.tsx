@@ -1,5 +1,5 @@
-import {useEffect,useMemo,useState} from 'react';
-import {Chart,TableDock,pairRows,useLink} from '@/components/es-chart';
+import {useEffect,useMemo,useRef,useState,PointerEvent as RPE} from 'react';
+import {Chart,TableDock,pairRows,useLink,usePhone} from '@/components/es-chart';
 import {Seg,Range,Panel,Foot} from '@/components/panel';
 import {monthLabel,number,rangeSlice,yoy,Row} from '@/lib/beauty';
 import MirrorView from '@/components/mirror-view';
@@ -66,14 +66,29 @@ export default function ImportsView({range,setRange}:{range:string;setRange:(s:s
  </>;
 }
 
-/* 나라 × 분기(월) 한 장: 비중 · 순위 · 수입액 · 전년비 */
+/* 나라 × 분기(월) 한 장: 비중 · 순위 · 수입액 · 전년비. 날짜 줄을 끌면 기간이 바뀐다(차트와 같은 방식).
+   글씨 크기는 칸 너비에 맞춰 줄이고, 두 자리 숫자도 못 들어갈 만큼 좁으면 색만 칠하고 값은 마우스를 올려 본다. */
+const ink=(()=>{let c:CanvasRenderingContext2D|null=null;return (s:string)=>{c??=document.createElement('canvas').getContext('2d');if(!c)return s.length*.62;c.font="800 100px '42dot Sans',sans-serif";return c.measureText(s).width/100;};})();
 function Grid({cat,name,fixed,order}:{cat:string;name:string;fixed:boolean;order:string[]}){
- const [mode,setMode]=useState('비중'),[per,setPer]=useState('분기');
- const {cols,rows}=useMemo(()=>{const from=per==='분기'?start('분기'):N-36,cols=labels(per).slice(from);
+ const [mode,setMode]=useState('비중'),[per,setPer]=useState('분기'),phone=usePhone(),{win,set}=useLink(per);
+ const box=useRef<HTMLDivElement>(null),head=useRef<HTMLTableRowElement>(null),[W,setW]=useState(1000),[sel,setSel]=useState<[number,number]|null>(null),[hov,setHov]=useState<[number,number]|null>(null);
+ useEffect(()=>{const e=box.current;if(!e)return;const o=new ResizeObserver(()=>{if(e.clientWidth>200)setW(e.clientWidth);});o.observe(e);return()=>o.disconnect();},[]);
+ const {cols,rows}=useMemo(()=>{const from=start(per),cols=labels(per).slice(from);
   const rows=order.map(c=>{const e=D.importers[c].cats[cat],kr=bucket(usd(e.kr,fixed),per);const v=mode==='비중'?share(kr,bucket(usd(e.tot,fixed),per)):mode==='순위'?(per==='분기'?Q.map(([x])=>e.rankQ[x]??null):e.rank):mode==='수입액'?kr:grow(kr,per);return {c,v:v.slice(from)};});return {cols,rows};},[mode,per,cat,fixed,order]);
- const txt=(v:number|null)=>v==null?'':mode==='수입액'&&v<9.95?v.toFixed(1):number(v);
+ const n=cols.length,def=phone?14:per==='분기'?n:36,find=(x:string,d:number)=>{const i=cols.indexOf(x);return i<0?d:i;};
+ const lo=win?find(win[0],0):Math.max(0,n-def),hi=win?find(win[1],n-1):n-1,k=hi-lo+1,view=cols.slice(lo,hi+1);
+ const fw=phone?84:W<900?96:118,pitch=(W-fw)/k,gap=pitch>16?2:pitch>11?1:0,cw=pitch-gap,fs=Math.min(phone?14:17,(cw-1)/1.32),small=fs<(phone?7.5:8)||(mode==='수입액'||mode==='전년비')&&(cw-1)/1.85<6.4;
+ const txt=(v:number|null)=>v==null?'':mode==='수입액'&&v<9.95?v.toFixed(1):number(v),unit=mode==='순위'?'위':mode==='수입액'?' mil USD':'%';
  const heat=(v:number|null)=>{if(v==null)return 0;if(mode==='비중')return Math.min(1,v/35);if(mode==='순위')return Math.max(0,1-(v-1)/9);if(mode==='수입액')return Math.min(1,Math.log10(1+v)/Math.log10(301));return 0;};
+ const paint=(v:number|null)=>{const h=heat(v);if(h)return {background:`rgba(255,203,5,${(h*.92).toFixed(2)})`,color:h>.68?'#0b0f14':undefined};if(small&&mode==='전년비'&&v!=null)return {background:v>=0?`rgba(237,125,49,${Math.min(.95,.12+v/170).toFixed(2)})`:`rgba(116,176,228,${Math.min(.95,.15-v/60).toFixed(2)})`};return undefined;};
+ /* 날짜: 옆으로 들어가면 눕히고, 아니면 글자째 돌려 세운다. 서로 붙을 만큼 좁으면 1·4·7·10월(더 좁으면 1·7월)만 적는다 */
+ const long=Math.max(...view.map(ink)),ds=Math.max(phone?8.5:10.5,Math.min(phone?11:14,cw*.8)),flat=long*ds<cw-4,need=ds*1.2/pitch,every=need<=1?1:need<=3?3:6;
+ const mon=(x:string)=>{const m=x.match(/(\d+)월/);return m?+m[1]-1:(+x[0]-1)*3;},shown=(i:number)=>flat||every===1||mon(view[i])%every===0;
+ const at=(e:RPE)=>{const r=head.current!.getBoundingClientRect();return Math.max(0,Math.min(k-1,Math.floor((e.clientX-r.left-fw)/((r.width-fw)/k))));};
+ const up=()=>{if(!sel)return;const [a,b]=sel;setSel(null);if(b>a)set([view[a],view[b]]);else if(b<a){const s=Math.max(0,lo-k);set([cols[s],cols[s+k-1]]);}};
+ const inSel=(i:number)=>!!sel&&sel[0]!==sel[1]&&i>=Math.min(...sel)&&i<=Math.max(...sel);
  return <Panel title={`나라별 한국산 ${name} ${mode==='전년비'?'수입액 전년비':mode}`} unit={mode==='순위'?'위':mode==='수입액'?'mil USD':'%'} src={SRC} controls={<><Seg value={mode} options={['비중','순위','수입액','전년비']} onChange={setMode} label="보는 값"/><Seg value={per} options={['분기','월']} onChange={setPer} label="표 집계"/></>}>
-  <table className="imp-grid"><thead><tr><th>국가</th>{cols.map((x,i)=><th key={x} className={i===cols.length-1?'last':cols.length-i>14?'pc':''}><span>{x}</span></th>)}</tr></thead>
-  <tbody>{rows.map((r,j)=><tr key={r.c} className={j===4?'cut':''}><th>{ko(r.c)}</th>{r.v.map((v,i)=>{const h=heat(v);return <td key={i} className={(cols.length-i>14?'pc ':'')+(mode==='전년비'&&v!=null?(v>=0?'up':'down'):'')} style={h?{background:`rgba(255,203,5,${(h*.92).toFixed(2)})`,color:h>.68?'#0b0f14':undefined}:undefined}>{txt(v)}</td>;})}</tr>)}</tbody></table></Panel>;
+  <div ref={box} className="imp-box" onPointerLeave={()=>setHov(null)}><table className="imp-grid" style={{borderSpacing:`${gap}px ${phone?1:2}px`}} onDoubleClick={()=>set([cols[0],cols[n-1]])}><thead><tr ref={head} style={{height:flat?30:Math.ceil(long*ds)+16}} onPointerDown={e=>{if(e.button)return;e.currentTarget.setPointerCapture(e.pointerId);const i=at(e);setSel([i,i]);}} onPointerMove={e=>{if(sel)setSel([sel[0],at(e)]);}} onPointerUp={up} onPointerCancel={()=>setSel(null)}><th style={{width:fw}}>국가</th>{view.map((x,i)=><th key={x} className={(lo+i===n-1?'last ':'')+(inSel(i)?'sel':'')}>{shown(i)&&<span className={flat?'flat':''} style={{fontSize:ds}}>{x}</span>}</th>)}</tr></thead>
+  <tbody>{rows.map((r,j)=><tr key={r.c} className={j===4?'cut':''}><th>{ko(r.c)}</th>{r.v.slice(lo,hi+1).map((v,i)=>{const t=txt(v);return <td key={i} className={mode==='전년비'&&v!=null&&!small?(v>=0?'up':'down'):''} style={{...paint(v),fontSize:small?undefined:Math.min(fs,(cw-1.5)/ink(t||'0'))}} onPointerEnter={small?()=>setHov([j,i]):undefined}>{small?'\u00a0':t}</td>;})}</tr>)}</tbody></table>
+  {small&&hov&&rows[hov[0]]?.v[lo+hov[1]]!=null&&<div className="tip" style={hov[1]>k/2?{right:`${(1-(fw+pitch*hov[1])/W)*100+1}%`,top:`${(hov[0]+2)/(rows.length+3)*100}%`}:{left:`${(fw+pitch*(hov[1]+1))/W*100+1}%`,top:`${(hov[0]+2)/(rows.length+3)*100}%`}}>{view[hov[1]]}<div>{ko(rows[hov[0]].c)} {txt(rows[hov[0]].v[lo+hov[1]])}{unit}</div></div>}</div></Panel>;
 }
