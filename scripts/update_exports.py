@@ -87,6 +87,10 @@ def main():
     try:
         T.SCALE = 1.0
         end = add_m(datetime.datetime.now(T.KST).strftime('%Y%m'), -1)
+        if old and was >= end and not {'--force', '--probe'} & set(sys.argv):   # 지난달까지 다 있으면 관세청에 묻지도 않는다
+            if not dry:
+                status('no_change', was, '새 달 없음')
+            return
         near = T.by_country('3304', add_m(end, -2), end)
         last = max(m for m, d in near.items() if len(d) >= T.MIN_COUNTRIES)   # 나라 자료가 덜 온 달은 아직 안 넣는다
         print(f'관세청 최신 {last} (저장 {was})')
