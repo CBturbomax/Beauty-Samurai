@@ -2,7 +2,7 @@ name: 수입 자료 시험 (임시)
 on:
   push:
     branches: [claude/project-thread-g1rdw0]
-    paths: ['probe/**']
+    paths: ['probe/us.py']
 permissions:
   contents: write
 jobs:
@@ -11,7 +11,7 @@ jobs:
       fail-fast: false
       max-parallel: 5
       matrix:
-        k: ['2017','2018','2019','2020','2021','2022','2023','2024','2025','2026']
+        k: ['2023']
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:

@@ -8,3 +8,4 @@ def one(m):
     print(m, d and round(sum(sum(v.values()) for v in d.values())/1e6,1), d and round(sum(d.get('KR',{}).values())/1e6,1), flush=True); return d
 with ThreadPoolExecutor(2) as ex: r=dict(zip(ms,ex.map(one,ms)))
 json.dump({m:d for m,d in r.items() if d},open(f'/tmp/us-{y}.json','w'))
+# 2023 다시

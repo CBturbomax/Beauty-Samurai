@@ -14,7 +14,7 @@
   - 하나라도 못 받거나 검사를 통과 못 하면 아무것도 쓰지 않고 실패로 끝낸다(기존 값 유지, 다음 날 다시).
 표준 라이브러리만 쓴다.   --check 바뀔 것만 출력   --probe 새 자료가 나왔는지만 출력   --force 새 자료가 없어도 전부 다시 받기
 """
-import argparse, csv, datetime, http.client, io, json, os, re, statistics, sys, time, urllib.error, urllib.parse, urllib.request, zipfile
+import argparse, csv, datetime, http.client, io, json, os, re, shutil, statistics, sys, tempfile, time, urllib.error, urllib.parse, urllib.request, zipfile
 from collections import defaultdict
 from pathlib import Path
 
@@ -187,6 +187,10 @@ def us_url(m):
     return f'https://www.census.gov/trade/downloads/{m[:4]}/Merch/im_m/IMDB{m[2:]}.ZIP'
 
 
+class NoRange(RuntimeError):
+    pass
+
+
 class Remote(io.RawIOBase):
     """인터넷에 있는 ZIP 을 통째로 받지 않고(한 달 200MB) 필요한 자리만 4MB 씩 읽는다."""
     STEP = 4 << 20
@@ -198,7 +202,7 @@ class Remote(io.RawIOBase):
 
     def ask(self, rng):
         err = None
-        for i in range(6):
+        for i in range(4):
             try:
                 r = urllib.request.urlopen(urllib.request.Request(self.url, headers={'User-Agent': UA, 'Range': rng}), timeout=120)
                 if 'html' in (r.headers.get('Content-Type') or ''):   # 아직 없는 달은 안내 페이지를 주기도 한다
@@ -215,7 +219,7 @@ class Remote(io.RawIOBase):
             except (urllib.error.URLError, OSError, http.client.HTTPException) as e:
                 err = e
             time.sleep(10 * (i + 1))
-        raise RuntimeError(f'{self.url} {rng} 실패: {err}')
+        raise NoRange(f'{self.url} {rng} 실패: {err}')
 
     readable = seekable = lambda self: True
 
@@ -239,11 +243,39 @@ class Remote(io.RawIOBase):
         return len(x)
 
 
+def whole(url):
+    """부분 받기를 끝내 안 받아 주면 통째로 받는다(한 달 130~245MB, 2분쯤)."""
+    err = None
+    for i in range(3):
+        f = tempfile.TemporaryFile()
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=120) as r:
+                shutil.copyfileobj(r, f, 1 << 20)
+                size = int(r.headers.get('Content-Length') or 0)
+            if size and f.tell() != size:
+                raise OSError(f'받다가 끊김 {f.tell():,}/{size:,}')
+            return f
+        except (urllib.error.URLError, OSError, http.client.HTTPException) as e:
+            err = e
+            f.close()
+            time.sleep(15 * (i + 1))
+    raise RuntimeError(f'{url} 통째 받기 실패: {err}')
+
+
 def us_month(m):
     """한 달 파일에서 3304 만 골라 {나라: {hs6: 달러}}. 자리: 품목 1~10, 나라 11~14, 연월 23~28, 일반수입액(gen_val_mo) 179~193.
     품목 순서로 줄이 서 있어서 3304 를 지나면 그만 읽는다."""
-    src = Remote(us_url(m))
-    with zipfile.ZipFile(src) as z:
+    try:
+        src = Remote(us_url(m))
+        return us_read(m, src, src)
+    except NoRange:
+        print(f'  {m}: 부분 받기 실패 → 통째로 받음', flush=True)
+        with whole(us_url(m)) as f:
+            return us_read(m, f)
+
+
+def us_read(m, file, src=None):
+    with zipfile.ZipFile(file) as z:
         name = {n.upper().split('/')[-1]: n for n in z.namelist()}
         cty = {}
         for ln in z.read(name['COUNTRY.TXT']).decode('latin1').splitlines():   # 예전 파일에는 같은 이름의 설명서(.LAY)도 있다
@@ -266,7 +298,8 @@ def us_month(m):
                 d[US_ISO.get(cty.get(code, code), 'us' + code)][ln[:6].decode()] += int(ln[178:193]); n += 1
         if n < 100:
             raise RuntimeError(f'미국 {m}: 3304 행이 {n}개뿐')
-        print(f'  {m}: {src.got >> 20}MB / {src.size >> 20}MB', flush=True)
+        if src:
+            print(f'  {m}: {src.got >> 20}MB / {src.size >> 20}MB', flush=True)
         return {k: dict(v) for k, v in d.items()}
 
 
