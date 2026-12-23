@@ -20,7 +20,7 @@ API = "https://opendart.fss.or.kr/api"
 REPRT = {1: "11013", 2: "11012", 3: "11014", 4: "11011"}   # 1분기·반기·3분기·사업보고서
 TOL = 0.01   # 억원 = 100만원. 같은 원장이라 반올림 차이만 허용.
 
-def http(url, timeout=30):   # OpenDART 가 첫 연결 한두 번을 아예 안 받을 때가 있다(12/23 실측) — 짧게 끊고 여러 번
+def http(url, timeout=30):   # OpenDART 는 한 번 묻는 데 몇 분 걸리는 날이 있다(12/23 실측) — 답이 끊기면 여러 번 다시
     err = None
     for i in range(7):
         try:
