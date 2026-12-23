@@ -1,0 +1,3 @@
+== uklatest
+GET https://api.uktradeinfo.com/OTS?$filter=MonthId%20ge%20202607%20and%20CommodityId%20eq%2033049900%20and%20FlowTypeId%20eq%203%20and%20CountryId%20eq%20728&$select=MonthId,Value
+202610
