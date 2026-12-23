@@ -75,7 +75,12 @@ def fr_years():
 def fr_read(url):
     d = defaultdict(lambda: defaultdict(lambda: defaultdict(float)))
     z = zipfile.ZipFile(io.BytesIO(get(url)))
-    name = next(n for n in z.namelist() if re.search(r'NC8PAYSI\.txt$', n, re.I))
+    big = max(z.infolist(), key=lambda i: i.file_size)   # 본자료가 가장 크다. 이름은 해마다 조금씩 다르다(NATIONAL_NC8PAYSI.txt 등)
+    name = big.filename
+    if name.lower().endswith('.zip'):
+        z = zipfile.ZipFile(io.BytesIO(z.read(name)))
+        name = max(z.infolist(), key=lambda i: i.file_size).filename
+    print(f'  {url.split("/")[-1]} → {name}', flush=True)
     with z.open(name) as f:
         for ln in f:   # 흐름;달;해;CPF6;A129;NC8;나라;금액(유로);무게;수량
             c = ln.split(b';', 8)
