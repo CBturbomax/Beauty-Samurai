@@ -1,0 +1,79 @@
+== fx
+{'usd': [1.0, 1.0], 'eur': [1.06144, 1.12016], 'gbp': [1.23279, 1.32906]}
+== stamp
+받기 실패(HTTP Error 500: Internal Server Error) https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/M.DE+FR.KR.3304.1.VALUE_IN_EURO — 다시 1/3
+('16/12/26 11:00:00', '202610')
+== FR
+{'DATAFLOW': 'ESTAT:DS-045409(1.0)', 'LAST UPDATE': '16/12/26 11:00:00', 'freq': 'M', 'reporter': 'FR', 'partner': 'AD', 'product': '3304', 'flow': '1', 'indicators': 'VALUE_IN_EUROS', 'TIME_PERIOD': '2026-10', 'OBS_VALUE': '200'}
+[('2026-09', 'DE', '27067316'), ('2026-09', 'EXT_EA', '117177938'), ('2026-09', 'EXT_EA21', '117177938'), ('2026-09', 'EXT_EU', '99547432'), ('2026-09', 'EXT_EU27_2020', '99547432'), ('2026-09', 'GB', '4587254'), ('2026-09', 'INT_EA', '128938648'), ('2026-09', 'INT_EA21', '128938648'), ('2026-09', 'INT_EU', '146569154'), ('2026-09', 'INT_EU27_2020', '146569154'), ('2026-09', 'KR', '18897919'), ('2026-09', 'QA', '532'), ('2026-09', 'QW', '264250'), ('2026-09', 'WORLD', '246116586'), ('2026-09', 'XK', '63'), ('2026-09', 'XS', '19021'), ('2026-10', 'EXT_EU', '94466429'), ('2026-10', 'EXT_EU27_2020', '94466429'), ('2026-10', 'GB', '4262616'), ('2026-10', 'KR', '22517220'), ('2026-10', 'QA', '862'), ('2026-10', 'QW', '122920'), ('2026-10', 'XS', '14845')]
+== XI
+받기 실패(HTTP Error 400: Bad Request) https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/M.IE.GB+XI+XU.3304.1.VALUE_IN_E — 다시 1/3
+받기 실패(HTTP Error 400: Bad Request) https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/M.IE.GB+XI+XU.3304.1.VALUE_IN_E — 다시 2/3
+받기 실패(HTTP Error 400: Bad Request) https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/M.IE.GB+XI+XU.3304.1.VALUE_IN_E — 다시 3/3
+Traceback (most recent call last):
+  File "/home/runner/work/Beauty-Samurai/Beauty-Samurai/probe/shape.py", line 4, in t
+    try: print(f())
+               ~^^
+  File "/home/runner/work/Beauty-Samurai/Beauty-Samurai/probe/shape.py", line 12, in <lambda>
+    t('XI',lambda:[(x['TIME_PERIOD'],x['partner'],x['OBS_VALUE']) for x in U.comext('M.IE.GB+XI+XU.3304.1.VALUE_IN_EUROS','202011','202103')])
+                                                                           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Beauty-Samurai/Beauty-Samurai/scripts/update_imports.py", line 81, in comext
+    raw = get(u, timeout=300).decode('utf-8-sig')
+          ~~~^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Beauty-Samurai/Beauty-Samurai/scripts/update_imports.py", line 57, in get
+    raise RuntimeError(f'{url[:160]} 실패: {err}')
+RuntimeError: https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/M.IE.GB+XI+XU.3304.1.VALUE_IN_EUROS?format=SDMX-CSV&startPeriod=2020-11&endPeriod 실패: HTTP Error 500: Internal Server Error
+== EU27
+[('2026-10', 'EXT_EU27_2020', '582258884'), ('2026-10', 'GB', '68877600'), ('2026-10', 'KR', '187962745')]
+== uk latest
+받기 실패(HTTP Error 400: Bad Request) https://api.uktradeinfo.com/OTS%3F$filter=MonthId%20ge%20202607%20and%20CommodityId%20eq%2033049900%20and%20Fl — 다시 1/3
+받기 실패(HTTP Error 400: Bad Request) https://api.uktradeinfo.com/OTS%3F$filter=MonthId%20ge%20202607%20and%20CommodityId%20eq%2033049900%20and%20Fl — 다시 2/3
+받기 실패(HTTP Error 400: Bad Request) https://api.uktradeinfo.com/OTS%3F$filter=MonthId%20ge%20202607%20and%20CommodityId%20eq%2033049900%20and%20Fl — 다시 3/3
+Traceback (most recent call last):
+  File "/home/runner/work/Beauty-Samurai/Beauty-Samurai/probe/shape.py", line 4, in t
+    try: print(f())
+               ~^^
+  File "/home/runner/work/Beauty-Samurai/Beauty-Samurai/scripts/update_imports.py", line 140, in uk_latest
+    rows = odata(q(f"OTS?$filter=MonthId ge {since} and CommodityId eq 33049900 and FlowTypeId eq 3 and CountryId eq 728&$select=MonthId,Value"))
+  File "/home/runner/work/Beauty-Samurai/Beauty-Samurai/scripts/update_imports.py", line 127, in odata
+    j = json.loads(get(url, timeout=300))
+                   ~~~^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Beauty-Samurai/Beauty-Samurai/scripts/update_imports.py", line 57, in get
+    raise RuntimeError(f'{url[:160]} 실패: {err}')
+RuntimeError: https://api.uktradeinfo.com/OTS%3F$filter=MonthId%20ge%20202607%20and%20CommodityId%20eq%2033049900%20and%20FlowTypeId%20eq%203%20and%20CountryId%20eq%20728&$se 실패: HTTP Error 400: Bad Request
+== commodity
+받기 실패(HTTP Error 400: Bad Request) https://api.uktradeinfo.com/Commodity%3F$filter=Hs4Code%20eq%20'3304' — 다시 1/3
+받기 실패(HTTP Error 400: Bad Request) https://api.uktradeinfo.com/Commodity%3F$filter=Hs4Code%20eq%20'3304' — 다시 2/3
+받기 실패(HTTP Error 400: Bad Request) https://api.uktradeinfo.com/Commodity%3F$filter=Hs4Code%20eq%20'3304' — 다시 3/3
+Traceback (most recent call last):
+  File "/home/runner/work/Beauty-Samurai/Beauty-Samurai/probe/shape.py", line 4, in t
+    try: print(f())
+               ~^^
+  File "/home/runner/work/Beauty-Samurai/Beauty-Samurai/probe/shape.py", line 15, in <lambda>
+    t('commodity',lambda:U.odata(U.q("Commodity?$filter=Hs4Code eq '3304'")))
+                         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Beauty-Samurai/Beauty-Samurai/scripts/update_imports.py", line 127, in odata
+    j = json.loads(get(url, timeout=300))
+                   ~~~^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Beauty-Samurai/Beauty-Samurai/scripts/update_imports.py", line 57, in get
+    raise RuntimeError(f'{url[:160]} 실패: {err}')
+RuntimeError: https://api.uktradeinfo.com/Commodity%3F$filter=Hs4Code%20eq%20'3304' 실패: HTTP Error 400: Bad Request
+== country
+[(1, 'FR', 'France'), (3, 'NL', 'Netherlands'), (4, 'DE', 'Germany'), (5, 'IT', 'Italy'), (6, 'GB', 'UK'), (7, 'IE', 'Ireland'), (8, 'DK', 'Denmark'), (9, 'GR', 'Greece'), (10, 'PT', 'Portugal'), (11, 'ES', 'Spain'), (17, 'BE', 'Belgium'), (18, 'LU', 'Luxembourg'), (21, 'XC', 'Ceuta'), (23, 'XL', 'Melilla'), (24, 'IS', 'Iceland'), (28, 'NO', 'Norway'), (30, 'SE', 'Sweden'), (32, 'FI', 'Finland'), (37, 'LI', 'Liechtenstein'), (38, 'AT', 'Austria'), (39, 'CH', 'Switzerland'), (41, 'FO', 'Faroe Islands'), (43, 'AD', 'Andorra'), (44, 'GI', 'Gibraltar'), (45, 'VA', 'Vatican City'), (46, 'MT', 'Malta'), (47, 'SM', 'San Marino'), (52, 'TR', 'Turkey'), (53, 'EE', 'Estonia'), (54, 'LV', 'Latvia'), (55, 'LT', 'Lithuania'), (60, 'PL', 'Poland'), (61, 'CZ', 'Czechia'), (63, 'SK', 'Slovakia'), (64, 'HU', 'Hungary'), (66, 'RO', 'Romania'), (68, 'BG', 'Bulgaria'), (70, 'AL', 'Albania'), (72, 'UA', 'Ukraine'), (73, 'BY', 'Belarus'), (74, 'MD', 'Moldova'), (75, 'RU', 'Russia'), (76, 'GE', 'Georgia'), (77, 'AM', 'Armenia'), (78, 'AZ', 'Azerbaijan'), (79, 'KZ', 'Kazakhstan'), (80, 'TM', 'Turkmenistan'), (81, 'UZ', 'Uzbekistan'), (82, 'TJ', 'Tajikistan'), (83, 'KG', 'Kyrgyz Republic'), (91, 'SI', 'Slovenia'), (92, 'HR', 'Croatia'), (93, 'BA', 'Bosnia & Herz.'), (94, 'CS', 'Serbia-Monteneg.'), (95, 'XK', 'Kosovo'), (96, 'MK', 'North Macedonia'), (97, 'ME', 'Montenegro'), (98, 'XS', 'Serbia'), (204, 'MA', 'Morocco'), (206, 'EH', 'Western Sahara'), (208, 'DZ', 'Algeria'), (212, 'TN', 'Tunisia'), (216, 'LY', 'Libya'), (220, 'EG', 'Egypt'), (224, 'SD', 'Sudan'), (225, 'SS', 'South Sudan'), (228, 'MR', 'Mauritania'), (232, 'ML', 'Mali'), (236, 'BF', 'Burkina'), (240, 'NE', 'Niger'), (244, 'TD', 'Chad'), (247, 'CV', 'Cape Verde'), (248, 'SN', 'Senegal'), (252, 'GM', 'Gambia'), (257, 'GW', 'Guinea-Bissau'), (260, 'GN', 'Guinea'), (264, 'SL', 'Sierra Leone'), (268, 'LR', 'Liberia'), (272, 'CI', 'Ivory Coast'), (276, 'GH', 'Ghana'), (280, 'TG', 'Togo'), (284, 'BJ', 'Benin'), (288, 'NG', 'Nigeria'), (302, 'CM', 'Cameroon'), (306, 'CF', 'Cent Afr Rep'), (310, 'GQ', 'Equat Guinea'), (311, 'ST', 'Sao Tome-Princ.'), (314, 'GA', 'Gabon'), (318, 'CG', 'Congo (Republic)'), (322, 'CD', 'Congo (Dem. Rep)'), (324, 'RW', 'Rwanda'), (328, 'BI', 'Burundi'), (329, 'SH', 'St Helena'), (330, 'AO', 'Angola'), (334, 'ET', 'Ethiopia'), (336, 'ER', 'Eritrea'), (338, 'DJ', 'Djibouti'), (342, 'SO', 'Somalia'), (346, 'KE', 'Kenya'), (350, 'UG', 'Uganda'), (352, 'TZ', 'Tanzania'), (355, 'SC', 'Seychelles'), (357, 'IO', 'Br Ind Oc Terr'), (366, 'MZ', 'Mozambique'), (370, 'MG', 'Madagascar'), (373, 'MU', 'Mauritius'), (375, 'KM', 'Comoros'), (377, 'YT', 'Mayotte'), (378, 'ZM', 'Zambia'), (382, 'ZW', 'Zimbabwe'), (386, 'MW', 'Malawi'), (388, 'ZA', 'South Africa'), (389, 'NA', 'Namibia'), (391, 'BW', 'Botswana'), (393, 'SZ', 'Eswatini'), (395, 'LS', 'Lesotho'), (400, 'US', 'United States'), (404, 'CA', 'Canada'), (406, 'GL', 'Greenland'), (408, 'PM', 'St Pierre-Mique'), (412, 'MX', 'Mexico'), (413, 'BM', 'Bermuda'), (416, 'GT', 'Guatemala'), (421, 'BZ', 'Belize'), (424, 'HN', 'Honduras'), (428, 'SV', 'El Salvador'), (432, 'NI', 'Nicaragua'), (436, 'CR', 'Costa Rica'), (442, 'PA', 'Panama'), (446, 'AI', 'Anguilla'), (448, 'CU', 'Cuba'), (449, 'KN', 'St Kitts & Nevis'), (452, 'HT', 'Haiti'), (453, 'BS', 'Bahamas'), (454, 'TC', 'Turks & Caicos'), (456, 'DO', 'Dominican Rep'), (457, 'VI', 'US Virgin Is'), (459, 'AG', 'Antigua:Barbuda'), (460, 'DM', 'Dominica'), (463, 'KY', 'Cayman Islands'), (464, 'JM', 'Jamaica'), (465, 'LC', 'St Lucia'), (467, 'VC', 'St Vincent'), (468, 'VG', 'Br Virgin Is'), (469, 'BB', 'Barbados'), (470, 'MS', 'Montserrat'), (472, 'TT', 'Trinidad:Tobago'), (473, 'GD', 'Grenada'), (474, 'AW', 'Aruba'), (475, 'BQ', 'Bonaire'), (476, 'CW', 'Curacao'), (477, 'SX', 'Sint Maarten'), (478, 'AN', 'Nl Antilles'), (479, 'BL', 'Saint Barthelemy'), (480, 'CO', 'Colombia'), (484, 'VE', 'Venezuela'), (488, 'GY', 'Guyana'), (492, 'SR', 'Surinam'), (500, 'EC', 'Ecuador'), (504, 'PE', 'Peru'), (508, 'BR', 'Brazil'), (512, 'CL', 'Chile'), (516, 'BO', 'Bolivia'), (520, 'PY', 'Paraguay'), (524, 'UY', 'Uruguay'), (528, 'AR', 'Argentina'), (529, 'FK', 'Falkland Islands'), (600, 'CY', 'Cyprus'), (604, 'LB', 'Lebanon'), (608, 'SY', 'Syria'), (612, 'IQ', 'Iraq'), (616, 'IR', 'Iran'), (624, 'IL', 'Israel'), (625, 'PS', 'Palestine'), (628, 'JO', 'Jordan'), (632, 'SA', 'Saudi Arabia'), (636, 'KW', 'Kuwait'), (640, 'BH', 'Bahrain'), (644, 'QA', 'Qatar'), (647, 'AE', 'UAE'), (649, 'OM', 'Oman'), (653, 'YE', 'Yemen'), (660, 'AF', 'Afghanistan'), (662, 'PK', 'Pakistan'), (664, 'IN', 'India'), (666, 'BD', 'Bangladesh'), (667, 'MV', 'Maldives'), (669, 'LK', 'Sri Lanka'), (672, 'NP', 'Nepal'), (675, 'BT', 'Bhutan'), (676, 'MM', 'Myanmar'), (680, 'TH', 'Thailand'), (684, 'LA', 'Laos'), (690, 'VN', 'Vietnam'), (696, 'KH', 'Cambodia'), (699, 'TL', 'Timor-Leste'), (700, 'ID', 'Indonesia'), (701, 'MY', 'Malaysia'), (703, 'BN', 'Brunei'), (706, 'SG', 'Singapore'), (708, 'PH', 'Philippines'), (716, 'MN', 'Mongolia'), (720, 'CN', 'China'), (724, 'KP', 'North Korea'), (728, 'KR', 'South Korea'), (732, 'JP', 'Japan'), (736, 'TW', 'Taiwan'), (740, 'HK', 'Hong Kong'), (743, 'MO', 'Macao'), (800, 'AU', 'Australia'), (801, 'PG', 'Papua New Guinea'), (802, 'XO', 'AUSTRAL OCEANIA'), (803, 'NR', 'Nauru'), (804, 'NZ', 'New Zealand'), (806, 'SB', 'Solomon Islands'), (807, 'TV', 'Tuvalu'), (809, 'NC', 'New Caledonia'), (810, 'XA', 'US OCEANIA'), (811, 'WF', 'Wallis & Futuna'), (812, 'KI', 'Kiribati'), (813, 'PN', 'Pitcairn'), (815, 'FJ', 'Fiji'), (816, 'VU', 'Vanuatu'), (817, 'TO', 'Tonga'), (819, 'WS', 'Samoa'), (820, 'MP', 'N Mariana Is'), (822, 'PF', 'French Polynesia'), (823, 'FM', 'Micronesia'), (824, 'MH', 'Marshall Islands'), (825, 'PW', 'Palau'), (830, 'AS', 'American Samoa'), (831, 'GU', 'Guam'), (832, 'UM', 'US Minor Islands'), (833, 'CC', 'Cocos Islands'), (834, 'CX', 'Christmas Is'), (835, 'HM', 'Heard & Mcdonald'), (836, 'NF', 'Norfolk Island'), (839, 'TK', 'Tokelau Islands'), (890, 'XR', 'POLAR REGIONS'), (891, 'AQ', 'Antarctica'), (892, 'BV', 'Bouvet Island'), (893, 'GS', 'South Georgia Is'), (894, 'TF', 'Fr Southern Terr'), (902, 'US', 'USA'), (905, 'PR', 'Puerto Rico'), (914, 'DH', 'Abu Dhabi'), (917, 'DU', 'Dubai'), (920, 'HA', 'Sharjah Etc'), (923, 'NU', 'Niue Island'), (926, 'CK', 'Cook Islands'), (951, 'QR', 'Stores & Provis.'), (952, 'QS', 'Stores & Provis.'), (958, 'ZY', 'Low Value Non EU'), (959, 'QV', 'Estimates'), (962, 'QV', 'Low Value Trd EU'), (977, '', 'Confidential Country'), (1001, '', 'Other Asia and Oceania'), (1002, '', 'Other Eastern Europe'), (1003, '', 'Other Latin American and the Caribbean'), (1004, '', 'Other Middle East and North Africa'), (1005, '', 'Other North America'), (1006, '', 'Other Sub-Saharan Africa'), (1007, '', 'Other Western Europe')]
+== uk oct
+받기 실패(HTTP Error 400: Bad Request) https://api.uktradeinfo.com/OTS%3F$filter=MonthId%20eq%20202610%20and%20(FlowTypeId%20eq%201%20or%20FlowTypeId — 다시 1/3
+받기 실패(HTTP Error 400: Bad Request) https://api.uktradeinfo.com/OTS%3F$filter=MonthId%20eq%20202610%20and%20(FlowTypeId%20eq%201%20or%20FlowTypeId — 다시 2/3
+받기 실패(HTTP Error 400: Bad Request) https://api.uktradeinfo.com/OTS%3F$filter=MonthId%20eq%20202610%20and%20(FlowTypeId%20eq%201%20or%20FlowTypeId — 다시 3/3
+Traceback (most recent call last):
+  File "/home/runner/work/Beauty-Samurai/Beauty-Samurai/probe/shape.py", line 4, in t
+    try: print(f())
+               ~^^
+  File "/home/runner/work/Beauty-Samurai/Beauty-Samurai/probe/shape.py", line 17, in <lambda>
+    t('uk oct',lambda:collections.Counter((x['FlowTypeId'],x['CommodityId'],x['SuppressionIndex']) for x in U.odata(U.q("OTS?$filter=MonthId eq 202610 and (FlowTypeId eq 1 or FlowTypeId eq 3) and Commodity/Hs4Code eq '3304'"))))
+                                                                                                            ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Beauty-Samurai/Beauty-Samurai/scripts/update_imports.py", line 127, in odata
+    j = json.loads(get(url, timeout=300))
+                   ~~~^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Beauty-Samurai/Beauty-Samurai/scripts/update_imports.py", line 57, in get
+    raise RuntimeError(f'{url[:160]} 실패: {err}')
+RuntimeError: https://api.uktradeinfo.com/OTS%3F$filter=MonthId%20eq%20202610%20and%20(FlowTypeId%20eq%201%20or%20FlowTypeId%20eq%203)%20and%20Commodity/Hs4Code%20eq%20'3304' 실패: HTTP Error 400: Bad Request
