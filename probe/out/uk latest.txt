@@ -1,0 +1,17 @@
+== uk latest
+GET https://api.uktradeinfo.com/OTS%3F$filter=MonthId%20ge%20202607%20and%20CommodityId%20eq%2033049900%20and%20FlowTypeId%20eq%203%20and%20CountryId%20eq%20728&$select=MonthId,Value
+Traceback (most recent call last):
+  File "/home/runner/work/Beauty-Samurai/Beauty-Samurai/probe/shape.py", line 7, in t
+    try: print(f())
+               ~^^
+  File "/home/runner/work/Beauty-Samurai/Beauty-Samurai/scripts/update_imports.py", line 140, in uk_latest
+    rows = odata(q(f"OTS?$filter=MonthId ge {since} and CommodityId eq 33049900 and FlowTypeId eq 3 and CountryId eq 728&$select=MonthId,Value"))
+  File "/home/runner/work/Beauty-Samurai/Beauty-Samurai/scripts/update_imports.py", line 127, in odata
+    j = json.loads(get(url, timeout=300))
+                   ~~~^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Beauty-Samurai/Beauty-Samurai/probe/shape.py", line 3, in <lambda>
+    U.get=lambda u,timeout=0,tries=0,head=False:(print('GET',u[:200],flush=True),_g(u,60,1,head))[1]
+                                                                                 ~~^^^^^^^^^^^^^
+  File "/home/runner/work/Beauty-Samurai/Beauty-Samurai/scripts/update_imports.py", line 57, in get
+    raise RuntimeError(f'{url[:160]} 실패: {err}')
+RuntimeError: https://api.uktradeinfo.com/OTS%3F$filter=MonthId%20ge%20202607%20and%20CommodityId%20eq%2033049900%20and%20FlowTypeId%20eq%203%20and%20CountryId%20eq%20728&$se 실패: HTTP Error 400: Bad Request
