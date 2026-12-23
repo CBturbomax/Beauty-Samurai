@@ -20,6 +20,7 @@ NAMES = BASE + ['laneige', 'dr althea', 'biodance', 'celimax', "d'alba", 'tirtir
                 'azelaic acid', 'tretinoin', 'tranexamic acid', 'copper peptide', 'exosome', 'glutathione', 'polynucleotide',
                 'retinol', 'niacinamide', 'hyaluronic acid', 'ceramide', 'centella asiatica', 'ectoin', 'snail mucin', 'spicule', 'collagen mask']
 BIG = ['collagen']   # 먹는 콜라겐까지 섞여 다른 것보다 열 배 넘게 큼 → 따로 물어(같이 물으면 작은 것이 뭉개짐) 100 을 넘는 값 그대로 둔다
+FRESH = ['retinol', 'niacinamide', 'hyaluronic acid', 'ceramide', 'centella asiatica', 'ectoin', 'snail mucin', 'spicule', 'collagen mask', *BIG]   # 12/23 에 더한 성분
 OWN = 'kbeauty'
 SPIKE = ('2026-03-15', '2026-07-05')
 
@@ -46,6 +47,14 @@ def lone(vals, w=6):
         if len(nb) >= 4 and vals[i] >= 3 * max(nb[len(nb) // 2], 1) and vals[i] - nb[len(nb) // 2] >= 20:
             out.add(i)
     return out
+
+
+def broken(s, n=8, gap=2, lim=2.6):
+    """두 달 평균이 2주 사이 lim 배 넘게 뛰거나 꺼져 그 높이로 이어지는가. 구글이 가끔 주는 엉터리 표본이다
+    (12/23 콜라겐: 구글에 따로 물으면 1.5배쯤 오른 때를 4배로 줬음). 트렌드사무라이가 다시 받으면 저절로 풀린다."""
+    v = [s[k] for k in sorted(s)]
+    avg = lambda i: sum(v[i:i + n]) / n
+    return any(min(avg(i), avg(i + n + gap)) * lim < max(avg(i), avg(i + n + gap)) for i in range(len(v) - 2 * n - gap + 1) if max(avg(i), avg(i + n + gap)) >= .2 * max(v))
 
 
 def top(s):
@@ -77,7 +86,10 @@ def fetch(geo, own, had):
     pts = {k: v[0] for k, v in (w or {'points': {}})['points'].items() if not v[1]}
     if pts:
         s[OWN] = fit(pts, top(pts) or 100)
-    return s
+    odd = [n for n in FRESH if n in s and broken({k: v or 0 for k, v in s[n].items()})]
+    if odd:
+        print(geo, '모양이 이상해 안 넣음', odd)
+    return {n: v for n, v in s.items() if n not in odd}
 
 
 def verify(new, old):
