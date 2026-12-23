@@ -57,6 +57,7 @@ export function TableDock({children}:{children:ReactNode}){
 
 type Box=[number,number,number,number];
 type Layout={w:number;H:number;l:number;step:number;t:number;bt:number;html:string};
+const LINE=2.2;
 function layout(o:{view:Row[];keys:string[];col:(k:string)=>string;names:string[];bar:boolean;pct:boolean;clip?:[number,number];H:number;m:boolean;latest:boolean;zero:boolean}):Layout{
   const {view,keys,col,bar,pct,clip,H,m}=o,N=Math.max(view.length,1),w=m?420:880,t=m?24:30,l=m?41:56;
   const stacked=bar&&keys.length>1;
@@ -88,12 +89,18 @@ function layout(o:{view:Row[];keys:string[];col:(k:string)=>string;names:string[
     const bw=step*(stacked?.93:.74);
     /* 칸 숫자는 가로로, 칸에 들어가는 가장 큰 글씨. 쉼표는 한 차트에서 다 붙이거나 다 뗀다 */
     const cells:{x:number;mid:number;ch:number;t:string}[]=[];
-    view.forEach((q,i)=>{let up=0,dn=0;keys.forEach(k=>{const v=q[k];if(v==null)return;const a=v>=0?up:dn+v,b=v>=0?up+v:dn;if(v>=0)up=b;else dn=a;
-        /* 칸끼리는 틈 없이 이어 붙인다(위 칸이 아래 칸을 반 픽셀 덮어 실금이 안 보이게). */
+    /* 쌓은 막대의 검은 테두리 굵기. 막대가 가늘면 같이 가늘어져 색을 덮지 않는다 */
+    const ln=Math.min(LINE,bw*.07);
+    view.forEach((q,i)=>{let up=0,dn=0;const edge:{at:number;h:number}[]=[];keys.forEach(k=>{const v=q[k];if(v==null)return;const a=v>=0?up:dn+v,b=v>=0?up+v:dn;if(v>=0)up=b;else dn=a;
+        /* 칸끼리는 틈 없이 이어 붙이고(위 칸이 아래 칸을 반 픽셀 덮어 실금이 안 보이게) 경계에 검은 선을 긋는다. */
         const join=stacked,x0=X(i)-bw/2+(join?.4:0),w0=bw-(join?.8:0),lap=join&&a!==0?.5:0;
         h+=`<rect x="${x0.toFixed(1)}" width="${w0.toFixed(1)}" y="${y(b).toFixed(1)}" height="${(Math.max(1,y(a)-y(b))+lap).toFixed(1)}" fill="${col(k)}"${stacked?'':` class="p" data-i="${i}"`}/>`;
+        if(join)edge.push({at:v>=0?y(a):y(b),h:y(a)-y(b)});
         if(stacked)cells.push({x:X(i),mid:(y(a)+y(b))/2,ch:y(a)-y(b),t:fmt(v,pct)});
         if(i===N-1||view.slice(i+1).every(e=>e[k]==null))ends.push({y:(y(a)+y(b))/2,k,i});});
+      if(stacked&&edge.length){const L=X(i)-bw/2+.4,R=X(i)+bw/2-.4,o=Math.min(ln,step-bw+.8)/2;
+        edge.forEach((e,j)=>{if(j)h+=`<line x1="${L.toFixed(1)}" x2="${R.toFixed(1)}" y1="${e.at.toFixed(1)}" y2="${e.at.toFixed(1)}" stroke="#0b0f14" stroke-width="${Math.min(ln,.5*Math.max(e.h,1),.5*Math.max(edge[j-1].h,1)).toFixed(2)}"/>`;});
+        h+=`<path d="M${(L-o).toFixed(1)},${y(dn).toFixed(1)}V${(y(up)-o).toFixed(1)}H${(R+o).toFixed(1)}V${y(dn).toFixed(1)}" fill="none" stroke="#0b0f14" stroke-width="${(o*2).toFixed(2)}"/>`;}
       if(up)tops.push([X(i)-bw/2,y(up),X(i)+bw/2,base]);if(keys.some(k=>q[k]!=null))todo.push({i,v:stacked?up+dn:q[keys[0]],k:keys[0],y:y(up||dn)});});
     const mx=m?11:14,mn=m?7:9,comma=!cells.some(c=>c.ch>mn&&tw(c.t,m?9:11.5)>bw-2);
     cells.forEach(c=>{const s=comma?c.t:c.t.replace(/,/g,'');let f=Math.min(mx,c.ch-1);while(f>mn&&tw(s,f)>bw-2)f-=.5;if(f<mn||tw(s,f)>bw-1)return;const W=tw(s,f)/2;box.push([c.x-W,c.mid-f*.4,c.x+W,c.mid+f*.4]);h+=`<text x="${c.x.toFixed(1)}" y="${(c.mid+f*.36).toFixed(1)}" text-anchor="middle" font-size="${f}" font-weight="800" fill="#0b0f14" stroke="#0b0f14" stroke-width="${(f*.012).toFixed(2)}" stroke-linejoin="round">${s}</text>`;});
