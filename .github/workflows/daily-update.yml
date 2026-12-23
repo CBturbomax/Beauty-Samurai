@@ -2,7 +2,7 @@ name: 뷰티사무라이 매일 갱신
 
 on:
   schedule:
-    - cron: '30 22 * * *'   # 매일 07:30 KST — 관세청 수출입(새 달·정정치), ODM 별도 손익(OpenDART), 외국인 의료소비(관광데이터랩), 유럽·미국 화장품 수입(유로스타트·영국 HMRC·미국 Census·프랑스와 스페인 세관). 컨콜은 여기서 못 한다(AI 판단).
+    - cron: '30 22 * * *'   # 매일 07:30 KST — 관세청 수출입(새 달·정정치), ODM 별도 손익(OpenDART), 외국인 의료소비(관광데이터랩), 유럽·미국 화장품 수입(유로스타트·영국 HMRC·미국 Census·프랑스와 스페인 세관), 구글 검색량(트렌드사무라이). 컨콜은 여기서 못 한다(AI 판단).
   workflow_dispatch:
     inputs:
       mode:
@@ -72,6 +72,13 @@ jobs:
         run: |
           flag=""; [ "${{ inputs.mode }}" = "check" ] && flag="--check"; [ "${{ inputs.mode }}" = "probe" ] && flag="--probe"
           python3 -u scripts/update_exports.py $flag || { echo "관세청이 답을 안 줌 — 3분 뒤 한 번 더"; sleep 180; python3 -u scripts/update_exports.py $flag; }
+      - name: 업계 트렌드 — 구글 검색량 (트렌드사무라이에 저장된 값)
+        id: trend
+        timeout-minutes: 15
+        continue-on-error: true
+        run: |
+          flag=""; [ "${{ inputs.mode }}" = "check" ] && flag="--check"; [ "${{ inputs.mode }}" = "probe" ] && flag="--probe"
+          python3 -u scripts/update_trends.py $flag
       - name: 검사
         if: inputs.mode != 'check' && inputs.mode != 'probe'
         run: |
@@ -89,7 +96,7 @@ jobs:
           for i in 1 2 3; do git push && break; sleep 5; git pull --rebase -q origin main; done
           gh workflow run build-tracker.yml --ref main
       - name: 실패 알림
-        if: steps.trade.outcome == 'failure' || steps.fin.outcome == 'failure' || steps.med.outcome == 'failure' || steps.imp.outcome == 'failure' || steps.org.outcome == 'failure' || steps.exp.outcome == 'failure'
+        if: steps.trade.outcome == 'failure' || steps.fin.outcome == 'failure' || steps.med.outcome == 'failure' || steps.imp.outcome == 'failure' || steps.org.outcome == 'failure' || steps.exp.outcome == 'failure' || steps.trend.outcome == 'failure'
         run: |
-          echo "::error::갱신 일부 실패 — trade=${{ steps.trade.outcome }} fin=${{ steps.fin.outcome }} med=${{ steps.med.outcome }} imp=${{ steps.imp.outcome }} org=${{ steps.org.outcome }} exp=${{ steps.exp.outcome }}"
+          echo "::error::갱신 일부 실패 — trade=${{ steps.trade.outcome }} fin=${{ steps.fin.outcome }} med=${{ steps.med.outcome }} imp=${{ steps.imp.outcome }} org=${{ steps.org.outcome }} exp=${{ steps.exp.outcome }} trend=${{ steps.trend.outcome }}"
           exit 1

@@ -73,6 +73,10 @@ for code,v in og['importers'].items():
  for e in v['cats'].values():
   assert len(e['tot'])==len(e['kr'])==len(e['rank'])==len(ogm),code;numbers(e['tot']);numbers(e['kr'])
   assert all(k is None or k<=t+1 for k,t in zip(e['kr'],e['tot']))
+tr=read('trends') if Path('data/trends.json').exists() else {'weeks':[],'geo':{'WW':{},'US':{}}}   # 첫 갱신 전에는 없다
+assert tr['weeks']==sorted(set(tr['weeks'])) and set(tr['geo'])=={'WW','US'}
+for v in tr['geo'].values():
+ for n,s in v.items():assert len(s)==len(tr['weeks']) and all(x is None or 0<x<=100 for x in s),n
 status=read('update-status')
 for v in status['datasets'].values():assert v['status'] in ('no_change','updated','partial','error','pending')
 print('Validated trade arrays, OFS financials, all call counts/excerpts, and update status.')

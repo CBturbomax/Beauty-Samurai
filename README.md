@@ -31,6 +31,8 @@ Node.js 22 이상. npm ci, python scripts/validate-update.py, npm run build. Git
 - data/imports-origin.json: 프랑스·스페인 세관이 스스로 낸 HS 3304 수입(천 유로, 원산지 기준, 2017.01~). 유로스타트는 회원국을 거쳐 온 물건을 보낸 회원국 것으로 세고, 두 나라 세관은 거쳐 와도 만든 나라로 센다. scripts/update_imports_origin.py 가 매일 07:30 KST daily-update 에서 새 달이 나왔는지 보고(프랑스 매달 7~9일, 스페인 17~22일), 나온 날 프랑스는 전부, 스페인은 올해·지난해를 다시 받는다. 화면은 components/origin-view.tsx.
   - 프랑스: douane.gouv.fr 공개자료 '국가 통계' ZIP(etalab-2.0). 스페인: agenciatributaria.gob.es '월별 요약' ZIP(출처 표기). 둘 다 키·가입 없음.
   - 유로스타트 전체와 25% 넘게 어긋난 달은 비운다(meta.blank). 스페인 2025-10 은 첫 발표 파일의 전체가 1.7배로 잘못돼 있다.
+- data/trends.json: '업계 트렌드' 칸의 구글 검색량(주간, 전세계·미국). scripts/update_trends.py 가 매일 07:30 KST daily-update 에서 트렌드사무라이 서버에 저장된 값을 읽는다(구글에 직접 묻지 않음). 브랜드·성분은 모두 한 기준(메디큐브·K뷰티·글로벌 브랜드 12개 중 가장 높았던 주 = 100)이고 kbeauty 만 자기 최고 = 100. 화면은 components/trends-view.tsx.
+  - 해상 화물(임포트예티)은 무료 조회 값을 다시 공개할 수 없는 약관(4.2조)이라 넣지 않았다. 레딧은 다시 배포하면 안 되는 자료라, 아마존 검색량은 다시 실어도 되는지 확인하지 못해 뺐다.
 - data/update-status.json: 실제 수집 확인 상태. 실패시 기존 검증값을 유지.
 
 신규 원문은 저장소 밖에 두고 scripts/count-call-mentions.py와 build-call-evidence.py의 --incremental 옵션으로 기존 문서를 보존하며 병합한다. 검토되지 않은 새 구간은 집계를 중단한다. 전문·비밀키는 커밋하지 않는다.
