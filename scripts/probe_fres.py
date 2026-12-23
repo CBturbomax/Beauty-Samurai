@@ -11,3 +11,4 @@ def f(a):
 with ThreadPoolExecutor(6) as ex:
     for m,z,p in ex.map(f,sorted(P.items())):
         if not (len(z)==3 and sum(bool(re.search('39.zip$',x,re.I)) for x in z)==1): print(m,z,p)
+# 2

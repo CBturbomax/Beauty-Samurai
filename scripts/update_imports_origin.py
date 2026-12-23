@@ -123,15 +123,20 @@ def es_pages(years):
             m = re.search(r'(?:' + '|'.join(MES) + r')[^/]*\.html$', u, re.I)
             if u == ix[y]:
                 out[y + '01'] = u
-            elif m and y in u and 'resum' in u:
+            elif m and '/' + y in u:   # 해마다 주소 모양이 다르다. 맞는 달인지는 파일 속 연월로 다시 본다
                 k = next(i for i, x in enumerate(MES) if x in u.rsplit('/', 1)[-1].lower())
                 out.setdefault(f'{y}{k + 1:02d}', u)
+    m = min(out)
+    while m <= max(out):
+        if m not in out:
+            raise RuntimeError(f'스페인 {m} 쪽을 목록에서 못 찾음')
+        m = add_m(m, 1)
     return out
 
 
 def es_month(a):
     m, page = a
-    z = [u for u in links(page) if re.search(r'39\.zip$', u, re.I)]
+    z = [u for u in links(page) if re.search(r'39\.+zip$', u, re.I)]
     if len(z) != 1:
         raise RuntimeError(f'스페인 {m}: 01~39류 파일이 {len(z)}개 ({page})')
     d = defaultdict(lambda: defaultdict(float))
