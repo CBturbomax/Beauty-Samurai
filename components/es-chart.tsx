@@ -73,7 +73,7 @@ function layout(o:{view:Row[];keys:string[];col:(k:string)=>string;names:string[
   const wk=/일$/.test(view[0]?.x??''),ms=wk?step*4.345:step,lab=(x:string)=>wk?x.replace(/ \d+일$/,''):x;
   const xz=m?Math.max(8.5,Math.min(11.5,ms*.78)):Math.max(10.5,Math.min(15,ms*.78));
   /* 날짜가 서로 붙을 만큼 좁으면 1·4·7·10월만(더 좁으면 1·7월, 1월만) 적는다 */
-  const need=xz*1.3/ms,every=need<=1?1:need<=3?3:need<=6?6:12,mon=(x:string)=>{const k=allKey(x);return k==null?0:k%12;};
+  const need=xz*1.3/ms,every=need<=1.06?1:need<=3?3:need<=6?6:12,mon=(x:string)=>{const k=allKey(x);return k==null?0:k%12;};
   const xw=Math.max(...view.map(q=>tw(lab(q.x),xz)),1),flat=xw<ms-3,bt=flat?(m?26:34):xw+18,base=H-bt,pw=base-t;
   const cl=(v:number)=>clip&&!bar?Math.max(clip[0],Math.min(clip[1],v)):v;
   const sum=(q:Row,neg=false)=>keys.reduce((a,k)=>{const v=q[k];return v==null||(v<0)!==neg?a:a+v;},0);
