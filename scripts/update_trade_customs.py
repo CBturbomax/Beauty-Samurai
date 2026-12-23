@@ -96,7 +96,9 @@ def main():
     if only_probe:
         probe(fr, to); return
     if fr > to:
-        print("NO_CHANGE 조회할 달 없음"); return
+        print("NO_CHANGE 조회할 달 없음")
+        if not check: status(now, "no_change", None, "%s KST: 조회할 새 달 없음." % now.strftime("%Y-%m-%d %H:%M"))
+        return
 
     # 단위 판정: 이미 넣은 원장 달(2026-11)의 전국 수출과 맞춰 본다.
     raw = {ym(r["priodTitle"]): amount(r.get("expUsdAmt")) for r in query("ETS_MNK_1020000A", "3304", BASIS_START, BASIS_START)}
@@ -118,7 +120,9 @@ def main():
     skipped = [m for m in sorted(tot) if m not in ready]
     if skipped: print("국가 자료 덜 나와 보류:", skipped, {m: len(cty.get(m, {})) for m in skipped})
     if not ready:
-        print("NO_CHANGE 새 자료 없음 (조회 %s~%s)" % (fr, to)); return
+        print("NO_CHANGE 새 자료 없음 (조회 %s~%s)" % (fr, to))
+        if not check: status(now, "no_change", None, "%s KST: 새 달·정정 없음." % now.strftime("%Y-%m-%d %H:%M"))
+        return
     if any(m not in months and m != add_m(months[-1], 1) and m > months[-1] for m in ready):
         # 달이 건너뛰면 중간 달이 비지 않게 앞 달부터 차례로만 붙인다
         ready = [m for m in ready if m in months or m <= add_m(months[-1], len([x for x in ready if x > months[-1]]))]
@@ -200,7 +204,9 @@ def main():
     for x in changes[:80]: print("  ", x)
     if len(changes) > 80: print("   … 외", len(changes) - 80)
     if check or not changes:
-        print("NO_CHANGE" if not changes else "CHECK_ONLY"); return
+        print("NO_CHANGE" if not changes else "CHECK_ONLY")
+        if not check: status(now, "no_change", None, "%s KST: 관세청 HS3304 원장 %s 조회. 새 달·정정 없음." % (now.strftime("%Y-%m-%d %H:%M"), ", ".join(ready)))   # 안 적으면 화면에 '확인 지연'이 뜬다
+        return
     if added:
         d["meta"]["source"] = re.sub(r"\(2026\.10 수입·HS 상세, 2026\.\d+ 전체\)|\(2026\.10 수입·HS 상세, 20\d\d\.\d\d 전체\)",
                                      "(2026.10 수입·HS 상세, %s.%s 전체)" % (months[-1][:4], months[-1][4:]), d["meta"]["source"])
