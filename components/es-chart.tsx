@@ -66,7 +66,7 @@ function layout(o:{view:Row[];keys:string[];col:(k:string)=>string;names:string[
   const split=(k:string)=>tw(k,nz)<=lim?[k]:k.includes('(')?[k.slice(0,k.indexOf('(')),k.slice(k.indexOf('('))]:k.includes(' ')?[k.slice(0,k.lastIndexOf(' ')),k.slice(k.lastIndexOf(' ')+1)]:[k];
   const named=o.names.length>1,r=named?Math.max(...o.names.flatMap(split).map(s=>tw(s,nz)))+(m?17:31):m?8:14;
   const step=(w-l-r)/N,X=(i:number)=>l+step*(i+.5);
-  const all=dense?view.flatMap(q=>keys.map(k=>q[k]).filter((v:any)=>v!=null)):[],wide=all.length?all.reduce((a:number,v:number)=>a+tw(fmt(pct?Math.round(v):v,false),10),0)/all.length/10:1;
+  const all=dense?view.flatMap(q=>keys.map(k=>q[k]).filter((v:any)=>v!=null)):[],wide=all.length?all.reduce((a:number,v:number)=>a+tw(fmt(pct?Math.round(v)||0:v,false),10),0)/all.length/10:1;
   const z=dense?Math.max(m?9:10.5,Math.min(m?11.5:14,step*1.12/wide)):m?(N>26?10.5:12):N>30?14:N>16?15.5:18;
   const xz=m?Math.max(8.5,Math.min(11.5,step*.78)):Math.max(10.5,Math.min(15,step*.78));
   /* 날짜가 서로 붙을 만큼 좁으면 1·4·7·10월만(더 좁으면 1·7월, 1월만) 적는다 */
@@ -114,7 +114,7 @@ function layout(o:{view:Row[];keys:string[];col:(k:string)=>string;names:string[
   const bend=(q:{k:string;i:number;y:number})=>{const a=pt.get(q.k+(q.i-1)),b=pt.get(q.k+(q.i+1));return a==null&&b==null?0:((a??b!)+(b??a!))/2-q.y;};
   const near=(i:number,k:string,b:Box)=>{let c=0;for(let j=Math.max(0,i-1);j<=Math.min(N-1,i+1);j++)for(const e of byI[j])if(e.k!==k&&X(j)>b[0]-1&&X(j)<b[2]+1&&e.y>b[1]-2&&e.y<b[3]+2)c++;return c;};
   if(dense&&todo.length){const aw=todo.reduce((a,q)=>a+tw(fmt(q.v,false),z),0)/todo.length;const tight=step*1.7<aw;
-    todo.sort((p,q)=>(q.i===N-1?1:0)-(p.i===N-1?1:0)||(tight?Math.abs(bend(q))-Math.abs(bend(p)):q.i-p.i)||q.v-p.v).forEach(q=>{const {i,v,k,y:py}=q,big=o.latest&&i===N-1,tx=fmt(pct?Math.round(v):v,false),g=m?3.5:5,up=bend(q)>=0;
+    todo.sort((p,q)=>(q.i===N-1?1:0)-(p.i===N-1?1:0)||(tight?Math.abs(bend(q))-Math.abs(bend(p)):q.i-p.i)||q.v-p.v).forEach(q=>{const {i,v,k,y:py}=q,big=o.latest&&i===N-1,tx=fmt(pct?Math.round(v)||0:v,false),g=m?3.5:5,up=bend(q)>=0;
       for(const sc of big?[1.3,1.12,1,.88]:[1,.9]){const zz=z*sc,W=tw(tx,zz),hh=zz*.76;let best:[number,number,Box]|null=null,bs=99;
         for(const [lv,ls] of tight&&!big?[[0,0]]:[[0,0],[1,2.2]])for(const u of [true,false])for(const dx of [0,-W*.28,W*.28,-W*.5,W*.5]){if(lv&&Math.abs(dx)>W*.3)continue;
           const off=g+lv*(hh+1.5),by=u?py-off:py+off+hh,cx=Math.max(l+W/2-(m?4:6),Math.min(X(i)+dx,w-r+W*.5,w-W/2-1)),b:Box=[cx-W/2-.3,by-hh-.6,cx+W/2+.3,by+.6];
