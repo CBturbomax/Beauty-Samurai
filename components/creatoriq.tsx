@@ -8,10 +8,8 @@ export default function CreatorIQ() {
   const cleanup = useRef<(() => void) | undefined>(undefined);
   const [loaded, setLoaded] = useState(false);
   const [height, setHeight] = useState(1400);
-  const [latest, setLatest] = useState<string | null>(null);
 
   useEffect(() => {
-    fetch('./creatoriq/meta.json', { cache: 'no-store' }).then(r => r.json()).then(m => setLatest(m.latest)).catch(() => {});
     return () => cleanup.current?.();
   }, []);
 
@@ -25,7 +23,7 @@ export default function CreatorIQ() {
       const style = doc.createElement('style');
       style.textContent = `
         html, body { min-height: 0 !important; height: auto !important; overflow-y: hidden !important; color-scheme: dark; }
-        body { padding: 0 0 24px !important; }
+        body { padding: 0 !important; }
         .wrap { max-width: none !important; }
       `;
       doc.head.appendChild(style);
@@ -46,10 +44,9 @@ export default function CreatorIQ() {
     }
   }
 
-  const label = latest ? `${latest.slice(2, 4)}년 ${Number(latest.slice(5))}월까지` : '';
-  return <section className="amazon-integration" aria-label="CreatorIQ 리더보드">
+  return <section className="amazon-integration creatoriq" aria-label="CreatorIQ 리더보드">
     <div className="amazon-toolbar">
-      <span>CREATORIQ TOP10 <span className="muted">· 스킨케어·색조·뷰티 전체 · 전 지표 · 매달 자동 갱신{label && ` · ${label}`}</span></span>
+      <span/>
       <a className="link-button" href={pageUrl} target="_blank" rel="noreferrer">별도 창으로 열기 ↗</a>
     </div>
     {!loaded && <div className="amazon-loading" role="status">CreatorIQ 리더보드를 불러오는 중입니다…</div>}
