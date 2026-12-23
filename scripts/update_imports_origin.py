@@ -135,29 +135,33 @@ def es_pages(years):
 
 
 def es_month(a):
+    """그 달 쪽의 ZIP 셋 가운데 3304 가 든 것(01~39류)을 읽는다. 파일 이름이 가끔 틀려 있어서, 이름으로 못 고르면 다 열어 본다."""
     m, page = a
-    z = [u for u in links(page) if re.search(r'39\.+zip$', u, re.I)]
-    if len(z) != 1:
-        raise RuntimeError(f'스페인 {m}: 01~39류 파일이 {len(z)}개 ({page})')
-    d = defaultdict(lambda: defaultdict(float))
-    f = zipfile.ZipFile(io.BytesIO(get(z[0])))
-    n = 0
-    for ln in f.read(f.namelist()[0]).decode('latin1').splitlines():   # 해 달 나라 NC8 수입무게 수입금액(유로센트) 수량 수출무게 수출금액 수량
-        c = ln.split()
-        if len(c) == 10 and c[3][:4] == '3304':
-            if '20' + c[0] + c[1] != m:
-                raise RuntimeError(f'스페인 {m} 파일에 {c[0]}{c[1]} 이 들어 있음')
-            if int(c[5]):
-                d[c[2]][c[3][:6]] += int(c[5]) / 100
-            n += 1
-    if n < 50:
-        raise RuntimeError(f'스페인 {m}: 3304 줄이 {n}개뿐')
-    return m, d
+    zips = list(dict.fromkeys(u for u in links(page) if re.search(r'zip$', u, re.I)))
+    first = [u for u in zips if re.search(r'39\.+zip$', u, re.I)]
+    for u in first + [u for u in zips if u not in first]:
+        f = zipfile.ZipFile(io.BytesIO(get(u)))
+        d, n = defaultdict(lambda: defaultdict(float)), 0
+        for ln in f.read(f.namelist()[0]).decode('latin1').splitlines():   # 해 달 나라 NC8 수입무게 수입금액(유로센트) 수량 수출무게 수출금액 수량
+            c = ln.split()
+            if len(c) == 10 and c[3][:4] == '3304':
+                if '20' + c[0] + c[1] != m:
+                    raise RuntimeError(f'스페인 {m} 파일에 {c[0]}{c[1]} 이 들어 있음 ({u})')
+                if int(c[5]):
+                    d[c[2]][c[3][:6]] += int(c[5]) / 100
+                n += 1
+        if n >= 50:
+            return m, d
+    raise RuntimeError(f'스페인 {m}: 3304 가 든 파일을 못 찾음 ({page}, {[u.rsplit("/", 1)[-1] for u in zips]})')
 
 
 def es_fetch(months, pages):
-    with ThreadPoolExecutor(4) as ex:
-        out = dict(ex.map(es_month, [(m, pages[m]) for m in months]))
+    with ThreadPoolExecutor(5) as ex:
+        jobs = [ex.submit(es_month, (m, pages[m])) for m in months]
+    bad = [str(j.exception()) for j in jobs if j.exception()]
+    if bad:
+        raise RuntimeError(' / '.join(bad[:12]))
+    out = dict(j.result() for j in jobs)
     print(f'스페인 {len(out)}달 받음 {min(out)}~{max(out)}', flush=True)
     return out
 
