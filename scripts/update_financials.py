@@ -20,17 +20,17 @@ API = "https://opendart.fss.or.kr/api"
 REPRT = {1: "11013", 2: "11012", 3: "11014", 4: "11011"}   # 1분기·반기·3분기·사업보고서
 TOL = 0.01   # 억원 = 100만원. 같은 원장이라 반올림 차이만 허용.
 
-def http(url, timeout=60):
+def http(url, timeout=30):   # OpenDART 가 첫 연결 한두 번을 아예 안 받을 때가 있다(12/23 실측) — 짧게 끊고 여러 번
     err = None
-    for i in range(4):
+    for i in range(7):
         try:
             return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=timeout).read()
         except Exception as e:
-            err = e; time.sleep(5 * (i + 1))
+            err = e; print('OpenDART 다시', type(e).__name__); time.sleep(3 * (i + 1))
     raise RuntimeError("OpenDART 접속 실패: %s" % err)
 
 def corp_codes(stocks):
-    z = zipfile.ZipFile(io.BytesIO(http("%s/corpCode.xml?crtfc_key=%s" % (API, KEY), 120)))
+    z = zipfile.ZipFile(io.BytesIO(http("%s/corpCode.xml?crtfc_key=%s" % (API, KEY))))
     xml = z.read(z.namelist()[0]).decode("utf-8", "replace")
     out = {}
     for blk in re.findall(r"<list>(.*?)</list>", xml, re.S):

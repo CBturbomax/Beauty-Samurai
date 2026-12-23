@@ -20,7 +20,7 @@ MONTH = {3: 1, 6: 2, 9: 3, 12: 4}
 
 
 def api(path, **q):
-    return F.http(f'{F.API}/{path}?' + urllib.parse.urlencode({'crtfc_key': F.KEY, **q}), 120)
+    return F.http(f'{F.API}/{path}?' + urllib.parse.urlencode({'crtfc_key': F.KEY, **q}))
 
 
 def reports(corp):
