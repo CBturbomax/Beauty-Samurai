@@ -1,0 +1,3 @@
+== big1
+GET https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/M.DE..3304+330410+330420+330430+330491+330499.1.VALUE_IN_EUROS?format=SDMX-CSV&startPeriod=2025-01&endPeriod=2025-12
+(5133, {'DATAFLOW': 'ESTAT:DS-045409(1.0)', 'LAST UPDATE': '16/12/26 11:00:00', 'freq': 'M', 'reporter': 'DE', 'partner': 'AE', 'product': '3304', 'flow': '1', 'indicators': 'VALUE_IN_EUROS', 'TIME_PERIOD': '2025-01', 'OBS_VALUE': '53617'}, {'DATAFLOW': 'ESTAT:DS-045409(1.0)', 'LAST UPDATE': '16/12/26 11:00:00', 'freq': 'M', 'reporter': 'DE', 'partner': 'ZW', 'product': '330499', 'flow': '1', 'indicators': 'VALUE_IN_EUROS', 'TIME_PERIOD': '2025-03', 'OBS_VALUE': '3'})
