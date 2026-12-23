@@ -50,7 +50,7 @@ export default function ImportsView({range,setRange}:{range:string;setRange:(s:s
  return <>
  <div className="toolbar"><Seg value={catKo} options={Object.keys(CATS)} onChange={setCat} label="품목"/><Seg value={period} options={['분기','월']} onChange={setPeriod} label="집계"/><Seg value={money} options={['달러','환율 고정']} onChange={setMoney} label="환율"/><Range value={range} set={setRange}/></div>
  <TableDock><div className="charts">
- <Panel tag="키차트" title={`유럽·미국이 수입한 ${name} 중 한국산 비중`} unit="%" src={SRC}><Chart rows={shares} keys={SHARE.map(ko)} unit="%" initialCount={count(shares)} link={l1} pal={PAL}/></Panel>
+ <Panel title={`유럽·미국이 수입한 ${name} 중 한국산 비중`} unit="%" src={SRC}><Chart rows={shares} keys={SHARE.map(ko)} unit="%" initialCount={count(shares)} link={l1} pal={PAL}/></Panel>
  <Panel title={`한국산 ${name} 수입액`} unit="mil USD" src={SRC} controls={<Seg value={kind} options={['막대','선']} onChange={setKind} label="차트 모양"/>}><Chart rows={bR} keys={big.keys} kind={kind} unit="M" initialCount={count(bR)} link={l2} legend={false} legendKeys={bAll} trim={false} pal={PAL}/></Panel>
  <Panel title={`한국산 ${name} 수입액 YoY`} unit="%" src={SRC}><Chart rows={bG} keys={bAll} unit="%" clip={BAND} initialCount={count(bR)} link={l2} trim={false} pal={PAL}/></Panel>
  <Panel title={`유럽 나라별 한국산 ${name} 수입액`} unit="mil USD" src={SRC}><Chart rows={eR} keys={euro.keys} unit="M" initialCount={count(eR)} link={l3} legend={false} trim={false} pal={PAL}/></Panel>

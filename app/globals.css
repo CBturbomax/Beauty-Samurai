@@ -31,7 +31,7 @@ header{max-width:1060px;margin:0 auto;padding:26px 20px 0}
 /* 카드 하나 = 차트 하나, 범례는 카드 밖 아래 */
 .charts{display:block}.block{min-width:0;margin-bottom:18px}
 .card{background:#161d25;border:1px solid #2a3540;padding:20px 20px 14px}
-.card h2{font-size:31px;font-weight:800;line-height:1.25;margin:0 0 8px;word-break:keep-all}.card h2 span{font-size:20px;font-weight:700;white-space:nowrap}.card h2 .tag{display:inline-block;background:#FFCB05;color:#0b0f14;font-style:normal;font-size:.82em;line-height:1.2;padding:.12em .42em;margin-right:.12em;white-space:nowrap}
+.card h2{font-size:31px;font-weight:800;line-height:1.25;margin:0 0 8px;word-break:keep-all}.card h2 span{font-size:20px;font-weight:700;white-space:nowrap}
 .chart{position:relative}.chart svg{display:block;width:100%;height:auto;touch-action:pan-y;user-select:none;-webkit-user-select:none;font-family:inherit}
 .tip{position:absolute;top:6px;pointer-events:none;background:#0f1419;border:1px solid #FFCB05;padding:7px 12px;font-size:18px;font-weight:800;line-height:1.45;white-space:nowrap;z-index:3}
 .src{text-align:right;font-size:16px;font-weight:700}
