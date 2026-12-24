@@ -14,6 +14,11 @@ https://cbturbomax.github.io/Beauty-Samurai/
 
 Node.js 22 이상. npm ci, python scripts/validate-update.py, npm run build. GitHub Pages는 main의 docs를 배포한다. 소스와 빌드 결과를 함께 커밋하고 배포 성공을 확인한다. 기본 스타일과 선택값은 STYLE.md에 있다.
 
+## 빨리 열기 (2026-12-24)
+
+- 첫 화면(국가별 수출)에 안 쓰는 화면과 자료는 본 파일에 넣지 않는다. 컨콜·의료관광은 `lazy` 로 떼어 첫 화면이 뜬 뒤 쉬는 틈에 미리 받는다(`app/page.tsx` 의 loadAhead). 새 화면도 이렇게 붙이고, 자료 JSON 은 그 화면 파일에서만 import 한다(`lib/beauty.ts` 에 넣으면 첫 화면이 그만큼 늦어진다).
+- 국가별 수출은 처음 열 때만 맨 위 차트 한 쌍을 먼저 그리고 나머지를 바로 이어 그린다(`AfterFirst`).
+
 ## 데이터
 
 - data/trade.json: 천 USD, 국가별 HS3304 수출입/기초 수출·전국 카테고리.
