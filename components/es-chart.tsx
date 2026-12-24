@@ -154,8 +154,10 @@ function layout(o:{view:Row[];keys:string[];col:(k:string)=>string;names:string[
 
 export function Chart({rows:allRows,keys,kind='선',unit='',initialHidden=[],initialCount,link,legend=true,legendKeys,table,clip,pal,h,hm,trim=true,zero=false,invert=false}:Props){
   const phone=usePhone(),pcol=(k:string)=>pal?.[k]??color(k,(legendKeys??keys).indexOf(k));
-  const [,setFontTick]=useState(0);useEffect(()=>{let on=true;Promise.all([document.fonts?.load("800 16px '42dot Sans'"),document.fonts?.load("700 16px '42dot Sans'",'가나다 24년')]).then(()=>on&&setFontTick(t=>t+1)).catch(()=>{});return()=>{on=false};},[]);
-  const fontsReady=typeof document!=='undefined'&&!!document.fonts?.check("800 16px '42dot Sans'");
+  /* 글꼴이 한글 조각마다 따로 오므로, 이 차트에 쓰는 이름의 글자까지 다 온 뒤에 폭을 다시 잰다(안 그러면 선 끝 이름이 잘린다) */
+  const fontText=(legendKeys??keys).join('')+'0123456789.,%+-';
+  const [,setFontTick]=useState(0);useEffect(()=>{let on=true;Promise.all([document.fonts?.load("800 16px '42dot Sans'",fontText),document.fonts?.load("700 16px '42dot Sans'",'가나다 24년')]).then(()=>on&&setFontTick(t=>t+1)).catch(()=>{});return()=>{on=false};},[fontText]);
+  const fontsReady=typeof document!=='undefined'&&!!document.fonts?.check("800 16px '42dot Sans'",fontText);
   /* 값이 하나도 없는 최신 기간은 그리지 않는다(짝 차트는 pairRows 가 맞춰 준다) */
   let shown=allRows.length;while(trim&&shown>1&&keys.every(k=>allRows[shown-1][k]==null))shown--;
   const rows=shown===allRows.length?allRows:allRows.slice(0,shown),n=rows.length;
