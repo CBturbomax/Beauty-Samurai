@@ -69,6 +69,23 @@ header{max-width:1060px;margin:0 auto;padding:26px 20px 0}
 .imp-grid thead th.last span{color:#FFCB05;font-weight:800}
 .imp-grid td{text-align:center;padding:5px 0;background:#1b232c;font-weight:800;letter-spacing:-.03em;white-space:nowrap;overflow:hidden}
 .imp-grid tr.cut>*{border-top:3px solid #53616e}
+/* 아마존: 브랜드 순위표 · 제품 순위표 */
+.amz-wrap{position:relative}.amz-nav{position:absolute;right:0;top:-46px;display:flex;gap:6px}.amz-nav button:disabled{opacity:.3;cursor:default}
+.amz-grid{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:3px;font-variant-numeric:tabular-nums}
+.amz-grid th{font-size:18px;font-weight:700;padding:6px 0;color:#c5ced7}.amz-grid th:first-child{width:34px;color:#fff}.amz-grid thead .last{color:#FFCB05;font-weight:800;box-shadow:inset 0 -3px #FFCB05}
+.amz-grid td{background:#1b232c;padding:9px 10px;font-size:17px;font-weight:600;transition:opacity .12s}.amz-grid td div{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.amz-grid td span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:-.02em}.amz-grid td b{font-size:18px;font-weight:800}.amz-grid td.kb{font-weight:800}
+.amz-grid td.dim{opacity:.35}.amz-grid td.hot{outline:2px solid #FFCB05;outline-offset:-2px}
+.amz-q{width:200px;background:#0f1419;border:2px solid #FFCB05;color:#fff;font:inherit;font-size:17px;font-weight:700;padding:3px 12px;border-radius:0;margin-right:auto}.amz-q::placeholder{color:#c5ced7}.amz-q:focus{outline:none;box-shadow:0 0 0 1px #FFCB05}
+.amz-prod{width:100%;table-layout:fixed;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-bottom:8px}
+.amz-prod th,.amz-prod td{border-bottom:1px solid #2a3540;padding:9px 4px;text-align:center;font-size:20px;font-weight:700}.amz-prod thead th{font-size:18px;font-weight:800;color:#c5ced7;vertical-align:top}.amz-prod thead small{display:block;color:#FFCB05;font-size:15px;line-height:1.2}
+.amz-prod th:first-child{width:36%;text-align:left;padding-left:2px}.amz-prod tbody th button{border:0;background:none;padding:0;font-size:18.5px;font-weight:800;text-align:left;line-height:1.3;word-break:keep-all;letter-spacing:-.02em}.amz-prod tbody th small{display:block;font-size:15px;font-weight:600;color:#c5ced7;line-height:1.35}
+.amz-prod tbody tr{cursor:pointer}.amz-prod tbody tr:hover>*{background:#1b232c}.amz-prod tbody tr:hover button,.amz-prod tr.on button{color:#FFCB05}
+.amz-prod td i{font-style:normal;font-size:15px;margin-left:5px}.amz-prod td.top{color:#FFCB05;font-weight:800}
+.amz-more{display:block;margin:12px auto 6px;padding:7px 26px}
+#amz-trend{scroll-margin-top:12px}
+@media (max-width:600px){.amz-nav{top:-38px}.amz-grid{border-spacing:2px}.amz-grid th{font-size:13px}.amz-grid th:first-child{width:20px}.amz-grid td{padding:6px 5px;font-size:12px}.amz-grid td b{font-size:13px}.amz-grid td div{gap:2px}
+.amz-q{width:100%;font-size:16px;margin:0}.amz-prod th,.amz-prod td{font-size:14.5px;padding:7px 1px}.amz-prod thead th{font-size:12px}.amz-prod thead small{font-size:10.5px}.amz-prod th:first-child{width:33%}.amz-prod tbody th button{font-size:13px}.amz-prod tbody th small{font-size:11px}.amz-prod td i{display:block;margin:0;font-size:11px;line-height:1.1}}
 /* 다른 페이지를 불러오는 탭 */
 .amazon-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;font-size:18px;font-weight:800}
 .amazon-toolbar .muted{font-weight:700}.creatoriq .amazon-toolbar{position:relative;z-index:1;height:0;margin:0;align-items:flex-start}.amazon-frame{display:block;width:100%;border:0;background:#0f1419;min-height:460px}.amazon-integration,.amazon-frame{overflow-anchor:none}

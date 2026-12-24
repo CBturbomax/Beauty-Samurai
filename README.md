@@ -2,7 +2,7 @@
 
 https://cbturbomax.github.io/Beauty-Samurai/
 
-한국 화장품 HS3304 수출입, 지역 비중, 한국 상장법인 ODM 별도 손익, 글로벌 기업 컨콜의 한국 화장품 관련 언급과 원문 근거, 기존 Amazon Tracker를 제공한다.
+한국 화장품 HS3304 수출입, 지역 비중, 한국 상장법인 ODM 별도 손익, 글로벌 기업 컨콜의 한국 화장품 관련 언급과 원문 근거, 아마존 6개국 베스트셀러 순위를 제공한다.
 
 ## 자동 갱신
 
@@ -42,4 +42,4 @@ Node.js 22 이상. npm ci, python scripts/validate-update.py, npm run build. Git
 
 신규 원문은 저장소 밖에 두고 scripts/count-call-mentions.py와 build-call-evidence.py의 --incremental 옵션으로 기존 문서를 보존하며 병합한다. 검토되지 않은 새 구간은 집계를 중단한다. 전문·비밀키는 커밋하지 않는다.
 
-Amazon 탭은 기존 https://cbturbomax.github.io/Amazon-Tracker/ 의 배포본을 연결하며 그 사이트의 수집 상태를 따른다.
+아마존 탭은 이 사이트가 직접 그린다(components/amazon-tracker.tsx). 자료는 Amazon-Tracker 저장소가 매일 수집해 https://cbturbomax.github.io/Amazon-Tracker/data/beauty.json 으로 내보낸 것을 탭을 열 때 읽는다. 옛 아마존 트래커 주소는 이 탭으로 넘어온다.

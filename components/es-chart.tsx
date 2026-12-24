@@ -40,7 +40,7 @@ export function useLink(reset:string,off:string[]=[]):Link{const [win,set]=useSt
 /* YoY 행을 금액 행과 같은 기간으로: 값 없는 앞뒤 칸은 빈칸으로 둔다. 금액이 하나도 없는 끝 기간은 둘 다 뺀다 */
 export function pairRows(amount:Row[],growth:Row[],keys:string[]):[Row[],Row[]]{let n=amount.length;while(n>1&&keys.every(k=>amount[n-1][k]==null))n--;const a=amount.slice(0,n),m=new Map(growth.map(r=>[r.x,r]));return [a,a.map(r=>m.get(r.x)??{x:r.x})];}
 
-type Props={rows:Row[];keys:string[];kind?:string;unit?:string;stack?:boolean;initialHidden?:string[];initialCount?:number;link?:Link;legend?:boolean;legendKeys?:string[];table?:string;clip?:[number,number];pal?:Record<string,string>;h?:number;hm?:number;trim?:boolean;zero?:boolean;
+type Props={rows:Row[];keys:string[];kind?:string;unit?:string;stack?:boolean;initialHidden?:string[];initialCount?:number;link?:Link;legend?:boolean;legendKeys?:string[];table?:string;clip?:[number,number];pal?:Record<string,string>;h?:number;hm?:number;trim?:boolean;zero?:boolean;/* 순위: 1위가 맨 위 */invert?:boolean;
  /* 예전 이름 — 받아도 쓰지 않는다 */ labels?:boolean;plotH?:number;fill?:boolean;slider?:boolean;gesture?:boolean};
 
 /* 표는 차트 밑이 아니라 페이지 맨 아래에 모은다 */
@@ -58,7 +58,7 @@ export function TableDock({children}:{children:ReactNode}){
 type Box=[number,number,number,number];
 type Layout={w:number;H:number;l:number;step:number;t:number;bt:number;html:string};
 const LINE=2.2;
-function layout(o:{view:Row[];keys:string[];col:(k:string)=>string;names:string[];bar:boolean;pct:boolean;clip?:[number,number];H:number;m:boolean;latest:boolean;zero:boolean}):Layout{
+function layout(o:{view:Row[];keys:string[];col:(k:string)=>string;names:string[];bar:boolean;pct:boolean;clip?:[number,number];H:number;m:boolean;latest:boolean;zero:boolean;invert?:boolean}):Layout{
   const {view,keys,col,bar,pct,clip,H,m}=o,N=Math.max(view.length,1),w=m?420:880,t=m?24:30,l=m?41:56;
   const stacked=bar&&keys.length>1;
   /* 긴 기간의 꺾은선: % 기호를 떼고(제목에 단위가 있다) 글씨를 줄여 숫자를 제 점 바로 위·아래에만 붙인다 */
@@ -70,21 +70,24 @@ function layout(o:{view:Row[];keys:string[];col:(k:string)=>string;names:string[
   const all=dense?view.flatMap(q=>keys.map(k=>q[k]).filter((v:any)=>v!=null)):[],wide=all.length?all.reduce((a:number,v:number)=>a+tw(fmt(pct?Math.round(v)||0:v,false),10),0)/all.length/10:1;
   const z=dense?Math.max(m?9:10.5,Math.min(m?11.5:14,step*1.12/wide)):m?(N>26?10.5:12):N>30?14:N>16?15.5:18;
   /* 주간 자료는 달이 바뀌는 칸에만 '26년 11월'로 적는다 */
-  const wk=/일$/.test(view[0]?.x??''),ms=wk?step*4.345:step,lab=(x:string)=>wk?x.replace(/ \d+일$/,''):x;
-  const xz=m?Math.max(8.5,Math.min(11.5,ms*.78)):Math.max(10.5,Math.min(15,ms*.78));
+  const wk=/일$/.test(view[0]?.x??''),ms=wk?step*4.345:step;
+  /* 일별 자료('26.12.23')는 '12/23'로, 글씨가 안 붙을 만큼 띄엄띄엄(최신 날짜는 늘 보이게) 적는다 */
+  const dy=/^\d+\.\d+\.\d+$/.test(view[0]?.x??''),lab=(x:string)=>wk?x.replace(/ \d+일$/,''):dy?x.replace(/^\d+\.(\d+)\.(\d+)$/,'$1/$2'):x;
+  const xz=dy?(m?11:15):m?Math.max(8.5,Math.min(11.5,ms*.78)):Math.max(10.5,Math.min(15,ms*.78));
   /* 날짜가 서로 붙을 만큼 좁으면 1·4·7·10월만(더 좁으면 1·7월, 1월만) 적는다 */
-  const need=xz*1.3/ms,every=need<=1.06?1:need<=3?3:need<=6?6:12,mon=(x:string)=>{const k=allKey(x);return k==null?0:k%12;};
-  const xw=Math.max(...view.map(q=>tw(lab(q.x),xz)),1),flat=xw<ms-3,bt=flat?(m?26:34):xw+18,base=H-bt,pw=base-t;
+  const need=xz*1.3/ms,every=dy?1:need<=1.06?1:need<=3?3:need<=6?6:12,mon=(x:string)=>{const k=allKey(x);return k==null?0:k%12;};
+  const xw=Math.max(...view.map(q=>tw(lab(q.x),xz)),1),flat=dy||xw<ms-3,dn1=Math.max(1,Math.ceil((xw+9)/step)),bt=flat?(m?26:34):xw+18,base=H-bt,pw=base-t;
   const cl=(v:number)=>clip&&!bar?Math.max(clip[0],Math.min(clip[1],v)):v;
   const sum=(q:Row,neg=false)=>keys.reduce((a,k)=>{const v=q[k];return v==null||(v<0)!==neg?a:a+v;},0);
   let vals:number[]=bar?view.flatMap(q=>keys.some(k=>q[k]!=null)?[sum(q),sum(q,true)]:[]):view.flatMap(q=>keys.map(k=>q[k]).filter((v:any)=>v!=null).map(cl));
   if(!vals.length)vals=[0,1];
   let lo=Math.min(...vals),hi=Math.max(...vals);if(bar||o.zero)lo=Math.min(0,lo);const pad=(hi-lo||1)*(bar?.03:.09);hi+=pad;if(lo!==0||!(bar||o.zero))lo-=pad;
-  const raw=(hi-lo)/4,p10=10**Math.floor(Math.log10(raw)),tk=[1,2,2.5,5,10].map(k=>k*p10).find(k=>k>=raw)!;
-  const y=(v:number)=>t+pw*(1-(cl(v)-lo)/(hi-lo));
+  const raw=(hi-lo)/4,p10=10**Math.floor(Math.log10(raw)),tk=[1,2,2.5,5,10].map(k=>k*p10).filter(k=>!dy||Number.isInteger(k)).find(k=>k>=raw)??1;
+  if(o.invert){lo=1;hi=Math.max(hi,5);}
+  const y=(v:number)=>o.invert?t+8+(pw-8)*(v-lo)/(hi-lo):t+pw*(1-(cl(v)-lo)/(hi-lo));
   let h='',top='';const box:Box[]=[],segs:Box[]=[];
-  for(let v=Math.ceil(lo/tk-1e-9)*tk;v<=hi;v+=tk){v=+v.toFixed(6);h+=`<line x1="${l}" x2="${w-r}" y1="${y(v)}" y2="${y(v)}" stroke="${v===0?'#53616e':'#2a3540'}"/><text x="${l-7}" y="${y(v)+(m?4:5)}" text-anchor="end" font-size="${m?11.5:16}" font-weight="700">${(+v.toFixed(2)).toLocaleString('en-US')}</text>`;}
-  view.forEach((q,i)=>{if(every>1&&mon(q.x)%every)return;if(wk&&(!i||mon(q.x)===mon(view[i-1].x)))return;h+=flat?`<text x="${X(i)}" y="${base+(m?18:25)}" text-anchor="middle" font-size="${xz}" font-weight="700">${lab(q.x)}</text>`:`<text transform="translate(${X(i)+xz*.35},${base+8}) rotate(-90)" text-anchor="end" font-size="${xz}" font-weight="700">${lab(q.x)}</text>`;});
+  for(let v=o.invert?1:Math.ceil(lo/tk-1e-9)*tk;v<=hi;v=o.invert&&v===1&&tk>1?tk:v+tk){v=+v.toFixed(6);h+=`<line x1="${l}" x2="${w-r}" y1="${y(v)}" y2="${y(v)}" stroke="${v===0?'#53616e':'#2a3540'}"/><text x="${l-7}" y="${y(v)+(m?4:5)}" text-anchor="end" font-size="${m?11.5:16}" font-weight="700">${(+v.toFixed(2)).toLocaleString('en-US')}</text>`;}
+  view.forEach((q,i)=>{if(dy&&(N-1-i)%dn1)return;if(every>1&&mon(q.x)%every)return;if(wk&&(!i||mon(q.x)===mon(view[i-1].x)))return;h+=flat?`<text x="${X(i)}" y="${base+(m?18:25)}" text-anchor="middle" font-size="${xz}" font-weight="700">${lab(q.x)}</text>`:`<text transform="translate(${X(i)+xz*.35},${base+8}) rotate(-90)" text-anchor="end" font-size="${xz}" font-weight="700">${lab(q.x)}</text>`;});
   const hit=(q:Box)=>box.some(k=>q[0]<k[2]&&q[2]>k[0]&&q[1]<k[3]&&q[3]>k[1]);
   const tops:Box[]=[];const ends:{y:number;k:string;i:number}[]=[],todo:{i:number;v:number;k:string;y:number}[]=[];
   if(bar){
@@ -108,7 +111,7 @@ function layout(o:{view:Row[];keys:string[];col:(k:string)=>string;names:string[
     cells.forEach(c=>{const s=comma?c.t:c.t.replace(/,/g,'');let f=Math.min(mx,c.ch-1);while(f>mn&&tw(s,f)>bw-2)f-=.5;if(f<mn||tw(s,f)>bw-1)return;const W=tw(s,f)/2;box.push([c.x-W,c.mid-f*.4,c.x+W,c.mid+f*.4]);h+=`<text x="${c.x.toFixed(1)}" y="${(c.mid+f*.36).toFixed(1)}" text-anchor="middle" font-size="${f}" font-weight="800" fill="#0b0f14" stroke="#0b0f14" stroke-width="${(f*.012).toFixed(2)}" stroke-linejoin="round">${s}</text>`;});
   }else keys.forEach(k=>{let d='',pen='M',last=-1;view.forEach((q,i)=>{const v=q[k];if(v==null){pen='M';return;}
       d+=pen+X(i).toFixed(1)+','+y(v).toFixed(1);if(pen==='L')segs.push([X(last),y(view[last][k]),X(i),y(v)]);pen='L';last=i;
-      top+=`<circle class="p" data-i="${i}" cx="${X(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="${m?(N>40?1.4:N>20?2:3):N>70?1.8:N>30?2.7:4.3}" fill="${col(k)}" stroke="#161d25" stroke-width="${dense?.7:1.3}"/>`;todo.push({i,v,k,y:y(v)});});
+      top+=`<circle class="p" data-i="${i}" cx="${X(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="${m?(N>40?1.4:N>20?2:3):N>70?1.8:N>30?2.7:4.3}" fill="${col(k)}" stroke="#161d25" stroke-width="${dense?.7:1.3}"/>`;if(!dy||i===N-1||view[i-1]?.[k]!==v)todo.push({i,v,k,y:y(v)});});
     if(d)h+=`<path d="${d}" fill="none" stroke="${col(k)}" stroke-width="${dense?(m?1.5:2.1):m?2.3:3.2}" stroke-linejoin="round"/>`;
     if(last>=0)ends.push({y:y(view[last][k]),k,i:last});});
   /* 숫자: 최신부터, 다른 숫자·선과 안 겹치는 자리. 없으면 조금 작게 다시 찾고, 그래도 없으면 그 점만 비운다 */
@@ -149,7 +152,7 @@ function layout(o:{view:Row[];keys:string[];col:(k:string)=>string;names:string[
   return {w,H,l,step,t,bt,html:`<g fill="#fff">${h}${top}</g>`};
 }
 
-export function Chart({rows:allRows,keys,kind='선',unit='',initialHidden=[],initialCount,link,legend=true,legendKeys,table,clip,pal,h,hm,trim=true,zero=false}:Props){
+export function Chart({rows:allRows,keys,kind='선',unit='',initialHidden=[],initialCount,link,legend=true,legendKeys,table,clip,pal,h,hm,trim=true,zero=false,invert=false}:Props){
   const phone=usePhone(),pcol=(k:string)=>pal?.[k]??color(k,(legendKeys??keys).indexOf(k));
   const [,setFontTick]=useState(0);useEffect(()=>{let on=true;Promise.all([document.fonts?.load("800 16px '42dot Sans'"),document.fonts?.load("700 16px '42dot Sans'",'가나다 24년')]).then(()=>on&&setFontTick(t=>t+1)).catch(()=>{});return()=>{on=false};},[]);
   const fontsReady=typeof document!=='undefined'&&!!document.fonts?.check("800 16px '42dot Sans'");
@@ -174,7 +177,7 @@ export function Chart({rows:allRows,keys,kind='선',unit='',initialHidden=[],ini
   const len=hi-lo+1,PH0=(phone?hm:h)??(bar?(first>1?(phone?380:480):(phone?290:340)):[0,phone?250:290,phone?300:360,phone?330:400,phone?360:430,phone?400:480,phone?430:540,phone?460:600][Math.min(first,7)]);
   /* 긴 기간은 판을 조금 높여 선 사이를 벌린다 */
   const PH=bar||visible.length<2||len<=(phone?20:30)?PH0:Math.round(PH0*(len>(phone?40:60)?1.35:1.2));
-  const L=useMemo(()=>layout({view,keys:visible,col:pcol,names:(legendKeys??keys).filter(k=>!hidden.includes(k)),bar,pct,clip,H:PH,m:phone,latest:hi===n-1,zero}),[view,visible.join('|'),keys.join('|'),bar,pct,clip?.join(),PH,phone,hi===n-1,zero,fontsReady,pal,hidden.join('|')]);
+  const L=useMemo(()=>layout({view,keys:visible,col:pcol,names:(legendKeys??keys).filter(k=>!hidden.includes(k)),bar,pct,clip,H:PH,m:phone,latest:hi===n-1,zero,invert}),[view,visible.join('|'),keys.join('|'),bar,pct,clip?.join(),PH,phone,hi===n-1,zero,invert,fontsReady,pal,hidden.join('|')]);
   const X=(i:number)=>L.l+L.step*(i+.5);
 
   const dock=useContext(DockCtx),panelTitle=useContext(PanelTitle),slot=useContext(LegendSlot),tableTitle=table??panelTitle,id=useId();
@@ -198,7 +201,7 @@ export function Chart({rows:allRows,keys,kind='선',unit='',initialHidden=[],ini
         {sel&&sel[0]!==sel[1]&&<rect x={X(Math.min(...sel))-L.step/2} y={L.t} width={L.step*(Math.abs(sel[1]-sel[0])+1)} height={L.H-L.t} fill="#FFCB05" opacity=".16"/>}
         <rect x={0} y={L.H-L.bt} width={L.w} height={L.bt} fill="transparent" style={{cursor:'ew-resize',touchAction:'none'}} onPointerDown={e=>{e.currentTarget.setPointerCapture(e.pointerId);const i=at(e);setSel([i,i]);}} onPointerMove={e=>{if(sel)setSel([sel[0],at(e)]);}} onPointerUp={onUp} onPointerCancel={()=>setSel(null)}/>
       </svg>
-      {hot&&<div className="tip" style={left>.5?{right:`${(1-left)*100+2}%`}:{left:`${left*100+2}%`}}>{view[hv].x}{visible.filter(k=>view[hv][k]!=null).sort((a,b)=>view[hv][b]-view[hv][a]).map(k=><div key={k} style={{color:pcol(k)}}>{k} {fmt(view[hv][k],pct)}</div>)}{bar&&visible.length>1&&<div>합계 {fmt(visible.reduce((s,k)=>s+(view[hv][k]??0),0),pct)}</div>}</div>}
+      {hot&&<div className="tip" style={left>.5?{right:`${(1-left)*100+2}%`}:{left:`${left*100+2}%`}}>{view[hv].x}{visible.filter(k=>view[hv][k]!=null).sort((a,b)=>(view[hv][b]-view[hv][a])*(invert?-1:1)).map(k=><div key={k} style={{color:pcol(k)}}>{k} {fmt(view[hv][k],pct)}</div>)}{bar&&visible.length>1&&<div>합계 {fmt(visible.reduce((s,k)=>s+(view[hv][k]??0),0),pct)}</div>}</div>}
     </div>
     {lg&&(slot===undefined?lg:slot&&createPortal(lg,slot))}
   </>;
