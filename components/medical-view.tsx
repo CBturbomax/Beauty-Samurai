@@ -6,7 +6,7 @@ import {number,pct,monthLabel,yoy,rangeSlice,Row} from '@/lib/beauty';
 import medicalData from '@/data/medical.json';
 
 /* 외국인 의료소비: 한국관광데이터랩 진료과목별 결제액(백만원 → 억원). 성형외과·피부과·약국·기타 진료과 누적 막대 + 바로 아래 같은 기간 YoY. */
-const med:any=medicalData;
+const med:any=medicalData,YOY_BAND:[number,number]=[-50,300];/* app/page.tsx 와 같은 값 */
 const MED_MAIN=['성형외과','피부과','약국'],MED_ETC='기타 진료과',MED_KEYS=[...MED_MAIN,MED_ETC],MED_ALL=[...MED_KEYS,'전체'],MED_SRC='한국관광데이터랩',MED_SUB=['대학/종합병원','치과','안과','한의학과','한약방'];
 function medSeries():Record<string,number[]>{const c=med.cats,all=Object.keys(c);const n=med.months.length;const etc=Array.from({length:n},(_,i)=>all.filter(k=>!MED_MAIN.includes(k)).reduce((t,k)=>t+(c[k][i]??0),0));const out:Record<string,number[]>={};MED_MAIN.forEach(k=>out[k]=c[k]);out[MED_ETC]=etc;out['전체']=Array.from({length:n},(_,i)=>all.reduce((t,k)=>t+(c[k][i]??0),0));return out;}
 function periodRows(s:Record<string,number[]>,period:string):Row[]{const ks=Object.keys(s),ms:string[]=med.months;
