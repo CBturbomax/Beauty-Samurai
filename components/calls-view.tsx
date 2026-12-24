@@ -1,8 +1,11 @@
 import {Fragment,useMemo,useRef,useState} from 'react';
-import {calls,quarter} from '@/lib/beauty';
+import {quarter} from '@/lib/beauty';
+import callData from '@/data/calls.json';
 import contexts from '@/data/call-context.json';
 import frequency from '@/data/call-frequency.json';
 import evidence from '@/data/call-evidence.json';
+
+const calls:any=callData;
 
 const latestCallDate=frequency.documents.map(d=>d.date).sort().at(-1)||'2024-01-01';
 const quarterCount=Math.max(1,(Number(latestCallDate.slice(0,4))-2024)*4+Math.floor((Number(latestCallDate.slice(5,7))-1)/3)+1);

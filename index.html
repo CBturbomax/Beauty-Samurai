@@ -2,7 +2,7 @@
 /* 새 버전이 올라간 직후, 브라우저에 남은 옛 화면이 지워진 assets 파일을 부르면 한 번만 새 주소로 다시 연다(1분 안에 되풀이하지 않음). */
 (function(){
 var u=new URL(location.href);if(u.searchParams.has('fresh')){u.searchParams.delete('fresh');history.replaceState(null,'',u)}
-function go(){try{if(Date.now()-(+sessionStorage.getItem('fresh')||0)<60000)return;sessionStorage.setItem('fresh',Date.now())}catch(e){return}
+function go(){if(window.__ahead)return;try{if(Date.now()-(+sessionStorage.getItem('fresh')||0)<60000)return;sessionStorage.setItem('fresh',Date.now())}catch(e){return}
 var n=new URL(location.href);n.searchParams.set('fresh',Date.now().toString(36));location.replace(n)}
 addEventListener('vite:preloadError',go);
 addEventListener('error',function(e){var t=e.target;if(t&&/^(SCRIPT|LINK)$/.test(t.tagName)&&/\/assets\//.test(t.src||t.href||''))go()},true);

@@ -3,8 +3,7 @@ import customsYoy from '@/data/trade-yoy-customs.json'
 import customsCountries from '@/data/trade-customs-countries.json';
 import tradeData from '@/data/trade.json';
 import financialData from '@/data/financials.json';
-import callData from '@/data/calls.json';
-export const trade:any=tradeData, financials:any=financialData, calls:any=callData;
+export const trade:any=tradeData, financials:any=financialData;
 export type Row={x:string;[key:string]:any};
 export const months:string[]=trade.meta.months;
 export const regions:string[]=trade.meta.regions;
