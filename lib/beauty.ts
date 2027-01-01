@@ -69,6 +69,8 @@ export function majorRows(kind:'전체'|'주요국',period:string):{keys:string[
  const old=legacyYoySeries('regional')['전체'],s:Record<string,Series>={};
  if(kind==='전체')s['전체']=[...months.map((m,i)=>m<trade.meta.regionalBasisStart?nationalSeries('exp')[i]:old[i]),...(f?[f.total]:[])];
  else for(const code of MAJORS){const c=trade.countries.find((c:any)=>c.code===code);if(c)s[c.ko]=[...customsCountry(code),...(f?[f.countries[code]??null]:[])];}
+ /* 유럽 전체는 1일 잠정치에 없어 원장이 있는 달까지만 그린다 */
+ if(kind==='주요국'){const a=legacyYoySeries('regional')['유럽'],r=regionSeries('exp')['유럽'];s['유럽 전체']=[...months.map((m,i)=>m<trade.meta.regionalBasisStart?r[i]:a[i]),...(f?[null]:[])];}
  const keys=Object.keys(s),lag=period==='분기'?4:12;
  let rows:Row[]=ms.map((m,i)=>({x:monthLabel(m),...Object.fromEntries(keys.map(k=>[k,s[k][i]==null?null:s[k][i]!/1000]))}));
  if(period==='분기'){const q:Record<string,number[]>={};ms.forEach((m,i)=>(q[`${Math.ceil(Number(m.slice(4))/3)}Q${m.slice(2,4)}`]??=[]).push(i));

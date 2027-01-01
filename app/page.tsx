@@ -36,10 +36,10 @@ function AfterFirst({children}:{children:ReactNode}){const [on,setOn]=useState(o
  useEffect(()=>{if(on)return;let t=0;const f=requestAnimationFrame(()=>{t=window.setTimeout(()=>{opened=true;startTransition(()=>setOn(true));},0);});return()=>{cancelAnimationFrame(f);clearTimeout(t);};},[on]);
  return on?<>{children}</>:<div style={{height:5000}}/>;}
 /* 1일에 나오는 잠정치까지 잇는 전체·주요국 수출 */
-const MAJOR_PAL={'전체':'#74B0E4','러시아':'#7FC97F','홍콩':'#FFCB05'};
+const MAJOR_PAL={'전체':'#74B0E4','러시아':'#4FC1C9','홍콩':'#FFCB05','유럽 전체':'#7FC97F','폴란드':'#9FB4C7'};
 function MajorPair({kind,title,range,off=[]}:{kind:'전체'|'주요국';title:string;range:string;off?:string[]}){
  const [period,setPeriod]=useState('월'),link=useLink(period+range,off);const {keys,rows,growth}=useMemo(()=>majorRows(kind,period),[kind,period]);
- const count=rangeSlice(rows,range,period==='분기'?4:12).length,src=flashMonth?`관세청, ${monthLabel(flashMonth)}은 한국투자증권 잠정치`:'관세청';
+ const count=rangeSlice(rows,range,period==='분기'?4:12).length,src=flashMonth?`관세청, ${monthLabel(flashMonth)}은 한국투자증권 잠정치${kind==='주요국'?`(유럽 전체는 ${monthLabel(months[months.length-1])}까지)`:''}`:'관세청';
  return <><Panel title={title} unit="mil USD" src={src} controls={<Seg value={period} options={['분기','월']} onChange={setPeriod} label={`${title} 집계`}/>}><Chart rows={rows} keys={keys} kind={kind==='전체'?'막대':'선'} unit="M" initialCount={count} link={link} legend={false} legendKeys={keys} trim={false} pal={MAJOR_PAL}/></Panel>
  <Panel title={`${title} YoY`} unit="%" src={src}><Chart rows={growth} keys={keys} unit="%" clip={YOY_BAND} initialCount={count} link={link} legendKeys={keys} trim={false} pal={MAJOR_PAL}/></Panel></>}
 function TradeView({range,setRange}:{range:string;setRange:(s:string)=>void}){
