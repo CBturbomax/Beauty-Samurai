@@ -1,0 +1,32 @@
+name: 화장품 잠정 수출 (매달 1일)
+on:
+  schedule:
+    - cron: "50 1,3,7 1-4 * *"   # 10:50 · 12:50 · 16:50 KST. 글은 1일 오전 10시쯤 나온다. 늦는 날을 보고 사흘 더 본다
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: tracker-build-main
+  cancel-in-progress: false
+jobs:
+  flash:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 scripts/update_trade_flash.py
+      - name: 올리고 사이트 다시 만들기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain -- data)" ]; then echo "바뀐 것 없음"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git commit -m "화장품 잠정 수출 $(date -u -d '+9 hours' +%F)"
+          for i in 1 2 3; do git push && break; sleep 5; git pull --rebase -q origin main; done
+          gh workflow run build-tracker.yml --ref main

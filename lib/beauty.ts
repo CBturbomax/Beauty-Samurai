@@ -1,6 +1,7 @@
 import legacyYoy from '@/data/trade-yoy-legacy.json';
 import customsYoy from '@/data/trade-yoy-customs.json'
 import customsCountries from '@/data/trade-customs-countries.json';
+import flashData from '@/data/trade-flash.json';
 import tradeData from '@/data/trade.json';
 import financialData from '@/data/financials.json';
 export const trade:any=tradeData, financials:any=financialData;
@@ -57,4 +58,20 @@ export function europeMajors(){const series:Record<string,Series>={};const sizes
 for(const code of EUROPE){const c=trade.countries.find((c:any)=>c.code===code);if(!c)continue;const s=customsCountry(code);series[c.ko]=s;const end=latestIndex(s)+1;sizes.push([c.ko,completeSum(s.slice(end-12,end))??0]);}
 sizes.sort((a,b)=>b[1]-a[1]);
 return {series:Object.fromEntries(sizes.map(([k])=>[k,series[k]])),hidden:sizes.slice(5).map(([k])=>k)};
+}
+
+/* 화장품 전체·주요국 수출: 관세청 금액만 이어 붙이고, 원장이 아직 없는 마지막 달은 1일에 나오는 잠정치(data/trade-flash.json)로 채운다. 원장이 들어오면 저절로 원장을 쓴다. */
+const flashMonths:any=(flashData as any).months;
+export const flashMonth:string|null=Object.keys(flashMonths).filter(m=>m>months[months.length-1]).sort()[0]??null;
+const MAJORS=['US','CN','JP','RU','HK','VN','PL','TH'];
+export function majorRows(kind:'전체'|'주요국',period:string):{keys:string[];rows:Row[];growth:Row[]}{
+ const f=flashMonth?flashMonths[flashMonth]:null,ms=flashMonth?[...months,flashMonth]:months;
+ const old=legacyYoySeries('regional')['전체'],s:Record<string,Series>={};
+ if(kind==='전체')s['전체']=[...months.map((m,i)=>m<trade.meta.regionalBasisStart?nationalSeries('exp')[i]:old[i]),...(f?[f.total]:[])];
+ else for(const code of MAJORS){const c=trade.countries.find((c:any)=>c.code===code);if(c)s[c.ko]=[...customsCountry(code),...(f?[f.countries[code]??null]:[])];}
+ const keys=Object.keys(s),lag=period==='분기'?4:12;
+ let rows:Row[]=ms.map((m,i)=>({x:monthLabel(m),...Object.fromEntries(keys.map(k=>[k,s[k][i]==null?null:s[k][i]!/1000]))}));
+ if(period==='분기'){const q:Record<string,number[]>={};ms.forEach((m,i)=>(q[`${Math.ceil(Number(m.slice(4))/3)}Q${m.slice(2,4)}`]??=[]).push(i));
+  rows=Object.entries(q).filter(([,ix])=>ix.length===3).map(([x,ix])=>({x,...Object.fromEntries(keys.map(k=>{const v=completeSum(ix.map(i=>s[k][i]));return [k,v==null?null:v/1000];}))}));}
+ return {keys,rows,growth:rows.map((r,i)=>({x:r.x,...Object.fromEntries(keys.map(k=>[k,i<lag?null:yoy(r[k],rows[i-lag][k])]))}))};
 }

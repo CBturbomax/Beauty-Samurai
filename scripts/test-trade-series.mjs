@@ -4,9 +4,12 @@ import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 import ts from 'typescript';
 const read=name=>JSON.parse(readFileSync(new URL(`../data/${name}.json`,import.meta.url),'utf8'));
-const trade=read('trade');
+// 아래 시험은 2026-11까지의 숫자를 적어 둔 것이라, 그 뒤에 들어온 달은 잘라 내고 돌린다(새 달이 오면 시험이 깨져 배포가 멈추던 것).
+const full=read('trade'),CUT=full.meta.months.indexOf('202611')+1,LEN=full.meta.months.length;
+const cut=o=>Array.isArray(o)?(o.length===LEN?o.slice(0,CUT):o):o&&typeof o==='object'?Object.fromEntries(Object.entries(o).map(([k,v])=>[k,cut(v)])):o;
+const trade=cut(full);
 const compiled=ts.transpileModule(readFileSync(new URL('../lib/beauty.ts',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText;
-const exports={};runInNewContext(compiled,{exports,require:path=>read(path.split('/').at(-1).replace('.json',''))});
+const exports={};runInNewContext(compiled,{exports,require:path=>{const n=path.split('/').at(-1).replace('.json','');return n==='trade'?trade:read(n);}});
 const {months,addSeries,completeSum,rolling,regionSeries,nationalSeries,latestIndex,completeCountryQuarter,toRows}=exports;
 const sept=months.indexOf('202609');assert.ok(sept>=0);const oct=months.indexOf('202610'),nov=months.indexOf('202611');assert.equal(nov,months.length-1);
 assert.equal(completeSum([1,null,2]),null);assert.equal(completeSum([1,0,2]),3);
@@ -74,3 +77,9 @@ for(const group of ['regional','categories']){
  }
 }
 console.log('YoY continuity passed: 12 months and four quarters, archived comparison pairs, current September unchanged.');
+
+// 1일 잠정치: 원장보다 뒤 달일 때만 쓰고, 전체·주요국이 한 달 더 이어진다.
+const flash=read('trade-flash').months,fm=exports.flashMonth;
+if(fm){assert.ok(fm>months.at(-1));const r=exports.majorRows('전체','월');assert.equal(r.rows.at(-1).x,exports.monthLabel(fm));assert.equal(r.rows.at(-1).전체,flash[fm].total/1000);assert.notEqual(r.growth.at(-1).전체,null);}
+for(const k of ['전체','주요국'])for(const p of ['월','분기'])assert.ok(exports.majorRows(k,p).rows.length>20);
+console.log('Flash month passed:',fm??'none');

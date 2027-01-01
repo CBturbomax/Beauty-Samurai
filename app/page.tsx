@@ -7,7 +7,7 @@ import UpdateStatus from '@/components/update-status';
 import {LoadGuard} from '@/components/load-guard';
 import {Tabs,TabsList,TabsTrigger,TabsContent} from '@/components/ui/tabs';
 import {Table,TableBody,TableCell,TableHead,TableHeader,TableRow} from '@/components/ui/table';
-import {trade,financials,months,regions,number,pct,monthLabel,completeSum,nationalSeries,completeCountryQuarter,legacyYoySeries,yoyBases,customsCountry,customsRest,yoy,addSeries,regionSeries,toRows,rolling,rangeSlice,Row,Series} from '@/lib/beauty';
+import {trade,financials,months,regions,number,pct,monthLabel,completeSum,nationalSeries,completeCountryQuarter,legacyYoySeries,yoyBases,customsCountry,customsRest,yoy,addSeries,regionSeries,toRows,majorRows,flashMonth,rolling,rangeSlice,Row,Series} from '@/lib/beauty';
 const sourceUrl='https://kbeauty-app-hj-aiproject1-handy.vercel.app/';
 /* 유럽·미국 수입: 자료(data/imports.json)가 커서 이 탭을 열 때만 받는다 */
 const ImportsView=lazy(()=>import('@/components/imports-view'));
@@ -35,6 +35,13 @@ let opened=false;
 function AfterFirst({children}:{children:ReactNode}){const [on,setOn]=useState(opened);
  useEffect(()=>{if(on)return;let t=0;const f=requestAnimationFrame(()=>{t=window.setTimeout(()=>{opened=true;startTransition(()=>setOn(true));},0);});return()=>{cancelAnimationFrame(f);clearTimeout(t);};},[on]);
  return on?<>{children}</>:<div style={{height:5000}}/>;}
+/* 1일에 나오는 잠정치까지 잇는 전체·주요국 수출 */
+const MAJOR_PAL={'전체':'#74B0E4','러시아':'#7FC97F','홍콩':'#FFCB05'};
+function MajorPair({kind,title,range,off=[]}:{kind:'전체'|'주요국';title:string;range:string;off?:string[]}){
+ const [period,setPeriod]=useState('월'),link=useLink(period+range,off);const {keys,rows,growth}=useMemo(()=>majorRows(kind,period),[kind,period]);
+ const count=rangeSlice(rows,range,period==='분기'?4:12).length,src=flashMonth?`관세청, ${monthLabel(flashMonth)}은 한국투자증권 잠정치`:'관세청';
+ return <><Panel title={title} unit="mil USD" src={src} controls={<Seg value={period} options={['분기','월']} onChange={setPeriod} label={`${title} 집계`}/>}><Chart rows={rows} keys={keys} kind={kind==='전체'?'막대':'선'} unit="M" initialCount={count} link={link} legend={false} legendKeys={keys} trim={false} pal={MAJOR_PAL}/></Panel>
+ <Panel title={`${title} YoY`} unit="%" src={src}><Chart rows={growth} keys={keys} unit="%" clip={YOY_BAND} initialCount={count} link={link} legendKeys={keys} trim={false} pal={MAJOR_PAL}/></Panel></>}
 function TradeView({range,setRange}:{range:string;setRange:(s:string)=>void}){
  const [flow,setFlow]=useState('수출'),[mode,setMode]=useState('4권역'),[seasonRegion,setSeasonRegion]=useState('북미'),[detailRegion,setDetailRegion]=useState('유럽'),[rankRegion,setRankRegion]=useState('전체'),[rankSort,setRankSort]=useState('금액순');
  const field=flow==='수출'?'exp':'imp';const regional=useMemo(()=>regionSeries(field,mode),[field,mode]);const allRegions=useMemo(()=>regionSeries(field),[field]);const total=useMemo(()=>nationalSeries(field),[field]);
@@ -49,6 +56,7 @@ function TradeView({range,setRange}:{range:string;setRange:(s:string)=>void}){
  const exp=field==='exp',basis=exp?yoyBases:undefined;
  const yearPal=Object.fromEntries(season.keys.map((k,i,a)=>[k,['#FFCB05','#74B0E4','#7FC97F','#ED7D31','#9FB4C7'][a.length-1-i]]));
  return <><div className="toolbar"><Seg value={flow} options={['수출','수입']} onChange={setFlow} label="수출입 구분"/><Range value={range} set={setRange}/></div><TableDock><div className="charts">
+ {exp&&<><MajorPair kind="전체" title="화장품 전체 수출" range={range}/><MajorPair kind="주요국" title="주요국 화장품 수출" range={range} off={['홍콩','베트남','폴란드','태국']}/></>}
  <PairChart title={`권역별 ${flow}`} series={regional} growth={regGrowth} range={range} initialKind="선" initialHidden={['중화권']} basisStart={basis} archive={exp?regArchive:undefined} src={exp?TRADE_SRC:'관세청'} extra={<Seg value={mode} options={['4권역','8권역']} onChange={setMode} label="권역 구분"/>}/>
  <AfterFirst><PairChart key={detailRegion} title={`${detailRegion} ${flow} 중 주요국`} series={detail.series} growth={detail.growth} range={range} initialKind="선" basisStart={basis} archive={detail.archive} src={exp?TRADE_SRC:'관세청'} extra={<Seg value={detailRegion} options={regions} onChange={setDetailRegion} label="주요국 권역"/>}/>
  <PairChart title="카테고리별 수출" series={cats} growth={catGrowth} range={range} initialHidden={['색조']} basisStart={yoyBases} archive={catArchive}/>
