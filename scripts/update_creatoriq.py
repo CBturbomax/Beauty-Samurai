@@ -151,7 +151,12 @@ def main():
         have = {r['cat'] for r in rows if r['ct'] == ct and r['m'] == m and r['cat']}
         expect = {c for c, regs in RAW.items() if ct in regs}
         miss = sorted(expect - have)
-        if len(miss) == 1 and len({r['b'] for r in grp}) <= 10:
+        # 표기 빠진 묶음이 패션·헤어처럼 뷰티가 아닐 수도 있다 → 그 칸의 최근 석 달 브랜드와 40% 이상 겹칠 때만 넣는다
+        # (26.11 까지 실측: 같은 칸은 10곳 중 6곳 이상, 다른 카테고리는 2곳 이하가 겹침)
+        names = {canon(r['b']) for r in grp}
+        g = RAW[miss[0]][ct] if len(miss) == 1 else None
+        past = {canon(g['b'][x[0]]) for mm in g['m'][-3:] if mm for x in mm} if g else set()
+        if g and len(names) <= 10 and len(names & past) >= 0.4 * len(names):
             print(f'카테고리 표기 없음 {ct} {m} {len(grp)}행 → {miss[0]}')
             for r in grp:
                 r['cat'] = miss[0]

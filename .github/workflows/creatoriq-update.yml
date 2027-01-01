@@ -10,8 +10,9 @@ permissions:
   contents: write
   actions: write
 
+# 다른 작업과 대기줄을 같이 쓰면 기다리다 밀려나 취소된다(1/1 실제로 취소됨) → 자기 줄을 따로 쓴다
 concurrency:
-  group: tracker-build-main
+  group: creatoriq-update
   cancel-in-progress: false
 
 jobs:
@@ -33,7 +34,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add public/creatoriq
             git commit -m "CreatorIQ 리더보드 새 달 반영"
-            git push
+            for i in 1 2 3; do git push && break; [ "$i" = 3 ] && exit 1; sleep 5; git pull --rebase -q origin main; done
             gh workflow run build-tracker.yml --ref main
           else
             echo "새 달 없음"
