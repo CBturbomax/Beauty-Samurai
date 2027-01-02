@@ -19,6 +19,8 @@ Node.js 22 이상. npm ci, python scripts/validate-update.py, npm run build. Git
 - 첫 화면(국가별 수출)에 안 쓰는 화면과 자료는 본 파일에 넣지 않는다. 컨콜·의료관광은 `lazy` 로 떼어 첫 화면이 뜬 뒤 쉬는 틈에 미리 받는다(`app/page.tsx` 의 loadAhead). 새 화면도 이렇게 붙이고, 자료 JSON 은 그 화면 파일에서만 import 한다(`lib/beauty.ts` 에 넣으면 첫 화면이 그만큼 늦어진다).
 - 국가별 수출은 처음 열 때만 맨 위 차트 한 쌍을 먼저 그리고 나머지를 바로 이어 그린다(`AfterFirst`).
 
+움직임(차트가 나타나고 바뀔 때)은 쇼군 저장소의 `common/motion.js` 하나를 모든 사무라이가 같이 씁니다. 여기서는 `<head>`의 태그 한 줄뿐이니 고칠 때는 그 파일을 고칩니다.
+
 ## 데이터
 
 - data/trade.json: 천 USD, 국가별 HS3304 수출입/기초 수출·전국 카테고리.
